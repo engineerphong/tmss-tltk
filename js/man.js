@@ -16,3 +16,20 @@ const lam = async (f, ok) => { try { const r = await f(); if (ok) bao(ok); retur
 function hop(tieude, html, rong) { dongHop(); const n = document.createElement('div'); n.className = 'mnen'; n.innerHTML = `<div class="mhop" role="dialog" style="${rong ? 'width:min(' + rong + 'px,100%)' : ''}"><header><span>${esc(tieude)}</span><button aria-label="Đóng">×</button></header><div class="th">${html}</div></div>`; document.body.append(n); n.querySelector('header button').onclick = dongHop; n.onmousedown = e => { if (e.target === n) dongHop(); }; return n; }
 function dongHop() { document.querySelectorAll('.mnen').forEach(e => e.remove()); }
 addEventListener('keydown', e => { if (e.key === 'Escape') dongHop(); });
+
+const DAU = c => +(c && c.rodau) || 501;
+const chonBan = (CD, v) => `<select class="i" name="ban"><option value="">— Chưa phân —</option>${(CD.ban || []).map((t, i) => `<option value="${i + 1}" ${v === i + 1 ? 'selected' : ''}>${i + 1}. ${esc(t)}</option>`).join('')}</select>`;
+const chonCV = v => `<select class="i" name="cv">${Object.entries(LOAI).map(([k, a]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${a[1]}</option>`).join('')}</select>`;
+const chonKhoang = (CD, v) => `<select class="i" name="k"><option value="">— Để ở Xe chờ —</option>${(CD.khoang || []).map(k => `<option ${k.ma === v ? 'selected' : ''}>${esc(k.ma)}</option>`).join('')}</select>`;
+const tuGio = v => new Date(v).getTime();
+/* m = {k, bd, ban, khoa:true nếu khóa ô CVDV, bang:true nếu mở từ bảng tiến độ} */
+function moHen(CD, m = {}) {
+  const d = m.bd || (() => { const x = new Date(L.now() + 36e5); x.setMinutes(0, 0, 0); return x.getTime(); })();
+  const f = hop('Tạo hẹn', `<form><div class="f"><label>Biển số *</label><input class="i" name="bs" required autocomplete="off"><label>Khách hàng</label><input class="i" name="kh"><label>Số điện thoại</label><input class="i" name="sdt" inputmode="tel"><label>Loại CV</label>${chonCV('BD')}<label>Giờ hẹn KH tới *</label><input class="i" type="datetime-local" name="g" required value="${isoDT(d)}"><label>CVDV</label>${chonBan(CD, m.ban)}${m.bang ? `<label>Khoang</label>${chonKhoang(CD, m.k)}<label>Bắt đầu</label><input class="i" type="datetime-local" name="bd" required value="${isoDT(d)}"><label>Kết thúc</label><input class="i" type="datetime-local" name="kt" required value="${isoDT(d + 36e5)}">` : ''}</div><div class="nut"><button class="b do">Lưu hẹn</button></div></form>`).querySelector('form');
+  if (m.khoa) f.ban.disabled = true; f.bs.focus();
+  f.onsubmit = async e => { e.preventDefault(); const nut = f.querySelector('button.do'), t = tuGio(f.g.value), bs = bien(f.bs.value), ban = +f.ban.value || null, k = m.bang && f.k.value || null, bd = k ? tuGio(f.bd.value) : null, kt = k ? tuGio(f.kt.value) : null;
+    if (!bs) return bao('Nhập biển số.', true); if (k && !(kt > bd)) return bao('Giờ kết thúc phải sau giờ bắt đầu.', true); nut.disabled = true;
+    if (await lam(async () => { const sh = await L.soLenh('H', 1), id = L.id();
+      await L.up({ ['xe/' + id]: { bs, kh: f.kh.value.trim(), sdt: f.sdt.value.trim(), cv: f.cv.value, so: '', sh, td: true, tt: 'hen', hen: true, giohen: t, ngay: L.ngayKey(t), ban },
+        ['tiendo/' + id]: { bs, cv: f.cv.value, hen: true, sh, tt: 'hen', mo: 1, toi: t, cvdv: (CD.ban || [])[ban - 1] || '', ban, k, bd, kt, dai: 60 } }); }, 'Đã tạo hẹn ' + bs)) dongHop(); else nut.disabled = false; };
+}

@@ -192,12 +192,13 @@ button.ls:hover{background:#FFF5F6}
 .xebar select{width:auto;max-width:330px;color:#111;padding:5px 8px}
 .xebar .xong{background:#00A65A;border-color:#00A65A;color:#fff;font-weight:700}.xebar .xong:hover{background:#008d4c}
 .bao{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1B1F2A;color:#fff;padding:9px 16px;border-radius:8px;z-index:99}.bao.loi{background:#B42318}
+input.khoa{background:#EEF1F6!important;pointer-events:none;border-color:transparent}
 .thieu{outline:2px solid #EB0A1E!important}
 @media print{.xebar,.bao{display:none!important}}
 </style>
 </head>
 <body>
-<div class="xebar"><label for="chonXe">Xe đang tiếp:</label><select id="chonXe"></select><button id="xeDung" hidden>Dừng tiếp nhận</button><button class="xong" id="xeXong" hidden>Tiếp khách xong → chuyển Điều phối</button><button id="xeTD">Xem tiến độ</button></div>
+<div class="xebar"><label for="chonXe">Xe đang tiếp:</label><select id="chonXe"></select><button id="xeDung" hidden>Dừng tiếp nhận</button><button class="xong" id="xeXong" hidden>IN LỆNH SỬA CHỮA</button><button id="xeTD">Xem tiến độ</button></div>
 <div class="bar">
   <div class="bar-in">
     <div class="brand">BÁO GIÁ SỬA CHỮA<small>Toyota Lý Thường Kiệt</small></div>
@@ -220,10 +221,10 @@ button.ls:hover{background:#FFF5F6}
     <div class="logos"><div class="qc" id="qc"><span>Cấp QC:</span><button type="button" class="qcb" data-v="1">1</button><button type="button" class="qcb" data-v="2">2</button><button type="button" class="qcb" data-v="3">3</button></div><img class="logo" src="img/logo.png" alt="Toyota"><img class="qrs" id="infoQR" alt="QR"></div>
   </div>
 
-  <h1>BÁO GIÁ SỬA CHỮA CHUNG</h1>
+  <h1 id="tieuDe">BÁO GIÁ SỬA CHỮA CHUNG</h1>
 
   <div class="meta">
-    <label>Số phiếu:</label><input id="soPhieu" class="big" placeholder="Nhập số phiếu">
+    <label id="lbPhieu">Số phiếu:</label><input id="soPhieu" class="big" placeholder="Nhập số phiếu">
     <label>Ngày:</label><input id="ngay" class="dt" data-dt="dt" placeholder="dd/mm/yyyy hh:mm" autocomplete="off">
     <label>Bản:</label><input id="ban" value="1" class="big">
   </div>
@@ -2619,9 +2620,11 @@ var qrcode = function() {
 <script>
 async function CHINH(DATA){
 const KH={c:[],v:[],r:[],pt:{},pn:DATA.pn||{},meta:DATA.kh||{ro:0,ptro:0}};
-let XEID=null,XE={},hoanLuu=null;
+let XEID=null,XE={},hoanLuu=null,ngheTD=null;
+/* CVDV đăng nhập: tự hiện Họ tên + số điện thoại */
+const TOI=L.me.vaitro==='cvdv'?{cvdv:L.me.ten,cvdvPhone:L.me.sdt?'Điện thoại: '+L.me.sdt:''}:{};
 const $=id=>document.getElementById(id);
-const KEY='baogia-chung-ltk-v1';
+const KEY='baogia-chung-ltk-v1-'+L.me.uid;
 const fmt=n=>Math.round(+n||0).toLocaleString('en-US');
 const fq=q=>(+q%1?(+q).toFixed(2):String(+q||0));
 const nk=s=>String(s||'').replace(/[\s\-\.]/g,'').toUpperCase();
@@ -2649,7 +2652,7 @@ function unitOf(name,qty){const s=fold(name);
 const FIELDS=['soPhieu','ngay','ban','tenKH','bienSo','congTy','diaChi','vin','dienThoai','maMau','ctyBH','loaiMay','nguoiMX','soKM','dtMX','ngayGX','ttTD','hetBH','tgToi','sdtTD','dkBD','dkGX','dkKT','yeuCau','tG','tH','tK','cvdv','cvdvPhone'];
 let S, uid=1;
 function blank(){const d=new Date(),p=n=>String(n).padStart(2,'0');
-  return {f:{ngay:`${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`,ban:'1',tG:'0',tH:'0',tK:'0'},model:'',jobs:[],parts:[],qc:'',ck:{},ps:blankPS()};}
+  return {f:{ngay:`${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`,ban:'1',tG:'0',tH:'0',tK:'0',...TOI},model:'',jobs:[],parts:[],qc:'',ck:{},ps:blankPS()};}
 function blankPS(){return [1,2,3,4].map(()=>({name:'',ps:'',ls:''}));}
 function save(){if(XEID){clearTimeout(hoanLuu);const id=XEID;hoanLuu=setTimeout(()=>luuXe(id),1500);return;}try{localStorage.setItem(KEY,JSON.stringify({S,uid}));}catch(e){}}
 function load(){try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.S){S=o.S;uid=o.uid||1;S.ck=S.ck||{};S.ps=S.ps||blankPS();S.qc=S.qc||'';return;}}catch(e){}S=blank();}
@@ -2983,20 +2986,25 @@ $('yeuCau').addEventListener('input',e=>{e.target.style.height='auto';e.target.s
 
 $('dataInfo').textContent=`Bảng giá: ${DATA.meta.models} model · ${DATA.meta.pairs.toLocaleString('en-US')} gói CV theo model · ${DATA.meta.parts.toLocaleString('en-US')} mã vật tư · giá cập nhật ${DATA.meta.updated} · đơn giá công ${fmt(DATA.meta.labor)}/giờ`;
 /* ---------- bản web: gắn báo giá với xe trên Dashboard ---------- */
-function hienS(){FIELDS.forEach(f=>$(f).value=S.f[f]??'');$('model').value=S.model||'';CKS.forEach(id=>$(id).checked=!!S.ck[id]);$('khInfo').textContent='';document.querySelectorAll('.thieu').forEach(e=>e.classList.remove('thieu'));render();}
+function khoa(id,b){$(id).classList.toggle('khoa',b);$(id).readOnly=b;$(id).tabIndex=b?-1:0;}
+function hienS(){for(const k in TOI)if(!S.f[k])S.f[k]=TOI[k];const g=!!XEID;['tgToi','dkBD','dkKT'].forEach(k=>khoa(k,g));khoa('soPhieu',!!(g&&(XE[XEID]||{}).ro));$('lbPhieu').textContent=g&&(XE[XEID]||{}).ro?'Số RO:':'Số phiếu:';
+  FIELDS.forEach(f=>$(f).value=S.f[f]??'');$('model').value=S.model||'';CKS.forEach(id=>$(id).checked=!!S.ck[id]);$('khInfo').textContent='';document.querySelectorAll('.thieu').forEach(e=>e.classList.remove('thieu'));render();}
 async function luuXe(id){if(!id||id!==XEID)return;clearTimeout(hoanLuu);hoanLuu=null;try{await L.up({['baogia/'+id]:{j:JSON.stringify({S,uid}),t:L.TS}});}catch(e){bao('Chưa lưu được báo giá. '+L.loi(e),true);}}
 const cuaToi=x=>L.me.vaitro==='master'||x.ban===L.me.ban;
-function veXe(){const E=Object.entries(XE).filter(([,x])=>cuaToi(x)),o=(a)=>a.map(([id,x])=>`<option value="${id}">${esc(x.bs)} · ${esc(x.so)} · ${esc(x.kh)}</option>`).join('');
+function veXe(){const E=Object.entries(XE).filter(([,x])=>cuaToi(x)),o=(a)=>a.map(([id,x])=>`<option value="${id}">${esc(x.bs)} · ${esc(x.ro||x.so)} · ${esc(x.kh)}</option>`).join('');
   const d=E.filter(([,x])=>['dangtiep','dungtiep'].includes(x.tt)),z=E.filter(([,x])=>x.tt==='xong');
   if(XEID&&!d.concat(z).some(e=>e[0]===XEID)){XEID=null;clearTimeout(hoanLuu);load();hienS();}
   $('chonXe').innerHTML='<option value="">— Báo giá tự do (không gắn xe) —</option>'+(d.length?`<optgroup label="Đang tiếp">${o(d)}</optgroup>`:'')+(z.length?`<optgroup label="Đã chuyển Điều phối">${o(z)}</optgroup>`:'');$('chonXe').value=XEID||'';
-  const x=XEID&&XE[XEID];$('xeDung').hidden=!x||x.tt!=='dangtiep';$('xeXong').hidden=!x;if(x)$('xeXong').textContent=x.tt==='xong'?'Cập nhật giờ cho Điều phối':'Tiếp khách xong → chuyển Điều phối';}
-let luot=0;async function moXe(id){const n=++luot;if(XEID&&hoanLuu)await luuXe(XEID);
+  const x=XEID&&XE[XEID];$('xeDung').hidden=!x||x.tt!=='dangtiep';$('xeXong').hidden=!x;}
+let luot=0;async function moXe(id){const n=++luot;if(ngheTD){ngheTD();ngheTD=null;}if(XEID&&hoanLuu)await luuXe(XEID);
   if(!id){XEID=null;load();hienS();veXe();return;}
   const x=XE[id]||await L.get('xe/'+id);if(!x)return;let o;try{o=await L.get('baogia/'+id);}catch(e){bao(L.loi(e),true);return;}if(n!==luot)return;
   XE[id]=x;XEID=id;
-  if(o){const p=JSON.parse(o.j);S=p.S;uid=p.uid||1;hienS();}
-  else{S=blank();uid=1;Object.assign(S.f,{bienSo:x.bs,tenKH:x.kh||'',dienThoai:x.sdt||'',tgToi:fDT(new Date(x.vao)),cvdv:L.me.vaitro==='cvdv'?L.me.ten:''});hienS();traBien();}
+  const toi=fDT(new Date(x.vao));
+  if(o){const p=JSON.parse(o.j);S=p.S;uid=p.uid||1;S.f.tgToi=toi;if(x.ro)S.f.soPhieu=x.ro;hienS();}
+  else{S=blank();uid=1;Object.assign(S.f,{bienSo:x.bs,tenKH:x.kh||'',dienThoai:x.sdt||'',tgToi:toi});hienS();traBien();}
+  /* Dự kiến bắt đầu / kết thúc = giờ của chip do Điều phối xếp, khác với KH tới và Dự kiến g/x */
+  ngheTD=L.on('tiendo/'+id,null,c=>{if(XEID!==id)return;const f=t=>t?fDT(new Date(t)):'',a=f(c&&c.k&&(c.bdtt||c.bd)),z=f(c&&c.k&&(c.kttt||c.kt));if(S.f.dkBD===a&&S.f.dkKT===z)return;S.f.dkBD=$('dkBD').value=a;S.f.dkKT=$('dkKT').value=z;save();});
   veXe();}
 $('chonXe').onchange=()=>moXe($('chonXe').value);
 $('xeTD').onclick=()=>L.mo('tiendo');
@@ -3008,10 +3016,22 @@ $('xeXong').onclick=async()=>{
   if(thieu.length)return bao('Còn thiếu: '+thieu.join(' · '),true);
   if(gx<=toi){$('dkGX').classList.add('thieu');return bao('Dự kiến g/x phải sau Thời gian KH tới.',true);}
   const gioCong=jobs.reduce((a,j)=>a+(+((findJob(S.model,j.code)||[])[2])||0),0);
-  const td={bs,cv:x.cv,so:x.so,phieu:S.f.soPhieu||null,cvdv:L.me.vaitro==='cvdv'?L.me.ten:(S.f.cvdv||''),ban:x.ban||null,hen:x.hen||null,tt:'cho',mo:1,toi:toi.getTime(),gx:gx.getTime(),dai:gioCong?Math.max(15,Math.round(gioCong*60)):60,nd:jobs.map(j=>j.name).join('; ').slice(0,300)};
-  $('xeXong').disabled=true;await luuXe(id);
-  try{const u={['tiendo/'+id]:td,[`xe/${id}/bs`]:bs};if(x.tt!=='xong'){u[`xe/${id}/tt`]='xong';u[`xe/${id}/xongluc`]=L.TS;}await L.up(u);bao(bs+' đã sang Xe chờ của Điều phối');}
-  catch(e){bao(x.tt==='xong'?'Điều phối đã xếp xe này vào khoang, nhờ Điều phối chỉnh giờ.':L.loi(e),true);}
+  $('xeXong').disabled=true;
+  try{
+    const ro=x.ro||await L.soLenh('S',DAU({rodau:await L.get('caidat/rodau')})),u={},nd=jobs.map(j=>j.name).join('; ').slice(0,300);
+    const v={gx:gx.getTime(),nd};if(!x.ro)v.ro=ro;
+    if(x.tt!=='xong'){
+      const c=await L.get('tiendo/'+id),san=c&&c.tt==='hen'&&c.k; // hẹn đã được xếp khoang thì giữ nguyên chỗ
+      Object.assign(v,{bs,cv:x.cv,so:x.so||null,cvdv:L.me.vaitro==='cvdv'?L.me.ten:(S.f.cvdv||''),ban:x.ban||null,hen:x.hen||null,tt:san?'kehoach':'cho',mo:1,toi:x.vao,ro,den:null});
+      if(!san)v.dai=gioCong?Math.max(15,Math.round(gioCong*60)):60;
+      u[`xe/${id}/tt`]='xong';u[`xe/${id}/xongluc`]=L.TS;
+    }
+    for(const k in v)u[`tiendo/${id}/${k}`]=v[k];
+    u[`xe/${id}/bs`]=bs;u[`xe/${id}/ro`]=ro;
+    await L.up(u);x.ro=ro;S.f.soPhieu=ro;hienS();await luuXe(id);
+    bao(x.tt==='xong'&&v.tt===undefined?`In lại ${ro}, đã báo Dự kiến g/x mới cho Điều phối`:`${bs} · RO ${ro} đã chuyển Điều phối`);
+    $('tieuDe').textContent='LỆNH SỬA CHỮA';addEventListener('afterprint',()=>$('tieuDe').textContent='BÁO GIÁ SỬA CHỮA CHUNG',{once:true});setTimeout(()=>window.print(),300);
+  }catch(e){bao(L.loi(e),true);}
   $('xeXong').disabled=false;};
 load();hienS();
 window.nhanTin=t=>{if(t.xe)moXe(t.xe);L.tin=null;};

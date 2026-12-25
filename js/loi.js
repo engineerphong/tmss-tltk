@@ -2,8 +2,8 @@
 (() => {
   const C = window.CAU_HINH, TS = { '.sv': 'timestamp' };
   const THU = !(C.firebase && C.firebase.apiKey);
-  const QUYEN = { letan: ['letan', 'tiendo'], cvdv: ['letan', 'baogia', 'tiendo'], dieuphoi: ['tiendo', 'letan'], master: ['letan', 'baogia', 'tiendo', 'quantri'] };
-  const VAITRO = { letan: 'Lễ tân', cvdv: 'CVDV', dieuphoi: 'Điều phối', master: 'Quản trị' };
+  const QUYEN = { letan: ['letan', 'tiendo'], cvdv: ['letan', 'baogia', 'tiendo'], dieuphoi: ['tiendo', 'letan'], hotline: ['letan', 'tiendo'], master: ['letan', 'baogia', 'tiendo', 'quantri'] };
+  const VAITRO = { letan: 'Lễ tân', cvdv: 'CVDV', dieuphoi: 'Điều phối', hotline: 'Hotline', master: 'Quản trị' };
   let cn = C.daiLy[0], me = null, lech = 0;
 
   /* ---------- kho Firebase ---------- */
@@ -34,7 +34,7 @@
 
   /* ---------- kho chạy thử (chỉ trên máy này, dữ liệu mẫu) ---------- */
   function khoThu() {
-    const K = 'ltk-chay-thu-v1', nghe = new Set();
+    const K = 'ltk-chay-thu-v2', nghe = new Set();
     const doc = () => { try { return JSON.parse(localStorage.getItem(K)); } catch (e) { return null; } };
     let cay = doc(); if (!cay) { cay = window.MAU(); luu(); }
     function luu() { localStorage.setItem(K, JSON.stringify(cay)); }
@@ -95,8 +95,10 @@
     on: (p, o, cb, loi) => kho.on(P(p), o, cb, loi), get: (p, o) => kho.get(P(p), o), id: kho.id,
     up: v => kho.up(Object.fromEntries(Object.entries(v).map(([k, x]) => [P(k), x]))),
     tang: p => kho.tang(P(p)),
+    /* số lệnh theo dạng TMSS: S/H + mã đại lý + năm tháng ngày + 3 số thứ tự trong ngày */
+    async soLenh(chu, dau) { const n = await kho.tang(P(`dem/${ngayKey()}/${chu === 'S' ? 'RO' : 'H'}`)); return chu + ({ 'TLTK-TP': '08061' }[cn] || '08060') + String(ngayKey()).slice(2) + String(dau - 1 + n).padStart(3, '0'); },
     async vao(email, mk, nho) { return LTK.nhan(await kho.vao(email, mk, nho)); },
-    async nhan(uid) { const x = uid && await kho.get(P('danhba/' + uid)); me = x ? { uid, ...x } : null; if (uid && !x) await kho.ra(); return me; },
+    async nhan(uid) { const x = uid && await kho.get(P('danhba/' + uid)); me = x ? { uid, ...x } : null; if (x) try { me.sdt = (await kho.get(P('hoso/' + uid + '/sdt'))) || ''; } catch (e) { me.sdt = ''; } if (uid && !x) await kho.ra(); return me; },
     async ra() { await kho.ra(); location.reload(); },
     loi: e => { const c = (e && (e.code || e.message) || '') + ''; return /permission/i.test(c) ? 'Tài khoản không có quyền làm việc này, hoặc xe đã được người khác nhận.' : /invalid-credential|wrong-password|user-not-found/.test(c) ? 'Sai mật khẩu.' : /too-many/.test(c) ? 'Nhập sai nhiều lần, chờ vài phút rồi thử lại.' : /network/.test(c) ? 'Mất kết nối mạng.' : /email-already/.test(c) ? 'Tài khoản này đã có.' : 'Lỗi: ' + (e && e.message || e); }
   };
