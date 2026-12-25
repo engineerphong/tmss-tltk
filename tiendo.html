@@ -126,7 +126,7 @@ const trungMoi=(k,a,z)=>trung('',k,a,z);
 $('#them').onclick=()=>moHen(CD,{bang:true,trung:trungMoi,k:(CD.khoang||[{}])[0].ma});
 $('#than').addEventListener('click',e=>{if(!HL||Date.now()-vuaKeo<300||!e.target.classList.contains('tr'))return;const g=e.target.closest('.dg[data-k]');if(!g)return;const R=e.target.getBoundingClientRect(),t=Math.floor(tg((e.clientX-R.left)/R.width*W())/(15*P))*15*P;moHen(CD,{bang:true,trung:trungMoi,k:g.dataset.k,bd:t});});
 /* bộ lọc */
-$('#q').oninput=()=>{ve();const t=$('.ch.tim');if(t)t.scrollIntoView({block:'center',inline:'center'});};$('#zoom').oninput=ve;
+$('#q').oninput=()=>{ve();const t=$('.ch.tim');if(t)t.scrollIntoView({block:'center',inline:'center'});};$('#zoom').oninput=ve;goiYBien($('#q'),()=>Object.values(tat()).map(x=>x.bs));
 $('#ckd').onchange=e=>{const k=e.target.value;e.target.checked?an.delete(k):an.add(k);ve();};
 let hx;function ngheXong(){if(hx)hx();hx=null;XONG={};if($('#ht').checked)hx=L.on('tiendo',{by:'kttt',tu:ngs[0],den:ngs[ngs.length-1]+864e5},v=>{XONG=v||{};ve();},e=>bao(L.loi(e),true));}
 $('#ht').onchange=()=>{ngheXong();ve();};$('#tu').onchange=()=>{if($('#den').value<$('#tu').value)$('#den').value=$('#tu').value;tinhNgay();ngheXong();ve();};$('#den').onchange=()=>{tinhNgay();ngheXong();ve();};

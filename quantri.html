@@ -82,6 +82,7 @@ async function napBaoGia(t){
   const viec=[];for(const p in BP)viec.push(['kh/'+p,()=>goi(BP[p])]);
   for(const v in BV){const i=BV[v].reduce((a,b)=>kd(K.r[b][3])>kd(K.r[a][3])?b:a),p=bien(K.r[i][1]);if(p)viec.push(['vin/'+v,()=>p]);else viec.push(['kh/'+v,()=>goi(BV[v])]);}
   let u={},n=0,len=0;for(let i=0;i<viec.length;i++){const s=viec[i][1]();u[viec[i][0]]=s;len+=s.length;if(++n>=400||len>2e6||i===viec.length-1){await L.up(u);u={};n=len=0;buoc((i+1)/viec.length,`Đang nạp khách hàng: ${(i+1).toLocaleString('en-US')} / ${viec.length.toLocaleString('en-US')}`);}}
+  await L.up({bien:Object.keys(BP).filter(p=>p.length>4&&p.length<11).sort().join(',')});
   buoc(1,`Xong: ${K.meta.ro.toLocaleString('en-US')} RO, ${Object.keys(BP).length.toLocaleString('en-US')} biển số.`);
 }
 </script></body></html>

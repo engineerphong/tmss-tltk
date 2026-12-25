@@ -104,7 +104,7 @@ tr:hover td.stt .x{opacity:1}
 .notes{margin-top:12px;font-size:9.5px;font-style:italic;color:#333;line-height:1.35}
 .pageno{text-align:right;font-size:9.5px;font-style:italic;color:#555;margin-top:4px}
 /* autocomplete */
-.ac{position:absolute;z-index:50;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(11,46,111,.18);max-height:300px;overflow:auto;min-width:380px;font-size:12px}
+.ac{position:absolute;z-index:90;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(11,46,111,.18);max-height:300px;overflow:auto;min-width:380px;font-size:12px}
 .ac div{padding:6px 10px;cursor:pointer;border-bottom:1px solid #F0F2F6;display:flex;gap:10px;justify-content:space-between}
 .ac div.sel,.ac div:hover{background:#EEF3FC}
 .ac b{color:var(--navy);white-space:nowrap}
@@ -2987,6 +2987,10 @@ function fillKH(ids,silent){
   if(r[5]&&findModel(r[5])&&S.model!==findModel(r[5]))setModel(r[5]);
   $('khInfo').textContent=`✓ KH cũ: ${ids.length} lượt vào xưởng · gần nhất ${r[3].slice(0,10)} · RO ${r[0]} · CVDV ${KH.v[r[2]]} — bấm "Lịch sử sửa chữa" để xem chi tiết`;
   render();return true;}
+/* gợi ý chỉ có biển số; chọn 1 biển số mới tải thông tin khách và ghi nhật ký */
+let BIENS=[];L.bien().then(a=>BIENS=a);
+function acKH(q){const p=nPlate(q);if(p.length<3)return [];const a=[],g=[];for(const b of BIENS){const i=b.indexOf(p);if(i>=0)(i?g:a).push(b);}return a.concat(g).slice(0,15).map(b=>({value:b,html:'<b>'+esc(b)+'</b>'}));}
+attachAC($('bienSo'),acKH,it=>{$('bienSo').value=S.f.bienSo=it.value;traBien();});
 async function traBien(){const v=$('bienSo').value,xe=XEID,ids=await napKH(v,'Tra khách hàng');if($('bienSo').value!==v||XEID!==xe)return;if(ids.length)fillKH(ids);else $('khInfo').textContent=v?'Biển số này chưa có trong dữ liệu KPI 2025–2026, nhập tay thông tin KH.':'';}
 $('bienSo').addEventListener('change',traBien);
 $('vin').addEventListener('change',async()=>{const ids=await napKH($('vin').value,'Tra khách hàng');if(ids.length)fillKH(ids);});
@@ -2996,7 +3000,7 @@ function openLS(q){$('lsm').classList.add('show');$('lsQ').value=q||'';showLS(q)
 async function showLS(q){LS.ids=[];LS.sel=0;drawLS();if(!q)return;$('lsBody').innerHTML='<div class="empty-note">Đang tải…</div>';LS.ids=await napKH(q,'Xem lịch sử');drawLS();}
 function drawLS(){const b=$('lsBody');
   $('lsMeta').textContent=`Data: ${KH.meta.ro.toLocaleString('en-US')} RO (KPI 2025–2026) · phụ tùng: ${KH.meta.ptro.toLocaleString('en-US')} RO`;
-  if(!LS.ids.length){b.innerHTML=`<div class="empty-note">${$('lsQ').value?'Không tìm thấy biển số / VIN này trong data.':'Gõ đủ biển số hoặc số VIN rồi nhấn Enter để xem lịch sử.'}</div>`;return;}
+  if(!LS.ids.length){b.innerHTML=`<div class="empty-note">${$('lsQ').value?'Không tìm thấy biển số / VIN này trong data.':'Gõ biển số rồi chọn trong gợi ý, hoặc gõ đủ số VIN rồi nhấn Enter.'}</div>`;return;}
   const r0=KH.r[LS.ids[0]],c0=KH.c[r0[9]];
   let h=`<div class="lsg"><div class="lsp"><h4>Thông tin khách hàng</h4><div><span>KH:</span> <b>${esc(c0[0])}</b> &nbsp; <span>Địa chỉ:</span> ${esc(addr(c0))}<br><span>Người liên hệ:</span> ${esc(c0[4])} &nbsp; <span>SĐT:</span> <b>${esc(c0[5])}</b></div></div>
     <div class="lsp"><h4>Thông tin xe</h4><div><span>BSX:</span> <b>${esc(r0[1])}</b> &nbsp; <span>VIN:</span> <b>${esc(r0[6])}</b><br><span>Mã kiểu xe:</span> ${esc(r0[5])} &nbsp; <span>Số lượt 2025–2026:</span> <b>${LS.ids.length}</b> &nbsp; <span>Tổng DT thực tế:</span> <b>${fmt(LS.ids.reduce((a,i)=>a+(+KH.r[i][10]||0),0))}</b></div></div></div>
@@ -3078,6 +3082,7 @@ $('lsClose').onclick=()=>$('lsm').classList.remove('show');
 $('lsm').addEventListener('mousedown',e=>{if(e.target.id==='lsm')$('lsm').classList.remove('show');});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('lsm').classList.remove('show');});
 $('lsQ').addEventListener('change',()=>showLS($('lsQ').value));
+attachAC($('lsQ'),q=>{const a=acKH(q);return a.some(x=>nPlate(x.value)===nPlate(q))?[]:a;},it=>{$('lsQ').value=it.value;showLS(it.value);});
 $('lsUse').onclick=()=>{if(LS.ids.length){fillKH([...new Set([LS.ids[LS.sel],...LS.ids])]);$('lsm').classList.remove('show');}};
 $('btnNew').onclick=()=>{if(!confirm('Xóa toàn bộ để làm báo giá mới?'))return;S=blank();uid=1;$('model').value='';$('khInfo').textContent='';FIELDS.forEach(f=>$(f).value=S.f[f]||'');CKS.forEach(id=>$(id).checked=false);render();};
 // tự giãn ô yêu cầu s/c

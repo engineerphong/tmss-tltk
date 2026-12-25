@@ -17,6 +17,27 @@ function hop(tieude, html, rong) { dongHop(); const n = document.createElement('
 function dongHop() { document.querySelectorAll('.mnen').forEach(e => e.remove()); }
 addEventListener('keydown', e => { if (e.key === 'Escape') dongHop(); });
 
+/* gợi ý biển số khi gõ từ 3 ký tự (đầu, giữa hay cuối biển đều được); nguon() trả danh sách biển số, bỏ trống = toàn bộ biển số đã có dữ liệu */
+function goiYBien(o, nguon, chon) {
+  let el = null, vt = -1, luot = 0;
+  const dong = () => { luot++; if (el) el.remove(); el = null; vt = -1; };
+  const lay = b => { dong(); o.value = b; for (const s of ['input', 'change']) o.dispatchEvent(new Event(s)); dong(); if (chon) chon(); };
+  const danh = i => { vt = i; [...el.children].forEach((d, j) => d.classList.toggle('sel', j === i)); if (i >= 0) el.children[i].scrollIntoView({ block: 'nearest' }); };
+  const mo = async () => {
+    dong(); const p = bien(o.value), n = luot; if (p.length < 3) return;
+    const ds = await (nguon ? nguon() : L.bien()); if (n !== luot || document.activeElement !== o) return;
+    const a = [], g = []; for (const b of new Set(ds)) { const i = b.indexOf(p); if (i < 0 || b === p) continue; (i ? g : a).push(b); }
+    const kq = a.concat(g).slice(0, 12); if (!kq.length) return;
+    const r = o.getBoundingClientRect(); el = document.createElement('div'); el.className = 'goiy'; el.style.cssText = `left:${r.left}px;top:${r.bottom + 2}px;min-width:${r.width}px`;
+    kq.forEach(b => { const i = b.indexOf(p), d = document.createElement('div'); d.innerHTML = esc(b.slice(0, i)) + '<b>' + esc(p) + '</b>' + esc(b.slice(i + p.length)); d.onmousedown = e => { e.preventDefault(); lay(b); }; el.append(d); });
+    document.body.append(el);
+  };
+  o.setAttribute('autocomplete', 'off'); o.addEventListener('input', mo); o.addEventListener('blur', dong);
+  o.addEventListener('keydown', e => { if (!el) return; const n = el.children.length;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); danh(e.key === 'ArrowDown' ? (vt + 1) % n : (vt < 1 ? n : vt) - 1); }
+    else if (e.key === 'Enter') { if (vt < 0) return dong(); e.preventDefault(); e.stopImmediatePropagation(); lay(el.children[vt].textContent); }
+    else if (e.key === 'Escape') { e.stopPropagation(); dong(); } }, true);
+}
 const chonBan = (CD, v) => `<select class="i" name="ban"><option value="">— Chưa phân —</option>${(CD.ban || []).map((t, i) => `<option value="${i + 1}" ${v === i + 1 ? 'selected' : ''}>${i + 1}. ${esc(t)}</option>`).join('')}</select>`;
 const chonCV = v => `<select class="i" name="cv">${Object.entries(LOAI).map(([k, a]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${a[1]}</option>`).join('')}</select>`;
 const chonKhoang = (CD, v) => `<select class="i" name="k"><option value="">— Để ở Xe chờ —</option>${(CD.khoang || []).map(k => `<option ${k.ma === v ? 'selected' : ''}>${esc(k.ma)}</option>`).join('')}</select>`;
@@ -25,7 +46,7 @@ const tuGio = v => new Date(v).getTime();
 function moHen(CD, m = {}) {
   const d = m.bd || (() => { const x = new Date(L.now() + 36e5); x.setMinutes(0, 0, 0); return x.getTime(); })();
   const f = hop('Tạo hẹn', `<form><div class="f"><label>Biển số *</label><input class="i" name="bs" required autocomplete="off"><label>Khách hàng</label><input class="i" name="kh"><label>Số điện thoại</label><input class="i" name="sdt" inputmode="tel"><label>Loại CV</label>${chonCV('BD')}<label>Giờ hẹn KH tới *</label><input class="i" type="datetime-local" name="g" required value="${isoDT(d)}"><label>CVDV</label>${chonBan(CD, m.ban)}${m.bang ? `<label>Khoang</label>${chonKhoang(CD, m.k)}<label>Bắt đầu</label><input class="i" type="datetime-local" name="bd" required value="${isoDT(d)}"><label>Kết thúc</label><input class="i" type="datetime-local" name="kt" required value="${isoDT(d + 36e5)}">` : ''}</div><div class="nut"><button class="b do">Lưu hẹn</button></div></form>`).querySelector('form');
-  if (m.khoa) f.ban.disabled = true; f.bs.focus();
+  if (m.khoa) f.ban.disabled = true; goiYBien(f.bs); f.bs.focus();
   f.onsubmit = async e => { e.preventDefault(); const nut = f.querySelector('button.do'), t = tuGio(f.g.value), bs = bien(f.bs.value), ban = +f.ban.value || null, k = m.bang && f.k.value || null, bd = k ? tuGio(f.bd.value) : null, kt = k ? tuGio(f.kt.value) : null;
     if (!bs) return bao('Nhập biển số.', true); if (k && !(kt > bd)) return bao('Giờ kết thúc phải sau giờ bắt đầu.', true); if (k && m.trung && m.trung(k, bd, kt)) return; nut.disabled = true;
     if (await lam(async () => { const sh = await L.soLenh('H'), id = L.id();

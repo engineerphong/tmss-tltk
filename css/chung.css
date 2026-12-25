@@ -24,3 +24,5 @@ button,input,select,textarea{font:inherit;color:inherit}
 table.t{width:100%;border-collapse:collapse;background:#fff}
 table.t th{color:var(--navy);text-align:left;background:#fff;border-bottom:2px solid var(--navy);padding:6px 8px;white-space:nowrap;position:sticky;top:0}
 table.t td{border-bottom:1px solid #E5E9F1;padding:5px 8px}
+.goiy{position:fixed;z-index:60;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 30px rgba(11,46,111,.2);max-height:300px;overflow:auto}
+.goiy div{padding:7px 12px;cursor:pointer;border-bottom:1px solid #F0F2F6;font-size:15px;letter-spacing:.3px}.goiy b{color:var(--navy)}.goiy div.sel,.goiy div:hover{background:#EEF3FC}

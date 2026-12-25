@@ -74,6 +74,9 @@
       return giaiNen(b64);
     })().catch(e => { giaP = null; throw e; });
   }
+  /* ---------- gợi ý biển số: chỉ có biển số, không có tên / SĐT khách; tải 1 lần mỗi lần đăng nhập ---------- */
+  let bienP = null;
+  const bien = () => bienP = bienP || kho.get(P('bien')).then(s => s ? s.split(',') : []).catch(() => { bienP = null; return []; });
   async function nen(o) { const b = new Uint8Array(await new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()); let s = ''; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode.apply(null, b.subarray(i, i + 32768)); return btoa(s); }
   async function giaiNen(s) { const b = Uint8Array.from(atob(s), c => c.charCodeAt(0)); return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text()); }
 
@@ -90,7 +93,7 @@
   }
 
   const LTK = window.LTK = {
-    THU, TS, VAITRO, QUYEN, kho, P, now, ngayKey, gia, nen, docKH,
+    THU, TS, VAITRO, QUYEN, kho, P, now, ngayKey, gia, bien, nen, docKH,
     get me() { return me; }, get cn() { return cn; }, datCN: v => { cn = v; },
     on: (p, o, cb, loi) => kho.on(P(p), o, cb, loi), get: (p, o) => kho.get(P(p), o), id: kho.id,
     up: v => kho.up(Object.fromEntries(Object.entries(v).map(([k, x]) => [P(k), x]))),
