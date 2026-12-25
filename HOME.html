@@ -45,7 +45,7 @@ body{overflow:hidden}
   <img src="img/logo.png" alt="Toyota"><div class="ten">TOYOTA LÝ THƯỜNG KIỆT<small>Hệ thống điều hành dịch vụ nội bộ</small></div>
   <form id="the">
     <h1 id="td">Đăng nhập</h1>
-    <div class="o" id="oVt"><label for="vt">Bộ phận</label><select id="vt"><option value="letan">Lễ tân</option><option value="cvdv">CVDV</option><option value="dieuphoi">Điều phối</option><option value="hotline">Hotline</option></select></div>
+    <div class="o" id="oVt"><label for="vt">Bộ phận</label><select id="vt"><option value="letan">Lễ tân</option><option value="cvdv">CVDV</option><option value="dieuphoi">Điều phối</option><option value="hotline">Hotline</option><option value="ktv">KTV</option></select></div>
     <div class="o"><label for="dl">Đại lý</label><select id="dl"></select></div>
     <div class="o" id="oTen"><label for="ten">Tên đăng nhập</label><select id="ten"></select></div>
     <div class="o" id="oEm" hidden><label for="em">Email quản trị</label><input id="em" type="email" autocomplete="username"></div>
@@ -105,7 +105,7 @@ function vaoApp(){const m=L.me;$('dn').style.display='none';$('app').style.displ
   $('ai').innerHTML='<span></span><button class="b" id="dmk">Đổi mật khẩu</button><button class="b" id="thoat">Thoát</button>';
   $('ai').firstChild.textContent=m.ten;const s=document.createElement('small');s.textContent=' · '+L.VAITRO[m.vaitro]+' · '+L.cn+(L.THU?' · chạy thử':'');$('ai').firstChild.append(s);
   $('thoat').onclick=()=>L.ra();
-  $('dmk').onclick=async()=>{const cu=prompt('Mật khẩu hiện tại:');if(!cu)return;const mo=prompt('Mật khẩu mới (từ 8 ký tự):');if(!mo)return;if(mo.length<8)return alert('Mật khẩu cần từ 8 ký tự.');try{await L.kho.doiMK(cu,mo);alert('Đã đổi mật khẩu.');}catch(e){alert(L.loi(e));}};
+  if(m.vaitro==='ktv')$('dmk').remove();else $('dmk').onclick=async()=>{const cu=prompt('Mật khẩu hiện tại:');if(!cu)return;const mo=prompt('Mật khẩu mới (từ 8 ký tự):');if(!mo)return;if(mo.length<8)return alert('Mật khẩu cần từ 8 ký tự.');try{await L.kho.doiMK(cu,mo);alert('Đã đổi mật khẩu.');}catch(e){alert(L.loi(e));}};
   L.on('danhba/'+m.uid,null,v=>{if(!v||v.vaitro!==m.vaitro)L.ra();});
   if(!L.THU)L.kho.on('.info/connected',null,v=>{clearTimeout(vaoApp.t);if(v)$('mat').style.display='none';else vaoApp.t=setTimeout(()=>$('mat').style.display='block',4000);});
   const q=L.QUYEN[m.vaitro],t=sessionStorage.getItem('ltk-tab');L.mo(q.includes(t)?t:q[0]);}

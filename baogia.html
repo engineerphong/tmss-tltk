@@ -3018,7 +3018,7 @@ $('xeXong').onclick=async()=>{
   const gioCong=jobs.reduce((a,j)=>a+(+((findJob(S.model,j.code)||[])[2])||0),0);
   $('xeXong').disabled=true;
   try{
-    const ro=x.ro||await L.soLenh('S',DAU({rodau:await L.get('caidat/rodau')})),u={},nd=jobs.map(j=>j.name).join('; ').slice(0,300);
+    const ro=x.ro||await L.soLenh('S'),u={},nd=jobs.map(j=>j.name).join('; ').slice(0,300);
     const v={gx:gx.getTime(),nd};if(!x.ro)v.ro=ro;
     if(x.tt!=='xong'){
       const c=await L.get('tiendo/'+id),san=c&&c.tt==='hen'&&c.k; // hẹn đã được xếp khoang thì giữ nguyên chỗ

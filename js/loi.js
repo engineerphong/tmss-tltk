@@ -2,8 +2,8 @@
 (() => {
   const C = window.CAU_HINH, TS = { '.sv': 'timestamp' };
   const THU = !(C.firebase && C.firebase.apiKey);
-  const QUYEN = { letan: ['letan', 'tiendo'], cvdv: ['letan', 'baogia', 'tiendo'], dieuphoi: ['tiendo', 'letan'], hotline: ['letan', 'tiendo'], master: ['letan', 'baogia', 'tiendo', 'quantri'] };
-  const VAITRO = { letan: 'Lễ tân', cvdv: 'CVDV', dieuphoi: 'Điều phối', hotline: 'Hotline', master: 'Quản trị' };
+  const QUYEN = { letan: ['letan', 'tiendo'], cvdv: ['letan', 'baogia', 'tiendo'], dieuphoi: ['tiendo', 'letan'], hotline: ['letan', 'tiendo'], ktv: ['tiendo'], master: ['letan', 'baogia', 'tiendo', 'quantri'] };
+  const VAITRO = { letan: 'Lễ tân', cvdv: 'CVDV', dieuphoi: 'Điều phối', hotline: 'Hotline', ktv: 'KTV', master: 'Quản trị' };
   let cn = C.daiLy[0], me = null, lech = 0;
 
   /* ---------- kho Firebase ---------- */
@@ -96,7 +96,8 @@
     up: v => kho.up(Object.fromEntries(Object.entries(v).map(([k, x]) => [P(k), x]))),
     tang: p => kho.tang(P(p)),
     /* số lệnh theo dạng TMSS: S/H + mã đại lý + năm tháng ngày + 3 số thứ tự trong ngày */
-    async soLenh(chu, dau) { const n = await kho.tang(P(`dem/${ngayKey()}/${chu === 'S' ? 'RO' : 'H'}`)); return chu + ({ 'TLTK-TP': '08061' }[cn] || '08060') + String(ngayKey()).slice(2) + String(dau - 1 + n).padStart(3, '0'); },
+    /* S08060 + yyMMdd + số thứ tự trong ngày (001, 002…), giống cách TMSS đánh số */
+    async soLenh(chu) { const n = await kho.tang(P(`dem/${ngayKey()}/${chu === 'S' ? 'RO' : 'H'}`)); return chu + ({ 'TLTK-TP': '08061' }[cn] || '08060') + String(ngayKey()).slice(2) + String(n).padStart(3, '0'); },
     async vao(email, mk, nho) { return LTK.nhan(await kho.vao(email, mk, nho)); },
     async nhan(uid) { const x = uid && await kho.get(P('danhba/' + uid)); me = x ? { uid, ...x } : null; if (x) try { me.sdt = (await kho.get(P('hoso/' + uid + '/sdt'))) || ''; } catch (e) { me.sdt = ''; } if (uid && !x) await kho.ra(); return me; },
     async ra() { await kho.ra(); location.reload(); },
