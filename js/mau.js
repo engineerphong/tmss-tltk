@@ -15,9 +15,9 @@ window.MAU = () => {
   };
   const k = (bs, cv, tt, o = {}) => ({ bs, cv, so: cv + '0', cvdv: 'Hồng', ban: 1, tt, mo: 1, toi: g(7, 30), gx: g(17), ...o });
   const tiendo = {
-    t1: k('51B10001', 'BD', 'kehoach', { k: '2.EM2', bd: n + 40 * p, kt: n + 100 * p, hen: true, ro: 'S08060-MAU-1' }), t2: k('51B10002', 'SCC', 'dangsua', { k: '6.GJ6', bd: n - 90 * p, kt: n + 60 * p, bdtt: n - 90 * p }),
-    t3: k('51B10003', 'SCC', 'dangsua', { k: '7.GJ7', bd: n - 180 * p, kt: n - 30 * p, bdtt: n - 180 * p, gx: n - 10 * p }), t4: k('51B10004', 'LD', 'dung', { k: '8.GJ8', bd: n - 60 * p, kt: n + 60 * p, bdtt: n - 60 * p, lydo: 'Chờ phụ tùng' }),
-    t5: k('51B10005', 'BD', 'cho', { hen: true, dai: 60 }), t6: k('51B10006', 'SCC', 'cho', { dai: 120 }), t7: k('51B10007', 'SCC', 'dungngoai', { lydo: 'Chờ ý kiến khách hàng', dai: 90 })
+    t1: k('51B10001', 'BD', 'kehoach', { kc: true, ut: true, k: '2.EM2', bd: n + 40 * p, kt: n + 100 * p, hen: true, ro: 'S08060-MAU-1' }), t2: k('51B10002', 'SCC', 'dangsua', { k: '6.GJ6', bd: n - 90 * p, kt: n + 60 * p, bdtt: n - 90 * p }),
+    t3: k('51B10003', 'SCC', 'dangsua', { ban: 2, cvdv: 'Tài', k: '7.GJ7', bd: n - 180 * p, kt: n - 30 * p, bdtt: n - 180 * p, gx: n - 10 * p }), t4: k('51B10004', 'LD', 'dung', { k: '8.GJ8', bd: n - 60 * p, kt: n + 60 * p, bdtt: n - 60 * p, lydo: 'Chờ phụ tùng' }),
+    t5: k('51B10005', 'BD', 'cho', { hen: true, dai: 60 }), t6: k('51B10006', 'SCC', 'cho', { kc: true, dai: 120 }), t7: k('51B10007', 'SCC', 'dungngoai', { lydo: 'Chờ ý kiến khách hàng', dai: 90 })
   };
   tiendo.h1 = { bs: '51F00006', cv: 'BD', hen: true, sh: 'H08060-MAU-1', tt: 'hen', mo: 1, toi: g(9, 30), cvdv: 'Phúc', ban: 3, k: '3.EM3', bd: g(10), kt: g(11), dai: 60 };
   tiendo.h2 = { bs: '51M00007', cv: 'SCC', hen: true, sh: 'H08060-MAU-2', tt: 'hen', mo: 1, toi: g(16), cvdv: '', dai: 60 };

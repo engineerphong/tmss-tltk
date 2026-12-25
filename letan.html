@@ -73,7 +73,7 @@ function moXe(id){const x=XE[id];if(!x)return;const hen=x.tt==='hen',cua=LT||CV&
     for(const k in v)u[`xe/${id}/${k}`]=v[k];return lam(()=>L.up(u));};
   f.onsubmit=async e=>{e.preventDefault();if(await luu()){dongHop();bao('Đã lưu');}};
   f.onclick=async e=>{const a=e.target.dataset.a;if(!a)return;
-    if(a==='huy'){if(e.target.dataset.c){const u={[`xe/${id}/tt`]:'huy'};if(x.td&&!x.ro)u['tiendo/'+id]=null;await lam(()=>L.up(u),'Đã hủy '+x.bs);dongHop();}else{e.target.dataset.c=1;e.target.textContent='Bấm lần nữa để hủy';}return;}
+    if(a==='huy'){if(e.target.dataset.c){const u={[`xe/${id}/tt`]:'huy'};if(x.td&&x.tt!=='xong')u['tiendo/'+id]=null;await lam(()=>L.up(u),'Đã hủy '+x.bs);dongHop();}else{e.target.dataset.c=1;e.target.textContent='Bấm lần nữa để hủy';}return;}
     if(!await luu())return;const x2={...XE[id]};
     if(a==='toi'){await lam(async()=>{const s=await so(x2.cv);await L.up({[`xe/${id}/tt`]:'cho',[`xe/${id}/vao`]:L.TS,[`xe/${id}/so`]:s,...(x2.td?{[`tiendo/${id}/den`]:L.TS}:{})});},'Khách đã tới, chuyển sang danh sách chờ');}
     if(a==='dung')await dat(id,{tt:'dungtiep'},'Đã dừng tiếp nhận');
