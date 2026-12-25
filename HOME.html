@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Toyota Lý Thường Kiệt · Điều hành dịch vụ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/chung.css">
+<style>
+body{overflow:hidden}
+#dn{height:100%;display:grid;grid-template-columns:1.15fr 1fr;background:#fff}
+#anh{background:#1a1412 url(img/nen.jpg) 30% center/cover}
+#phai{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;overflow:auto;background:linear-gradient(180deg,#F7F8FB,#E9EDF5)}
+#phai>img{height:62px;margin-bottom:8px}
+#phai .ten{color:var(--navy);font-weight:700;font-size:17px;margin-bottom:18px;text-align:center}
+#phai .ten small{display:block;font-weight:400;color:var(--mut);font-size:13px;margin-top:2px}
+#the{width:min(430px,100%);background:#fff;border-radius:8px;box-shadow:0 14px 44px rgba(11,46,111,.16);padding:28px}
+#the h1{margin:0 0 18px;text-align:center;font-size:28px;color:#111}
+.o{position:relative;margin-bottom:16px}
+.o label{position:absolute;top:-8px;left:12px;background:#fff;padding:0 5px;font-size:12px;color:#666}
+.o input,.o select{width:100%;height:44px;border:1px solid #BFC5D0;border-radius:4px;padding:0 14px;font-size:15px;background:#fff}
+.o input:focus,.o select:focus{outline:2px solid #F3A5AD;border-color:var(--red)}
+.o button{position:absolute;right:6px;top:7px;border:0;background:none;color:#666;height:30px;cursor:pointer;font-size:12px}
+#vt{border:2px solid var(--red);font-weight:700;color:var(--red)}
+#dnNut{width:100%;height:46px;border:0;border-radius:4px;background:var(--red);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+#dnNut:disabled{opacity:.6}
+.hang{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:14px}
+.hang input{accent-color:var(--red);width:17px;height:17px;vertical-align:-4px;margin-right:6px}
+.lk{border:0;background:none;color:#444;cursor:pointer;padding:0;font-size:13px;text-decoration:underline}
+#loi{color:#B42318;min-height:18px;margin-bottom:8px;font-size:13px}
+#thu{margin-top:14px;padding:9px 12px;border-radius:6px;background:#FFF7E0;border:1px solid #F1D48A;font-size:12.5px}
+#app{height:100%;display:none;flex-direction:column}
+#thanh{display:flex;align-items:stretch;gap:2px;background:#fff;border-bottom:1px solid var(--line);padding:0 12px;height:46px;flex:none}
+#thanh img{height:30px;align-self:center;margin-right:12px}
+#tabs{display:flex;flex:1;overflow:auto}
+#tabs button{border:0;background:none;color:#56607A;font-weight:700;font-size:14px;padding:0 16px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+#tabs button.on{color:var(--navy);border-color:var(--red)}
+#ai{display:flex;align-items:center;gap:10px;white-space:nowrap;color:var(--navy);font-weight:700}
+#ai small{font-weight:400;color:var(--mut)}
+#khung{flex:1;position:relative}
+#khung iframe{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden}
+#khung iframe.on{visibility:visible}
+#mat{display:none;background:#B42318;color:#fff;text-align:center;padding:3px;font-size:12px}
+@media(max-width:820px){#dn{grid-template-columns:1fr}#anh{display:none}#thanh>img,#ai small{display:none}}
+</style></head><body>
+<div id="dn"><div id="anh" role="img" aria-label="Đại lý Toyota"></div><div id="phai">
+  <img src="img/logo.png" alt="Toyota"><div class="ten">TOYOTA LÝ THƯỜNG KIỆT<small>Hệ thống điều hành dịch vụ nội bộ</small></div>
+  <form id="the">
+    <h1 id="td">Đăng nhập</h1>
+    <div class="o" id="oVt"><label for="vt">Bộ phận</label><select id="vt"><option value="letan">Lễ tân</option><option value="cvdv">CVDV</option><option value="dieuphoi">Điều phối</option></select></div>
+    <div class="o"><label for="dl">Đại lý</label><select id="dl"></select></div>
+    <div class="o" id="oTen"><label for="ten">Tên đăng nhập</label><select id="ten"></select></div>
+    <div class="o" id="oEm" hidden><label for="em">Email quản trị</label><input id="em" type="email" autocomplete="username"></div>
+    <div class="o"><label for="mk">Mật khẩu</label><input id="mk" type="password" autocomplete="current-password" required><button type="button" id="mat1">Hiện</button></div>
+    <div class="hang"><label><input type="checkbox" id="nho">Ghi nhớ đăng nhập</label><button type="button" class="lk" id="quen">Quên mật khẩu?</button></div>
+    <div id="loi" role="alert"></div>
+    <button id="dnNut">Đăng nhập</button>
+    <div id="thu" hidden><b>Bản chạy thử, dữ liệu mẫu.</b> Mật khẩu mọi tài khoản: <b>123456</b>. Mở thêm tab trình duyệt để đăng nhập vai khác và xem đồng bộ. <button type="button" class="lk" id="xoaMau">Làm lại dữ liệu mẫu</button></div>
+  </form>
+  <button class="lk" id="qt" style="margin-top:16px">Đăng nhập quản trị</button>
+</div></div>
+<div id="app"><div id="mat">Mất kết nối. Dữ liệu trên màn có thể đã cũ, đang thử kết nối lại…</div>
+  <div id="thanh"><img src="img/logo.png" alt="Toyota"><div id="tabs" role="tablist"></div><div id="ai"></div></div><div id="khung"></div></div>
+<script src="js/cau-hinh.js"></script><script src="js/firebase.js"></script><script src="js/mau.js"></script><script src="js/loi.js"></script>
+<script>
+const $=id=>document.getElementById(id),L=LTK;
+const MAN={letan:['Dashboard lễ tân','letan.html'],baogia:['Báo giá · Lịch sử sửa chữa','baogia.html'],tiendo:['Tiến độ sửa chữa','tiendo.html'],quantri:['Quản trị','quantri.html']};
+let danhba={},cheDo='nv',khoiTao=false;
+CAU_HINH.daiLy.forEach(d=>$('dl').add(new Option(d,d)));
+$('thu').hidden=!L.THU;
+function veTen(){const v=$('vt').value,cu=localStorage.getItem('ltk-ten-'+v);$('ten').innerHTML='';
+  Object.entries(danhba).filter(([,x])=>x.vaitro===v).sort((a,b)=>(a[1].ban||0)-(b[1].ban||0)||a[1].ten.localeCompare(b[1].ten,'vi')).forEach(([u,x])=>$('ten').add(new Option(x.ten,u)));
+  if(cu&&danhba[cu])$('ten').value=cu;
+  if(!$('ten').options.length)$('ten').add(new Option('Chưa có tài khoản, nhờ Quản trị tạo',''));}
+async function napTen(){L.datCN($('dl').value);try{danhba=await L.get('danhba')||{};khoiTao=!Object.keys(danhba).length;}catch(e){$('loi').textContent=L.loi(e);}
+  if(khoiTao&&!L.THU){doiCheDo('dau');}veTen();}
+function doiCheDo(c){cheDo=c;const q=c!=='nv';$('oVt').hidden=$('oTen').hidden=q;$('oEm').hidden=!q||L.THU;$('td').textContent=c==='dau'?'Tạo tài khoản quản trị':q?'Quản trị':'Đăng nhập';$('dnNut').textContent=c==='dau'?'Tạo tài khoản':'Đăng nhập';
+  $('qt').textContent=q?'Về đăng nhập nhân viên':'Đăng nhập quản trị';$('mk').autocomplete=c==='dau'?'new-password':'current-password';$('loi').textContent=c==='dau'?'Lần đầu sử dụng: nhập email của Anh và đặt mật khẩu (từ 8 ký tự).':'';}
+$('vt').value=localStorage.getItem('ltk-vt')||'letan';$('vt').onchange=()=>{veTen();$('mk').focus();};$('dl').onchange=napTen;$('ten').onchange=()=>$('mk').focus();
+$('mat1').onclick=()=>{const h=$('mk').type==='password';$('mk').type=h?'text':'password';$('mat1').textContent=h?'Ẩn':'Hiện';};
+$('qt').onclick=()=>doiCheDo(cheDo==='nv'?(khoiTao&&!L.THU?'dau':'qt'):'nv');
+$('xoaMau').onclick=()=>L.kho.xoaMau();
+$('quen').onclick=async()=>{if(cheDo==='nv'){$('loi').textContent='Báo Quản trị cấp lại mật khẩu cho Anh/Chị.';return;}
+  if(!$('em').value){$('loi').textContent='Nhập email quản trị trước.';return;}try{await L.kho.quen($('em').value.trim());}catch(e){}$('loi').textContent='Nếu email đúng, thư đặt lại mật khẩu đã được gửi.';};
+$('the').onsubmit=async e=>{e.preventDefault();const mk=$('mk').value;$('loi').textContent='';$('dnNut').disabled=true;
+  try{
+    let m;
+    if(cheDo==='dau'){if(mk.length<8)throw{message:'mật khẩu cần từ 8 ký tự'};const u=await L.kho.taoToi($('em').value.trim(),mk);await L.up({['danhba/'+u]:{ten:'Quản trị',vaitro:'master'}});m=await L.nhan(u);}
+    else if(cheDo==='qt')m=await L.vao(L.THU?'master':$('em').value.trim(),mk,$('nho').checked);
+    else{const u=$('ten').value;if(!u)throw{message:'chưa chọn tên'};m=await L.vao(danhba[u].email,mk,$('nho').checked);localStorage.setItem('ltk-vt',$('vt').value);localStorage.setItem('ltk-ten-'+$('vt').value,u);}
+    if(!m)throw{message:'tài khoản đã bị khóa'};
+    vaoApp();
+  }catch(x){$('loi').textContent=L.loi(x);$('mk').select();}
+  $('dnNut').disabled=false;};
+/* ---------- khung ứng dụng ---------- */
+const khung={};
+async function taiMan(k){const f=document.createElement('iframe');f.title=MAN[k][0];khung[k]=f;
+  const nhung=document.getElementById('nhung-'+k);if(nhung)f.srcdoc=decodeURIComponent(escape(atob(nhung.textContent)));else f.src=MAN[k][1];
+  $('khung').append(f);return f;}
+L.mo=(k,tin)=>{if(!L.QUYEN[L.me.vaitro].includes(k))return;
+  if(tin)L.tin=tin;
+  if(!khung[k])taiMan(k);else if(tin&&khung[k].contentWindow.nhanTin)khung[k].contentWindow.nhanTin(tin);
+  for(const x in khung)khung[x].classList.toggle('on',x===k);
+  document.querySelectorAll('#tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.k===k);b.setAttribute('aria-selected',b.dataset.k===k);});sessionStorage.setItem('ltk-tab',k);};
+function vaoApp(){const m=L.me;$('dn').style.display='none';$('app').style.display='flex';
+  $('tabs').innerHTML='';L.QUYEN[m.vaitro].forEach(k=>{const b=document.createElement('button');b.textContent=MAN[k][0];b.dataset.k=k;b.role='tab';b.onclick=()=>L.mo(k);$('tabs').append(b);});
+  $('ai').innerHTML='<span></span><button class="b" id="dmk">Đổi mật khẩu</button><button class="b" id="thoat">Thoát</button>';
+  $('ai').firstChild.textContent=m.ten;const s=document.createElement('small');s.textContent=' · '+L.VAITRO[m.vaitro]+' · '+L.cn+(L.THU?' · chạy thử':'');$('ai').firstChild.append(s);
+  $('thoat').onclick=()=>L.ra();
+  $('dmk').onclick=async()=>{const cu=prompt('Mật khẩu hiện tại:');if(!cu)return;const mo=prompt('Mật khẩu mới (từ 8 ký tự):');if(!mo)return;if(mo.length<8)return alert('Mật khẩu cần từ 8 ký tự.');try{await L.kho.doiMK(cu,mo);alert('Đã đổi mật khẩu.');}catch(e){alert(L.loi(e));}};
+  L.on('danhba/'+m.uid,null,v=>{if(!v||v.vaitro!==m.vaitro)L.ra();});
+  if(!L.THU)L.kho.on('.info/connected',null,v=>{clearTimeout(vaoApp.t);if(v)$('mat').style.display='none';else vaoApp.t=setTimeout(()=>$('mat').style.display='block',4000);});
+  const q=L.QUYEN[m.vaitro],t=sessionStorage.getItem('ltk-tab');L.mo(q.includes(t)?t:q[0]);}
+(async()=>{await napTen();try{if(await L.nhan(await L.kho.cho()))vaoApp();}catch(e){}})();
+</script></body></html>
