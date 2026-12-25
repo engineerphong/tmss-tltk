@@ -16,7 +16,7 @@ html,body{margin:0}
 body{font-family:Roboto, Arial, sans-serif;background:#E9ECF2;color:var(--ink);font-size:12.5px;line-height:1.35}
 /* ---------- toolbar ---------- */
 .bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(11,46,111,.06)}
-.bar-in{max-width:900px;margin:0 auto;padding:10px 4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar-in{max-width:1040px;margin:0 auto;padding:10px 4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .brand{font-weight:700;color:var(--navy);letter-spacing:.3px;font-size:14px;margin-right:6px}
 .brand small{display:block;font-weight:400;color:var(--mut);font-size:11px;letter-spacing:0}
 .sp{flex:1}
@@ -226,9 +226,18 @@ button.ls:hover{background:#FFF5F6}
   .req textarea{resize:none}
   .ce{border-color:transparent!important;background:transparent!important}
 }
+/* ---------- báo giá đã lưu ---------- */
+#archModal{position:fixed;inset:0;z-index:80;background:rgba(11,46,111,.35);display:none;align-items:flex-start;justify-content:center;padding:40px 12px}
+#archModal.show{display:flex}
+.archBox{background:#fff;border-radius:10px;max-width:760px;width:100%;max-height:85vh;overflow:auto;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.archTop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.archTop b{color:var(--navy);font-size:15px}.archTop input{width:170px;border:1px solid var(--line);border-radius:6px;padding:6px 9px;text-transform:uppercase}.archTop input::placeholder{text-transform:none}
+.archRow{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.archRow input[type=checkbox]{width:18px;height:18px;flex:none}
+.archRow .grow{flex:1;min-width:0}
+.archRow .sub{color:var(--mut);font-size:11.5px}
+@media print{#archModal{display:none!important}}
 .xebar{background:#0B2E6F;color:#fff;padding:7px 12px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
 .xebar select{width:auto;max-width:330px;color:#111;padding:5px 8px}
-.xebar .xong{background:#00A65A;border-color:#00A65A;color:#fff;font-weight:700}.xebar .xong:hover{background:#008d4c}
 .bao{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1B1F2A;color:#fff;padding:9px 16px;border-radius:8px;z-index:99}.bao.loi{background:#B42318}
 input.khoa{background:#EEF1F6!important;pointer-events:none;border-color:transparent}
 .thieu{outline:2px solid #EB0A1E!important}
@@ -236,21 +245,28 @@ input.khoa{background:#EEF1F6!important;pointer-events:none;border-color:transpa
 </style>
 </head>
 <body>
-<div class="xebar"><label for="chonXe">Xe đang tiếp:</label><select id="chonXe"></select><button id="xeDung" hidden>Dừng tiếp nhận</button><button class="xong" id="xeXong" hidden>IN LỆNH SỬA CHỮA</button><button id="xeTD">Xem tiến độ</button></div>
+<div class="xebar"><label for="chonXe">Xe đang tiếp:</label><select id="chonXe"></select><button id="xeDung" hidden>Dừng tiếp nhận</button><button id="xeTD">Xem tiến độ</button></div>
 <div class="bar">
   <div class="bar-in">
     <div class="brand">BÁO GIÁ SỬA CHỮA<small>Toyota Lý Thường Kiệt</small></div>
     <span class="sp"></span>
-    <button class="pri" id="btnPrint">In Báo giá</button>
-    <button id="btnTam">Báo giá tạm</button>
     <button id="btnPKX">In phiếu kiểm tra xe</button>
+    <button id="btnTam">Báo giá tạm</button>
+    <button class="pri" id="btnPrint">Báo giá</button>
+    <button id="xeXong">Lệnh sửa chữa</button>
     <button id="btnNew">Báo giá mới</button>
+    <button id="btnArchive">Báo giá đã lưu</button>
     <button id="btnLS" class="ls">Lịch sử sửa chữa</button>
     <div class="info" id="dataInfo"></div>
   </div>
 </div>
 
 <div id="mauIn"></div>
+<div id="archModal"><div class="archBox">
+  <div class="archTop"><b>Báo giá đã lưu</b><input id="archQ" placeholder="Lọc theo biển số" autocomplete="off"><span class="hint" id="archN"></span><span class="sp"></span><button id="archDelBtn" style="color:var(--red);border-color:#FECDCA">Xóa mục đã tick</button><button id="archClose">Đóng</button></div>
+  <div class="hint" style="margin:8px 0 10px">Bấm “Báo giá mới” là phiếu đang làm tự lưu vào đây. Xóa ô biển số để xem tất cả xe. Tick ô đầu dòng rồi bấm “Xóa mục đã tick” để xóa.</div>
+  <div id="archList"></div>
+</div></div>
 <div class="page">
   <div class="head">
     <div class="co">
@@ -3084,7 +3100,46 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('lsm').classList.r
 $('lsQ').addEventListener('change',()=>showLS($('lsQ').value));
 attachAC($('lsQ'),q=>{const a=acKH(q);return a.some(x=>nPlate(x.value)===nPlate(q))?[]:a;},it=>{$('lsQ').value=it.value;showLS(it.value);});
 $('lsUse').onclick=()=>{if(LS.ids.length){fillKH([...new Set([LS.ids[LS.sel],...LS.ids])]);$('lsm').classList.remove('show');}};
-$('btnNew').onclick=()=>{if(!confirm('Xóa toàn bộ để làm báo giá mới?'))return;S=blank();uid=1;$('model').value='';$('khInfo').textContent='';FIELDS.forEach(f=>$(f).value=S.f[f]||'');CKS.forEach(id=>$(id).checked=false);render();};
+/* ---------- báo giá đã lưu (trên máy này) ---------- */
+const ARCH_KEY=KEY+'-archive';
+function loadArch(){try{return JSON.parse(localStorage.getItem(ARCH_KEY))||[];}catch(e){return [];}}
+function saveArch(a){try{localStorage.setItem(ARCH_KEY,JSON.stringify(a));updateArchBtn();return true;}catch(e){alert('Bộ nhớ trình duyệt đã đầy nên chưa lưu được. Mở “Báo giá đã lưu”, xóa bớt báo giá cũ rồi làm lại.');return false;}}
+const coViec=()=>S.jobs.some(j=>j.code||j.name)||S.parts.some(p=>p.code||p.name)||!!S.f.yeuCau;
+/* phiếu mở lại từ danh sách rồi lưu tiếp thì ghi đè đúng dòng cũ, không sinh dòng trùng */
+function archiveCurrent(){
+  if(!coViec()&&!S.f.bienSo&&!S.f.tenKH)return true;
+  const d=new Date(),id=S.luuId||Date.now();S.luuId=id;
+  return saveArch([{id,savedAt:`${p2(d.getDate())}/${p2(d.getMonth()+1)}/${d.getFullYear()} ${p2(d.getHours())}:${p2(d.getMinutes())}`,bienSo:S.f.bienSo||'',tenKH:S.f.tenKH||'',model:S.model||'',total:parseNum($('tE').textContent),S:JSON.parse(JSON.stringify(S)),uid},...loadArch().filter(x=>x.id!==id)]);
+}
+function updateArchBtn(){$('btnArchive').textContent='Báo giá đã lưu ('+loadArch().length+')';}
+function renderArchList(){
+  const all=loadArch(),q=nPlate($('archQ').value),a=all.filter(x=>nPlate(x.bienSo).includes(q));
+  $('archN').textContent=`${a.length} / ${all.length} báo giá`;
+  $('archList').innerHTML=a.map(x=>`<div class="archRow"><input type="checkbox" class="archDel" value="${+x.id}"><div class="grow"><b>${esc(x.bienSo||'(chưa có biển số)')}</b> · ${esc(x.tenKH||'')} <span class="sub">${esc(x.model||'')}</span><div class="sub">${x.S&&x.S.f&&x.S.f.soPhieu?'Số phiếu: <b>'+esc(x.S.f.soPhieu)+'</b> · ':''}Lưu lúc ${esc(x.savedAt)} · Tổng thanh toán: <b>${fmt(x.total)} đ</b></div></div><button data-mo="${+x.id}">Mở lại</button></div>`).join('')||`<div class="hint">${q&&all.length?'Xe này chưa có báo giá nào được lưu.':'Chưa có báo giá nào được lưu.'}</div>`;
+}
+async function openArch(id){
+  if(XEID)await roiXe();
+  if(coViec()&&!archiveCurrent())return; // mới gõ biển số để tra thì không lưu thành phiếu 0 đồng
+  const x=loadArch().find(v=>v.id===id);if(!x)return;
+  S=x.S;S.luuId=x.id;uid=x.uid||1;S.ck=S.ck||{};S.ps=S.ps||blankPS();S.qc=S.qc||'';
+  dongArch();hienS();
+}
+const roiXe=async()=>{await luuXe(XEID);await moXe('');};
+const dongArch=()=>$('archModal').classList.remove('show');
+$('btnArchive').onclick=()=>{$('archQ').value=S.f.bienSo||'';renderArchList();$('archModal').classList.add('show');};
+$('archQ').addEventListener('input',renderArchList);
+$('archClose').onclick=dongArch;
+$('archModal').addEventListener('mousedown',e=>{if(e.target.id==='archModal')dongArch();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dongArch();});
+$('archList').onclick=e=>{const id=+e.target.dataset.mo;if(id)openArch(id);};
+$('archDelBtn').onclick=()=>{
+  const ids=[...document.querySelectorAll('.archDel:checked')].map(c=>+c.value);
+  if(!ids.length){alert('Tick ô đầu dòng báo giá muốn xóa trước.');return;}
+  if(!confirm('Xóa '+ids.length+' báo giá đã tick? Xóa rồi không khôi phục được.'))return;
+  saveArch(loadArch().filter(x=>!ids.includes(x.id)));renderArchList();
+};
+updateArchBtn();
+$('btnNew').onclick=async()=>{if(!confirm('Lưu báo giá hiện tại vào danh sách đã lưu rồi làm báo giá mới?'))return;if(!archiveCurrent())return;if(XEID){await roiXe();if(coViec()&&!archiveCurrent())return;}S=blank();Object.assign(S.f,TOI);uid=1;$('model').value='';$('khInfo').textContent='';FIELDS.forEach(f=>$(f).value=S.f[f]||'');CKS.forEach(id=>$(id).checked=false);render();};
 // tự giãn ô yêu cầu s/c
 $('yeuCau').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=e.target.scrollHeight+'px';});
 
@@ -3099,7 +3154,7 @@ function veXe(){const E=Object.entries(XE).filter(([,x])=>cuaToi(x)),o=(a)=>a.ma
   const d=E.filter(([,x])=>['dangtiep','dungtiep'].includes(x.tt)),z=E.filter(([,x])=>x.tt==='xong');
   if(XEID&&!d.concat(z).some(e=>e[0]===XEID)){XEID=null;clearTimeout(hoanLuu);load();hienS();}
   $('chonXe').innerHTML='<option value="">— Báo giá tự do (không gắn xe) —</option>'+(d.length?`<optgroup label="Đang tiếp">${o(d)}</optgroup>`:'')+(z.length?`<optgroup label="Đã chuyển Điều phối">${o(z)}</optgroup>`:'');$('chonXe').value=XEID||'';
-  const x=XEID&&XE[XEID];$('xeDung').hidden=!x||x.tt!=='dangtiep';$('xeXong').hidden=!x;}
+  const x=XEID&&XE[XEID];$('xeDung').hidden=!x||x.tt!=='dangtiep';}
 let luot=0;async function moXe(id){const n=++luot;if(ngheTD){ngheTD();ngheTD=null;}if(XEID&&hoanLuu)await luuXe(XEID);
   if(!id){XEID=null;load();hienS();veXe();return;}
   const x=XE[id]||await L.get('xe/'+id);if(!x)return;let o;try{o=await L.get('baogia/'+id);}catch(e){bao(L.loi(e),true);return;}if(n!==luot)return;
@@ -3114,6 +3169,7 @@ $('chonXe').onchange=()=>moXe($('chonXe').value);
 $('xeTD').onclick=()=>L.mo('tiendo');
 $('xeDung').onclick=()=>lam(()=>L.up({[`xe/${XEID}/tt`]:'dungtiep'}),'Đã dừng tiếp nhận');
 $('xeXong').onclick=async()=>{
+  if(!XEID)return bao('Chọn xe ở ô "Xe đang tiếp" trước khi in lệnh sửa chữa.',true);
   const id=XEID,x=XE[id],toi=pDT(S.f.tgToi),gx=pDT(S.f.dkGX),bs=nPlate(S.f.bienSo),jobs=S.jobs.filter(j=>String(j.name||'').trim()),thieu=[];
   const ktra=(id,ok,ten)=>{$(id).classList.toggle('thieu',!ok);if(!ok)thieu.push(ten);};
   ktra('bienSo',bs,'Biển số');ktra('addJob',jobs.length,'ít nhất 1 công việc');ktra('tgToi',toi,'Thời gian KH tới');ktra('dkGX',gx,'Dự kiến g/x');
