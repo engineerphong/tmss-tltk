@@ -241,6 +241,10 @@ button.ls:hover{background:#FFF5F6}
 .bao{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1B1F2A;color:#fff;padding:9px 16px;border-radius:8px;z-index:99}.bao.loi{background:#B42318}
 input.khoa{background:#EEF1F6!important;pointer-events:none;border-color:transparent}
 .thieu{outline:2px solid #EB0A1E!important}
+#moiHop{border:0;border-radius:12px;padding:18px;width:min(460px,calc(100vw - 24px));box-shadow:0 12px 40px rgba(0,0,0,.3)}#moiHop::backdrop{background:rgba(11,46,111,.35)}
+#moiHop form{display:grid;gap:10px}#moiTd{color:var(--navy);font-size:15px}
+#moiHop button{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;text-align:left;padding:11px 14px;white-space:normal;height:auto}#moiHop button b{font-size:15px}
+#moiHop .no{color:var(--red);border-color:#FECDCA}
 @media print{.xebar,.bao{display:none!important}}
 </style>
 </head>
@@ -262,9 +266,13 @@ input.khoa{background:#EEF1F6!important;pointer-events:none;border-color:transpa
 </div>
 
 <div id="mauIn"></div>
+<dialog id="moiHop" aria-labelledby="moiTd"><form method="dialog"><b id="moiTd">Làm báo giá mới. Báo giá đang làm xử lý thế nào?</b>
+<button value="ok" class="pri" autofocus><b>LƯU</b><span>Lưu vào Báo giá đã lưu, rồi mở phiếu trắng</span></button>
+<button value="no" class="no"><b>KHÔNG LƯU</b><span id="moiNo"></span></button>
+<button value=""><b>THOÁT</b><span>Làm tiếp báo giá hiện tại</span></button></form></dialog>
 <div id="archModal"><div class="archBox">
   <div class="archTop"><b>Báo giá đã lưu</b><input id="archQ" placeholder="Lọc theo biển số" autocomplete="off"><span class="hint" id="archN"></span><span class="sp"></span><button id="archDelBtn" style="color:var(--red);border-color:#FECDCA">Xóa mục đã tick</button><button id="archClose">Đóng</button></div>
-  <div class="hint" style="margin:8px 0 10px">Bấm “Báo giá mới” là phiếu đang làm tự lưu vào đây. Xóa ô biển số để xem tất cả xe. Tick ô đầu dòng rồi bấm “Xóa mục đã tick” để xóa.</div>
+  <div class="hint" style="margin:8px 0 10px">Bấm “Báo giá mới” rồi chọn LƯU là phiếu đang làm lưu vào đây. Xóa ô biển số để xem tất cả xe. Tick ô đầu dòng rồi bấm “Xóa mục đã tick” để xóa.</div>
   <div id="archList"></div>
 </div></div>
 <div class="page">
@@ -2673,7 +2681,7 @@ var qrcode = function() {
 }));
 
 </script>
-<script src="js/man.js?v=20261226163246"></script>
+<script src="js/man.js?v=20261226104219"></script>
 <script>
 async function CHINH(DATA){
 const KH={c:[],v:[],r:[],pt:{},pn:DATA.pn||{},meta:DATA.kh||{ro:0,ptro:0}};
@@ -3139,7 +3147,20 @@ $('archDelBtn').onclick=()=>{
   saveArch(loadArch().filter(x=>!ids.includes(x.id)));renderArchList();
 };
 updateArchBtn();
-$('btnNew').onclick=async()=>{if(!confirm('Lưu báo giá hiện tại vào danh sách đã lưu rồi làm báo giá mới?'))return;if(!archiveCurrent())return;if(XEID){await roiXe();if(coViec()&&!archiveCurrent())return;}S=blank();Object.assign(S.f,TOI);uid=1;$('model').value='';$('khInfo').textContent='';FIELDS.forEach(f=>$(f).value=S.f[f]||'');CKS.forEach(id=>$(id).checked=false);render();};
+/* trả 'ok' | 'no' | '' ; Esc = THOÁT */
+function hoiMoi(){const d=$('moiHop'),x=XEID&&XE[XEID],xong=x&&x.tt==='xong';
+  $('moiNo').textContent=xong?'Không lưu bản sao. Báo giá của xe giữ nguyên vì đã in lệnh sửa chữa':'Xóa báo giá đang làm, không lưu gì, không khôi phục được';
+  return new Promise(r=>{d.returnValue='';d.onclose=()=>r(d.returnValue);d.showModal();});}
+/* KHÔNG LƯU: bỏ báo giá đang làm. Xe đang tiếp thì xóa luôn báo giá của xe trên máy chủ, xe vẫn ở Dashboard; xe đã in lệnh thì giữ */
+async function boBG(){const id=XEID;if(!id)return true;
+  if((XE[id]||{}).tt!=='xong'){clearTimeout(hoanLuu);hoanLuu=null;
+    try{await L.up({['baogia/'+id]:null});}catch(e){bao('Chưa xóa được báo giá. '+L.loi(e),true);return false;}
+    clearTimeout(hoanLuu);hoanLuu=null;}
+  await moXe('');return !coViec()||archiveCurrent();} // nháp tự do làm dở trước đó là báo giá khác: vẫn lưu
+$('btnNew').onclick=async()=>{const cu=S,k=await hoiMoi();if(!k)return;if(S!==cu)return bao('Báo giá trên màn hình đã đổi. Bấm Báo giá mới lại.',true);
+  if(k==='no'){if(!await boBG())return;}
+  else{if(!archiveCurrent())return;if(XEID){await roiXe();if(coViec()&&!archiveCurrent())return;}}
+  S=blank();Object.assign(S.f,TOI);uid=1;$('model').value='';$('khInfo').textContent='';FIELDS.forEach(f=>$(f).value=S.f[f]||'');CKS.forEach(id=>$(id).checked=false);render();};
 // tự giãn ô yêu cầu s/c
 $('yeuCau').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=e.target.scrollHeight+'px';});
 
