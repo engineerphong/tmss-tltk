@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard lễ tân</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"><link rel="stylesheet" href="css/chung.css?v=20261226044046">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"><link rel="stylesheet" href="css/chung.css?v=20261226074158">
 <style>
 body{padding:8px 10px;min-width:1000px}
 #tren{display:flex;align-items:center;gap:8px;margin-bottom:6px}#tren .i{width:170px;font-style:italic}
@@ -34,11 +34,11 @@ body{padding:8px 10px;min-width:1000px}
 <div id="than"><div><div class="td"><span id="tCho"></span><button class="b sua" id="them">+ Thêm</button></div><div id="hang"></div>
 <div class="td" style="margin-top:12px"><span id="tHen"></span><button class="b sua" id="taoHen">+ Tạo hẹn</button><button class="b" id="dsHen">Danh sách khách hẹn</button></div><div class="h"><b id="nH"></b><div id="oH"></div></div></div>
 <div><div class="td">Cố vấn dịch vụ</div><div id="ban"></div></div></div><div id="phieu"></div>
-<script src="js/man.js?v=20261226044046"></script>
+<script src="js/man.js?v=20261226074158"></script>
 <script>
 const me=L.me,LT=me.vaitro==='letan'||me.vaitro==='master',CV=me.vaitro==='cvdv',HL=me.vaitro==='hotline';
 let XE={},CD={cholau:15,ban:[]};
-if(!LT)document.querySelectorAll('.sua').forEach(b=>{if(!((CV||HL)&&b.id==='taoHen'))b.hidden=true;});
+if(!LT)document.querySelectorAll('.sua').forEach(b=>{if(!(CV||HL&&b.id==='taoHen'))b.hidden=true;});
 const phut=x=>Math.max(0,Math.floor((L.now()-(x.tt==='hen'?x.giohen:x.vao))/60000));
 const lau=x=>x.tt==='cho'&&phut(x)>=CD.cholau;
 const ds=f=>Object.entries(XE).filter(([,x])=>f(x)).sort((a,b)=>(a[1].vao||a[1].giohen)-(b[1].vao||b[1].giohen));
@@ -69,7 +69,7 @@ function moXe(id){const x=XE[id];if(!x)return;const hen=x.tt==='hen',cua=LT||CV&
   const n=hop('Xe '+x.bs,`<form><div class="f"><label>Khách hàng</label><input class="i" name="kh" value="${esc(x.kh)}"><label>Số điện thoại</label><input class="i" name="sdt" value="${esc(x.sdt)}"><label>Loại CV</label>${chonCV(x.cv)}<label>CVDV</label>${chonBan(CD,x.ban)}${hen?`<label>Giờ hẹn KH tới</label><input class="i" type="datetime-local" name="g" required value="${isoDT(x.giohen)}">`:`<label>KH tới lúc</label><span>${gio(x.vao)} ${ngay(x.vao)} · ${phut(x)} phút</span>`}${x.sh?`<label>Phiếu hẹn</label><span>${esc(x.sh)}</span>`:''}${x.ro?`<label>Số RO</label><b>${esc(x.ro)}</b>`:''}</div>
   <div class="nut">${cua?`<button type="button" class="b rd" data-a="huy">Hủy xe</button><button class="b">Lưu</button>${hen&&!HL?'<button type="button" class="b do" data-a="toi">Khách đã tới</button>':''}${x.tt==='dangtiep'?'<button type="button" class="b" data-a="dung">Dừng tiếp nhận</button>':''}${['cho','dungtiep'].includes(x.tt)?`<button type="button" class="b gr" data-a="nhan">${LT?'Tiếp nhận dùm':'Tiếp nhận'}</button>`:''}`:''}</div></form>`),f=n.querySelector('form');
   if(!cua)f.querySelectorAll('.i').forEach(e=>e.disabled=true);if(!LT&&!HL)f.ban.disabled=true;if(x.tt==='dangtiep')f.ban.disabled=true;
-  const luu=()=>{const b=+f.ban.value||null,v={kh:f.kh.value.trim(),sdt:f.sdt.value.trim(),cv:f.cv.value,ban:b},u={};if(hen){const t=tuGio(f.g.value);if(!t)return bao('Nhập giờ hẹn.',true);v.giohen=t;v.ngay=L.ngayKey(t);if(x.td)Object.assign(u,{[`tiendo/${id}/toi`]:t,[`tiendo/${id}/cv`]:v.cv,[`tiendo/${id}/ban`]:b,[`tiendo/${id}/cvdv`]:CD.ban[b-1]||''});}
+  const luu=()=>{const b=+f.ban.value||(CV?me.ban:null),v={kh:f.kh.value.trim(),sdt:f.sdt.value.trim(),cv:f.cv.value,ban:b},u={};if(hen){const t=tuGio(f.g.value);if(!t)return bao('Nhập giờ hẹn.',true);v.giohen=t;v.ngay=L.ngayKey(t);if(x.td)Object.assign(u,{[`tiendo/${id}/toi`]:t,[`tiendo/${id}/cv`]:v.cv,[`tiendo/${id}/ban`]:b,[`tiendo/${id}/cvdv`]:CD.ban[b-1]||''});}
     for(const k in v)u[`xe/${id}/${k}`]=v[k];return lam(()=>L.up(u));};
   f.onsubmit=async e=>{e.preventDefault();if(await luu()){dongHop();bao('Đã lưu');}};
   f.onclick=async e=>{const a=e.target.dataset.a;if(!a)return;
@@ -83,14 +83,16 @@ function moThem(){const n=hop('Thông tin',`<div class="hai"><form id="vao"><h4>
   <div class="ck"><div><h4>Xe làm dịch vụ</h4><label><input type="radio" name="dv" value="1" checked>Có</label><label><input type="radio" name="dv" value="0">Không</label></div><div><h4>Loại CV</h4>${Object.entries(LOAI).map(([k,a],i)=>`<label><input type="radio" name="cv" value="${k}" ${i?'':'checked'}>${a[1]}</label>`).join('')}</div></div>
   <div class="f"><label>CVDV</label>${chonBan(CD,0)}</div><div class="nut"><button class="b do">Lưu</button><button class="b" data-in="1">Lưu & In phiếu</button></div></form>
   <form id="ra"><h4>Xe ra</h4><div class="f" style="margin-bottom:6px"><label>Số phiếu ra cổng</label><input class="i" name="phieu"></div><h4>Biển số <span style="color:red">*</span></h4><input class="i to" name="bs" required placeholder="Nhập không có ký tự đặc biệt" autocomplete="off"><div class="nut"><button class="b do">Lưu</button></div></form></div>`,980);
-  const v=n.querySelector('#vao'),r=n.querySelector('#ra');let henId=null;goiYBien(v.bs);goiYBien(r.bs,()=>ds(x=>x.vao&&!['ra','huy','hen'].includes(x.tt)).map(e=>e[1].bs));v.bs.focus();
-  v.bs.onchange=()=>{v.bs.value=bien(v.bs.value);const h=ds(x=>x.tt==='hen'&&x.bs===v.bs.value&&x.ngay===homnay())[0];henId=h?h[0]:null;if(h){const x=h[1];v.kh.value=x.kh||'';v.sdt.value=x.sdt||'';v.cv.value=x.cv;v.ban.value=x.ban||'';bao('Xe có hẹn lúc '+gio(x.giohen));}};
+  const v=n.querySelector('#vao'),r=n.querySelector('#ra');let henId=null;
+  if(CV){v.ban.value=me.ban;v.ban.disabled=true;r.hidden=true;} // CVDV chỉ thêm xe cho mình; cho xe ra cổng vẫn là lễ tân
+  goiYBien(v.bs);goiYBien(r.bs,()=>ds(x=>x.vao&&!['ra','huy','hen'].includes(x.tt)).map(e=>e[1].bs));v.bs.focus();
+  v.bs.onchange=()=>{v.bs.value=bien(v.bs.value);const h=ds(x=>x.tt==='hen'&&x.bs===v.bs.value&&x.ngay===homnay())[0];henId=h?h[0]:null;if(h&&CV&&h[1].ban&&h[1].ban!==me.ban){henId=null;return bao('Xe có hẹn của CVDV '+(CD.ban[h[1].ban-1]||h[1].ban)+'. Lưu thì xe về bàn mình, chip hẹn kia giữ nguyên.',true);}if(h){const x=h[1];v.kh.value=x.kh||'';v.sdt.value=x.sdt||'';v.cv.value=x.cv;v.ban.value=CV?me.ban:x.ban||'';bao('Xe có hẹn lúc '+gio(x.giohen));}};
   v.onsubmit=async e=>{e.preventDefault();const inP=e.submitter&&e.submitter.dataset.in,bs=bien(v.bs.value);if(!bs)return;if(v.bs.value!==bs){v.bs.value=bs;v.bs.onchange();}e.submitter.disabled=true;
     const cu=await lam(()=>L.get('xe',{by:'bs',eq:bs}));
     if(cu===false){e.submitter.disabled=false;return;}
-    if(cu&&cu!==true&&Object.values(cu).some(x=>['cho','dangtiep','dungtiep','xong','khac'].includes(x.tt))){e.submitter.disabled=false;return bao('Xe đã ở trong Đại lý! Ghi xe ra trước.',true);}
+    if(cu&&cu!==true&&Object.values(cu).some(x=>['cho','dangtiep','dungtiep','xong','khac'].includes(x.tt)&&(!CV||x.ngay===homnay()))){e.submitter.disabled=false;return bao('Xe đã ở trong Đại lý! Ghi xe ra trước.',true);}
     const cv=v.cv.value,dv=v.dv.value==='1',id=henId||L.id();
-    const x=await lam(async()=>{const x={bs,kh:v.kh.value.trim(),sdt:v.sdt.value.trim(),cv,so:dv?await so(cv):'',ngay:homnay(),vao:L.TS,tt:dv?'cho':'khac',hen:!!henId,giohen:henId?XE[henId].giohen:null,ban:+v.ban.value||null};const h=henId&&XE[henId];if(h){x.sh=h.sh||null;x.td=h.td||null;}const u={['xe/'+id]:x};if(h&&h.td)u[`tiendo/${id}/den`]=L.TS;await L.up(u);return x;});
+    const x=await lam(async()=>{const x={bs,kh:v.kh.value.trim(),sdt:v.sdt.value.trim(),cv,so:dv?await so(cv):'',ngay:homnay(),vao:L.TS,tt:dv?'cho':'khac',hen:!!henId,giohen:henId?XE[henId].giohen:null,ban:+v.ban.value||null};const h=henId&&XE[henId];if(h){x.sh=h.sh||null;x.td=h.td||null;}const u={['xe/'+id]:x};if(h&&h.td){u[`tiendo/${id}/den`]=L.TS;if(CV)Object.assign(u,{[`tiendo/${id}/ban`]:me.ban,[`tiendo/${id}/cvdv`]:me.ten});}await L.up(u);return x;});
     if(!x){e.submitter.disabled=false;return;}dongHop();bao('Đã thêm '+bs);if(inP)inPhieu({...x,vao:L.now()});};
   r.onsubmit=async e=>{e.preventDefault();const bs=bien(r.bs.value);const c=await lam(()=>L.get('xe',{by:'bs',eq:bs}));if(c===false)return;
     const m=Object.entries(c===true||!c?{}:c).filter(([,x])=>x.vao&&!['ra','huy','hen'].includes(x.tt)).sort((a,b)=>b[1].vao-a[1].vao)[0];

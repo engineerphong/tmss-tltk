@@ -2673,7 +2673,7 @@ var qrcode = function() {
 }));
 
 </script>
-<script src="js/man.js?v=20261226044046"></script>
+<script src="js/man.js?v=20261226074158"></script>
 <script>
 async function CHINH(DATA){
 const KH={c:[],v:[],r:[],pt:{},pn:DATA.pn||{},meta:DATA.kh||{ro:0,ptro:0}};
@@ -3047,7 +3047,7 @@ const nutIn=(id,f)=>$(id).onclick=async()=>{if($(id).disabled)return;$(id).disab
 const boMau=()=>{document.body.classList.remove('mau-in');$('mauIn').innerHTML='';};
 nutIn('btnPrint',async()=>{boMau();await capSoChinh();window.print();});
 nutIn('btnTam',async()=>{boMau();const cu=S.f.soPhieu;if(!S.bgt)S.bgt=await soMoi('BGT');datSo(S.bgt);if(!chuaSo(cu))inXong(()=>datSo(cu));window.print();});
-nutIn('btnPKX',()=>inMau(mauPKX(),'PHIEUKHAMXE_'+nPlate(S.f.bienSo)));
+nutIn('btnPKX',async()=>{if(!await tiepXe())return;return inMau(mauPKX(),'PHIEUKHAMXE_'+nPlate(S.f.bienSo));});
 async function inMau(h,ten){const m=$('mauIn'),cu=document.title;m.innerHTML=h;document.body.classList.add('mau-in');document.title=ten;
   await Promise.all([...m.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
   inXong(()=>{boMau();document.title=cu;});window.print();}
@@ -3165,11 +3165,41 @@ let luot=0;async function moXe(id){const n=++luot;if(ngheTD){ngheTD();ngheTD=nul
   /* Dự kiến bắt đầu / kết thúc = giờ của chip do Điều phối xếp, khác với KH tới và Dự kiến g/x */
   ngheTD=L.on('tiendo/'+id,null,c=>{if(XEID!==id)return;const f=t=>t?fDT(new Date(t)):'',a=f(c&&c.k&&(c.bdtt||c.bd)),z=f(c&&c.k&&(c.kttt||c.kt));if(S.f.dkBD===a&&S.f.dkKT===z)return;S.f.dkBD=$('dkBD').value=a;S.f.dkKT=$('dkKT').value=z;save();});
   veXe();}
+/* CVDV in phiếu kiểm tra xe khi chưa gắn xe: tự thêm xe vào Dashboard, giờ KH tới = lúc bấm, trạng thái Đang tiếp nhận. Trả false = không in */
+async function tiepXe(){
+  if(XEID||L.me.vaitro!=='cvdv')return true;
+  const bs=nPlate(S.f.bienSo),me=L.me,nay=L.ngayKey();
+  if(!bs){bao('Chưa có biển số nên xe chưa được tiếp nhận.',true);return true;}
+  try{
+    const o=Object.entries(await L.get('xe',{by:'bs',eq:bs})||{}).filter(([,x])=>x.ngay===nay&&!['ra','huy'].includes(x.tt)),toi=o.filter(([,x])=>!x.ban||x.ban===me.ban),khac=o.find(([,x])=>x.ban&&x.ban!==me.ban);
+    const ten=x=>'CVDV '+(CDban[x.ban-1]||x.ban),c=toi.find(([,x])=>x.tt!=='hen')||(khac&&khac[1].tt!=='hen'?null:toi[0]);
+    if(!c&&khac&&khac[1].tt!=='hen'){bao(`Xe này đang do ${ten(khac[1])} tiếp nên không chuyển sang bạn. Phiếu vẫn in được.`,true);return true;}
+    const id=c?c[0]:L.id(),x=c?c[1]:{},den=x.vao&&x.tt!=='hen',u={};
+    if(c&&await L.get('baogia/'+id).catch(()=>null)){ // xe đã có báo giá: mở lại, không ghi đè
+      if(coViec()&&!archiveCurrent())return false;
+      await moXe(id);bao('Xe đã được tiếp trước đó, đã mở lại báo giá của xe. Bấm in lần nữa.');return false;}
+    if(x.tt!=='xong'){
+      const cv=x.cv||'BD',v={tt:'dangtiep',ban:me.ban,tiepluc:x.tiepluc||L.TS,tiepboi:me.ten};
+      if(!x.so)v.so=LOAI[cv][0]+String(await L.tang(`dem/${nay}/${cv}`)).padStart(3,'0');
+      if(!den)v.vao=L.TS;
+      if(!c)Object.assign(v,{bs,cv,ngay:nay,kh:S.f.tenKH||'',sdt:S.f.dienThoai||''});
+      if(!x.ro&&/^S[0-9]/.test(S.f.soPhieu||''))v.ro=S.f.soPhieu; // đã in Báo giá thì lệnh dùng lại số đó
+      if(c)for(const k in v)u[`xe/${id}/${k}`]=v[k];else u['xe/'+id]=v;
+      if(x.tt==='hen'&&x.td)Object.assign(u,{[`tiendo/${id}/den`]:L.TS,[`tiendo/${id}/ban`]:me.ban,[`tiendo/${id}/cvdv`]:me.ten});
+      await L.up(u);
+    }
+    await L.up({['baogia/'+id]:{j:JSON.stringify({S,uid}),t:L.TS}});
+    localStorage.removeItem(KEY);
+    delete XE[id];await moXe(id);
+    bao(`Đang tiếp nhận ${bs}`+(den?'':', KH tới lúc '+S.f.tgToi.slice(-5))+(khac?`. Xe còn chip hẹn của ${ten(khac[1])}.`:''));
+  }catch(e){bao('Chưa tiếp nhận được xe. '+L.loi(e),true);}
+  return true;}
+let CDban=[];L.on('caidat/ban',null,v=>CDban=v||[]);
 $('chonXe').onchange=()=>moXe($('chonXe').value);
 $('xeTD').onclick=()=>L.mo('tiendo');
 $('xeDung').onclick=()=>lam(()=>L.up({[`xe/${XEID}/tt`]:'dungtiep'}),'Đã dừng tiếp nhận');
 $('xeXong').onclick=async()=>{
-  if(!XEID)return bao('Chọn xe ở ô "Xe đang tiếp" trước khi in lệnh sửa chữa.',true);
+  if(!XEID)return bao('Bấm "In phiếu kiểm tra xe" để tiếp nhận xe, hoặc chọn xe ở ô "Xe đang tiếp", rồi mới in lệnh sửa chữa.',true);
   const id=XEID,x=XE[id],toi=pDT(S.f.tgToi),gx=pDT(S.f.dkGX),bs=nPlate(S.f.bienSo),jobs=S.jobs.filter(j=>String(j.name||'').trim()),thieu=[];
   const ktra=(id,ok,ten)=>{$(id).classList.toggle('thieu',!ok);if(!ok)thieu.push(ten);};
   ktra('bienSo',bs,'Biển số');ktra('addJob',jobs.length,'ít nhất 1 công việc');ktra('tgToi',toi,'Thời gian KH tới');ktra('dkGX',gx,'Dự kiến g/x');
