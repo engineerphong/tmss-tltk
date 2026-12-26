@@ -3,7 +3,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Toyota Lý Thường Kiệt · Điều hành dịch vụ</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/chung.css?v=20261225151758">
+<link rel="stylesheet" href="css/chung.css?v=20261226034320">
 <style>
 body{overflow:hidden}
 #dn{height:100%;display:grid;grid-template-columns:1.15fr 1fr;background:#fff}
@@ -59,8 +59,8 @@ body{overflow:hidden}
 </div></div>
 <div id="app"><div id="mat">Mất kết nối. Dữ liệu trên màn có thể đã cũ, đang thử kết nối lại…</div>
   <div id="thanh"><img src="img/logo.png" alt="Toyota"><div id="tabs" role="tablist"></div><div id="ai"></div></div><div id="khung"></div></div>
-<script>fetch('ban.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!=='20261225151758'&&sessionStorage.getItem('ban')!==v){sessionStorage.setItem('ban',v);location.reload();}}).catch(()=>{});</script>
-<script src="js/cau-hinh.js?v=20261225151758"></script><script src="js/firebase.js?v=20261225151758"></script><script src="js/mau.js?v=20261225151758"></script><script src="js/loi.js?v=20261225151758"></script>
+<script>fetch('ban.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!=='20261226034320'&&sessionStorage.getItem('ban')!==v){sessionStorage.setItem('ban',v);location.reload();}}).catch(()=>{});</script>
+<script src="js/cau-hinh.js?v=20261226034320"></script><script src="js/firebase.js?v=20261226034320"></script><script src="js/mau.js?v=20261226034320"></script><script src="js/loi.js?v=20261226034320"></script>
 <script>
 const $=id=>document.getElementById(id),L=LTK;
 const MAN={letan:['Dashboard lễ tân','letan.html'],baogia:['Báo giá · Lịch sử sửa chữa','baogia.html'],tiendo:['Tiến độ sửa chữa','tiendo.html'],quantri:['Quản trị','quantri.html']};
@@ -94,7 +94,7 @@ $('the').onsubmit=async e=>{e.preventDefault();const mk=$('mk').value;$('loi').t
 /* ---------- khung ứng dụng ---------- */
 const khung={};
 async function taiMan(k){const f=document.createElement('iframe');f.title=MAN[k][0];khung[k]=f;
-  const nhung=document.getElementById('nhung-'+k);if(nhung)f.srcdoc=decodeURIComponent(escape(atob(nhung.textContent)));else f.src=MAN[k][1]+'?v=20261225151758';
+  const nhung=document.getElementById('nhung-'+k);if(nhung)f.srcdoc=decodeURIComponent(escape(atob(nhung.textContent)));else f.src=MAN[k][1]+'?v=20261226034320';
   $('khung').append(f);return f;}
 L.mo=(k,tin)=>{if(!L.QUYEN[L.me.vaitro].includes(k))return;
   if(tin)L.tin=tin;
