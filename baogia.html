@@ -2673,7 +2673,7 @@ var qrcode = function() {
 }));
 
 </script>
-<script src="js/man.js?v=20261226074158"></script>
+<script src="js/man.js?v=20261226075302"></script>
 <script>
 async function CHINH(DATA){
 const KH={c:[],v:[],r:[],pt:{},pn:DATA.pn||{},meta:DATA.kh||{ro:0,ptro:0}};
@@ -3212,7 +3212,7 @@ $('xeXong').onclick=async()=>{
     const v=c&&c.tt==='xong'?{}:{gx:gx.getTime(),nd,kc:S.ck.khCho||null};
     if(x.tt!=='xong'){
       const san=c&&c.tt==='hen'&&c.k; // hẹn đã được xếp khoang thì giữ nguyên chỗ
-      Object.assign(v,{bs,cv:x.cv,so:x.so||null,cvdv:L.me.vaitro==='cvdv'?L.me.ten:(S.f.cvdv||''),ban:x.ban||null,hen:x.hen||null,tt:san?'kehoach':'cho',mo:1,toi:x.vao,ro,den:null});
+      Object.assign(v,{bs,cv:c&&c.cvdp?c.cv:x.cv,so:x.so||null,cvdv:L.me.vaitro==='cvdv'?L.me.ten:(S.f.cvdv||''),ban:x.ban||null,hen:x.hen||null,tt:san?'kehoach':'cho',mo:1,toi:x.vao,ro,den:null});
       if(!san)v.dai=gioCong?Math.max(15,Math.round(gioCong*60)):60;
       u[`xe/${id}/tt`]='xong';u[`xe/${id}/xongluc`]=L.TS;
     }
