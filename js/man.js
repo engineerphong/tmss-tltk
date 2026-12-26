@@ -15,6 +15,8 @@ function bao(m, loi) { document.querySelectorAll('.bao').forEach(e => e.remove()
 const lam = async (f, ok) => { try { const r = await f(); if (ok) bao(ok); return r === undefined ? true : r; } catch (e) { console.warn(e); bao(L.loi(e), true); return false; } };
 function hop(tieude, html, rong) { dongHop(); const n = document.createElement('div'); n.className = 'mnen'; n.innerHTML = `<div class="mhop" role="dialog" style="${rong ? 'width:min(' + rong + 'px,100%)' : ''}"><header><span>${esc(tieude)}</span><button aria-label="Đóng">×</button></header><div class="th">${html}</div></div>`; document.body.append(n); n.querySelector('header button').onclick = dongHop; n.onmousedown = e => { if (e.target === n) dongHop(); }; return n; }
 function dongHop() { document.querySelectorAll('.mnen').forEach(e => e.remove()); }
+/* mỗi CVDV chỉ tiếp 1 xe: xe khác cùng bàn đang tiếp quay về hàng chờ tiếp, báo giá đang làm vẫn giữ */
+function veCho(XE, ban, id) { const a = Object.entries(XE).filter(([i, x]) => i !== id && x.tt === 'dangtiep' && x.ban === ban); return { u: Object.fromEntries(a.map(([i]) => [`xe/${i}/tt`, 'cho'])), tin: a.length ? `. Xe ${a.map(e => e[1].bs).join(', ')} về hàng chờ tiếp` : '' }; }
 addEventListener('keydown', e => { if (e.key === 'Escape') dongHop(); });
 
 /* gợi ý biển số khi gõ từ 3 ký tự (đầu, giữa hay cuối biển đều được); nguon() trả danh sách biển số, bỏ trống = toàn bộ biển số đã có dữ liệu */
