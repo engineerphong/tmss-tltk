@@ -236,6 +236,8 @@ button.ls:hover{background:#FFF5F6}
 .archRow .grow{flex:1;min-width:0}
 .archRow .sub{color:var(--mut);font-size:11.5px}
 @media print{#archModal{display:none!important}}
+#mauW{display:none;color:#000}@media print{.mau-w #mauW{display:block}.mau-w .page{display:none!important}}
+.loai{display:flex;gap:0;justify-content:center;align-items:center;margin:8px 0 0}.loai button{border-radius:0;min-width:150px;padding:6px 14px;font-weight:700}.loai button:first-child{border-radius:8px 0 0 8px}.loai button:nth-child(2){border-radius:0 8px 8px 0;border-left:0}.loai button.on{background:var(--navy);border-color:var(--navy);color:#fff}.loai .hint{margin-left:10px}
 .xebar{background:#0B2E6F;color:#fff;padding:7px 12px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
 .xebar select{width:auto;max-width:330px;color:#111;padding:5px 8px}
 .bao{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1B1F2A;color:#fff;padding:9px 16px;border-radius:8px;z-index:99}.bao.loi{background:#B42318}
@@ -267,7 +269,7 @@ input.khoa{background:#EEF1F6!important;pointer-events:none;border-color:transpa
   </div>
 </div>
 
-<div id="mauIn"></div>
+<div id="mauIn"></div><div id="mauW"></div>
 <dialog id="moiHop" aria-labelledby="moiTd"><form method="dialog"><b id="moiTd">Làm báo giá mới. Báo giá đang làm xử lý thế nào?</b>
 <button value="ok" class="pri" autofocus><b>LƯU</b><span>Lưu vào Báo giá đã lưu, rồi mở phiếu trắng</span></button>
 <button value="no" class="no"><b>KHÔNG LƯU</b><span id="moiNo"></span></button>
@@ -288,7 +290,8 @@ input.khoa{background:#EEF1F6!important;pointer-events:none;border-color:transpa
     <div class="logos"><div class="qc" id="qc"><span>Cấp QC:</span><button type="button" class="qcb" data-v="1">1</button><button type="button" class="qcb" data-v="2">2</button><button type="button" class="qcb" data-v="3">3</button></div><img class="logo" src="img/logo.png" alt="Toyota"><img class="qrs" id="infoQR" alt="QR"></div>
   </div>
 
-  <h1>BÁO GIÁ SỬA CHỮA CHUNG</h1>
+  <div class="loai noprint" role="group" aria-label="Loại hình báo giá và lệnh sửa chữa"><button type="button" data-loai="GJ">Sửa chữa chung</button><button type="button" data-loai="BP">Đồng sơn</button><span class="hint" id="loaiTin"></span></div>
+  <h1 id="tieuDe">BÁO GIÁ SỬA CHỮA CHUNG</h1>
 
   <div class="meta">
     <label>Số phiếu:</label><input id="soPhieu" class="big" placeholder="Tự tạo khi in">
@@ -326,7 +329,7 @@ input.khoa{background:#EEF1F6!important;pointer-events:none;border-color:transpa
   <div class="khinfo noprint" id="khInfo"></div>
   <div class="alert" id="alert"></div>
 
-  <h2>CÔNG VIỆC CẦN THỰC HIỆN</h2>
+  <h2 id="h2Job">CÔNG VIỆC CẦN THỰC HIỆN</h2>
   <table id="tJob">
     <colgroup><col style="width:5%"><col style="width:12%"><col><col style="width:11%"><col style="width:9%"><col style="width:12%"><col style="width:6%"><col style="width:9%"><col style="width:5.5%"></colgroup>
     <thead><tr><th>STT</th><th>MÃ C.VIỆC</th><th>TÊN CÔNG VIỆC</th><th>ĐƠN GIÁ</th><th>GIẢM GIÁ</th><th>THÀNH TIỀN</th><th>THUẾ</th><th>GHI CHÚ</th><th>BẢN</th></tr></thead>
@@ -334,6 +337,14 @@ input.khoa{background:#EEF1F6!important;pointer-events:none;border-color:transpa
     <tbody><tr class="sum"><td colspan="4"></td><td class="n box" id="jobDisc">0</td><td class="n box" id="jobTot">0</td><td class="c">(A)</td><td colspan="2"></td></tr></tbody>
   </table>
   <div class="addrow"><button class="add" id="addJob">+ Thêm công việc</button><span class="hint">Chọn model trước → gõ mã CV (vd BD10K.) → tiền công + phụ tùng của gói tự xuống bảng dưới.</span></div>
+  <div id="sonKhoi" hidden><h2>CÔNG S/C SƠN</h2>
+  <table id="tSon">
+    <colgroup><col style="width:5%"><col style="width:12%"><col><col style="width:11%"><col style="width:9%"><col style="width:12%"><col style="width:6%"><col style="width:9%"><col style="width:5.5%"></colgroup>
+    <thead><tr><th>STT</th><th>MÃ C.VIỆC</th><th>TÊN CÔNG VIỆC</th><th>ĐƠN GIÁ</th><th>GIẢM GIÁ</th><th>THÀNH TIỀN</th><th>THUẾ</th><th>GHI CHÚ</th><th>BẢN</th></tr></thead>
+    <tbody id="bSon"></tbody>
+    <tbody><tr class="sum"><td colspan="4"></td><td class="n box" id="sonDisc">0</td><td class="n box" id="sonTot">0</td><td class="c">(A)</td><td colspan="2"></td></tr></tbody>
+  </table>
+  <div class="addrow"><button class="add" id="addSon">+ Thêm công sơn</button></div></div>
 
   <h2>PHỤ TÙNG / VẬT TƯ</h2>
   <table id="tPart">
@@ -2683,7 +2694,7 @@ var qrcode = function() {
 }));
 
 </script>
-<script src="js/man.js?v=20261226120148"></script>
+<script src="js/man.js?v=20261227043948"></script><script src="js/jszip.js?v=20261227043948"></script><script src="js/docx-preview.js?v=20261227043948"></script><script src="js/mau-word.js?v=20261227043948"></script><script src="js/mau-goc.js?v=20261227043948"></script>
 <script>
 async function CHINH(DATA){
 const KH={c:[],v:[],r:[],pt:{},pn:DATA.pn||{},meta:DATA.kh||{ro:0,ptro:0}};
@@ -2786,7 +2797,7 @@ function disc(base,v){v=String(v||'').trim();if(/%$/.test(v))return base*parseNu
 
 /* ---------- render ---------- */
 function render(){
-  const bj=$('bJob');bj.innerHTML='';
+  const bj=$('bJob');bj.innerHTML=$('bSon').innerHTML='';
   let A=0,AD=0,vat=0;
   S.jobs.forEach((j,i)=>{
     const d=disc(j.price,j.disc),tt=(+j.price||0)-d;A+=tt;AD+=d;vat+=tt*taxOf(j);
@@ -2800,7 +2811,7 @@ function render(){
       <td class="n">${fmt(tt)}</td><td class="c"><input class="n tx" data-k="tax" value="${fmtTax(taxOf(j))}"></td>
       <td><input data-k="note" value="${esc(j.note||'')}"></td><td class="c">${esc(S.f.ban||'1')}</td>
 `;
-    bindRow(tr,j,'job');bj.appendChild(tr);
+    bindRow(tr,j,'job');tr._o=j;(laBP()&&nhomCV(j)==='son'?$('bSon'):bj).appendChild(tr);
   });
   const bp=$('bPart');bp.innerHTML='';
   let B=0,BD=0;
@@ -2818,10 +2829,10 @@ function render(){
       <td class="n">${fmt(tt)}</td><td class="c"><input class="n tx" data-k="tax" value="${fmtTax(taxOf(p))}"></td>
       <td><input data-k="note" value="${esc(p.note||'')}"></td><td class="c">${esc(S.f.ban||'1')}</td>
 `;
-    bindRow(tr,p,'part');bp.appendChild(tr);
+    bindRow(tr,p,'part');tr._o=p;bp.appendChild(tr);
   });
   $('jobTot').textContent=fmt(A);$('jobDisc').textContent=fmt(AD);
-  $('partTot').textContent=fmt(B);$('partDisc').textContent=fmt(BD);
+  veLoai();$('partTot').textContent=fmt(B);$('partDisc').textContent=fmt(BD);
   const C=A+B,D=Math.round(vat),G=parseNum(S.f.tG),H=parseNum(S.f.tH),K=parseNum(S.f.tK);
   $('tC').textContent=fmt(C);$('tD').textContent=fmt(D);$('tE').textContent=fmt(C+D-G-H-K);
   updatePayQR(C+D-G-H-K);updateInfoQR(C+D-G-H-K);
@@ -2866,7 +2877,7 @@ function bindRow(tr,obj,type){
       else{obj.tax=obj.tax??0.08;}
     }
     render();
-    setTimeout(()=>{const rows=$(type==='job'?'bJob':'bPart').rows;const r=rows[(type==='job'?S.jobs:S.parts).indexOf(obj)];if(r){const n=r.querySelector(type==='job'?'[data-k=disc]':'[data-k=qty]');n&&n.focus();}},0);
+    setTimeout(()=>{const r=[...document.querySelectorAll('#bJob tr,#bSon tr,#bPart tr')].find(x=>x._o===obj);if(r){const n=r.querySelector(type==='job'?'[data-k=disc]':'[data-k=qty]');n&&n.focus();}},0);
   }
 }
 
@@ -2912,7 +2923,7 @@ function setModel(v){
   render();
 }
 FIELDS.forEach(f=>{const el=$(f);el.addEventListener('input',()=>{S.f[f]=el.value;if(['tG','tH','tK','ban','bienSo','cvdv','ngay'].includes(f))render();else save();});});
-$('addJob').onclick=()=>{S.jobs.push({id:uid++,code:'',name:'',price:0,disc:'0',note:''});render();const r=$('bJob').rows;r[r.length-1].querySelector('[data-k=code]').focus();};
+$('addJob').onclick=()=>{S.jobs.push({id:uid++,code:'',name:'',price:0,disc:'0',note:'',...(laBP()?{n:'than'}:{})});render();const r=$('bJob').rows;r[r.length-1].querySelector('[data-k=code]').focus();};
 $('addPart').onclick=()=>{S.parts.push({id:uid++,manual:true,key:null,code:'',name:'',price:0,tax:0.08,unit:'Cái',qty:1,disc:'0',note:'',src:{}});render();const r=$('bPart').rows;r[r.length-1].querySelector('[data-k=code]').focus();};
 /* ---------- cấp QC ---------- */
 function renderQC(){document.querySelectorAll('.qcb').forEach(b=>b.classList.toggle('on',b.dataset.v===S.qc));$('qc').classList.toggle('has',!!S.qc);}
@@ -3054,10 +3065,10 @@ function datSo(v){$('soPhieu').value=v;S.f.soPhieu=v;save();}
 async function capSoChinh(){if(chuaSo(S.f.soPhieu))datSo(await capS());}
 const inXong=f=>addEventListener('afterprint',f,{once:true});
 const nutIn=(id,f)=>$(id).onclick=async()=>{if($(id).disabled)return;$(id).disabled=true;try{await f();}catch(e){console.error(e);alert('Chưa in được: '+(e.message||e));}$(id).disabled=false;};
-const boMau=()=>{document.body.classList.remove('mau-in');$('mauIn').innerHTML='';};
-nutIn('btnPrint',async()=>{boMau();await capSoChinh();window.print();});
-nutIn('btnTam',async()=>{boMau();const cu=S.f.soPhieu;if(!S.bgt)S.bgt=await soMoi('BGT');datSo(S.bgt);if(!chuaSo(cu))inXong(()=>datSo(cu));window.print();});
-nutIn('btnPKX',async()=>{if(!await tiepXe())return;return inMau(mauPKX(),'PHIEUKHAMXE_'+nPlate(S.f.bienSo));});
+const boMau=()=>{document.body.classList.remove('mau-in','mau-w');const c=$('mwTrang');if(c)c.remove();if($('mauW').shadowRoot)$('mauW').shadowRoot.innerHTML='';$('mauIn').innerHTML='';};
+nutIn('btnPrint',async()=>{boMau();await capSoChinh();await inBG();});
+nutIn('btnTam',async()=>{boMau();const cu=S.f.soPhieu;if(!S.bgt)S.bgt=await soMoi('BGT');datSo(S.bgt);if(!chuaSo(cu))inXong(()=>datSo(cu));await inBG();});
+nutIn('btnPKX',async()=>{if(!await tiepXe())return;return await inWord('pkx','PHIEUKHAMXE_'+nPlate(S.f.bienSo))||inMau(mauPKX(),'PHIEUKHAMXE_'+nPlate(S.f.bienSo));});
 async function inMau(h,ten){const m=$('mauIn'),cu=document.title;m.innerHTML=h;document.body.classList.add('mau-in');document.title=ten;
   await Promise.all([...m.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
   inXong(()=>{boMau();document.title=cu;});window.print();}
@@ -3119,7 +3130,7 @@ const coViec=()=>S.jobs.some(j=>j.code||j.name)||S.parts.some(p=>p.code||p.name)
 function archiveCurrent(){
   if(!coViec()&&!S.f.bienSo&&!S.f.tenKH)return true;
   const d=new Date(),id=S.luuId||Date.now();S.luuId=id;
-  return saveArch([{id,savedAt:`${p2(d.getDate())}/${p2(d.getMonth()+1)}/${d.getFullYear()} ${p2(d.getHours())}:${p2(d.getMinutes())}`,bienSo:S.f.bienSo||'',tenKH:S.f.tenKH||'',model:S.model||'',total:parseNum($('tE').textContent),S:JSON.parse(JSON.stringify(S)),uid},...loadArch().filter(x=>x.id!==id)]);
+  return saveArch([{id,savedAt:`${p2(d.getDate())}/${p2(d.getMonth()+1)}/${d.getFullYear()} ${p2(d.getHours())}:${p2(d.getMinutes())}`,bienSo:S.f.bienSo||'',tenKH:S.f.tenKH||'',model:S.model||'',total:parseNum($('tE').textContent),S:{...JSON.parse(JSON.stringify(S)),loai:laBP()?'BP':'GJ'},uid},...loadArch().filter(x=>x.id!==id)]);
 }
 function updateArchBtn(){$('btnArchive').textContent='Báo giá đã lưu ('+loadArch().length+')';}
 function renderArchList(){
@@ -3194,7 +3205,7 @@ const cuaToi=x=>L.me.vaitro==='master'||x.ban===L.me.ban;
 function veXe(){const E=Object.entries(XE).filter(([,x])=>cuaToi(x)),o=(a)=>a.map(([id,x])=>`<option value="${id}">${esc(x.bs)} · ${esc(x.ro||x.so)} · ${esc(x.kh)}</option>`).join('');
   const nh=E.map(([id,x])=>[id,x,nhom(id,x)]).filter(e=>e[2]).sort((a,b)=>(a[1].vao||0)-(b[1].vao||0));
   if(XEID&&!nh.some(e=>e[0]===XEID)){XEID=null;clearTimeout(hoanLuu);load();hienS();}
-  $('chonXe').innerHTML='<option value="">— Báo giá tự do (không gắn xe) —</option>'+NHOM.map(t=>{const a=nh.filter(e=>e[2]===t);return a.length?`<optgroup label="${t}">${o(a)}</optgroup>`:'';}).join('');$('chonXe').value=XEID||'';
+  $('chonXe').innerHTML='<option value="">— Báo giá tự do (không gắn xe) —</option>'+NHOM.map(t=>{const a=nh.filter(e=>e[2]===t);return a.length?`<optgroup label="${t}">${o(a)}</optgroup>`:'';}).join('');$('chonXe').value=XEID||'';if(loaiVe!==laBP())render();
   const x=XEID&&XE[XEID];$('xeDung').hidden=!x||!['cho','dangtiep','dungtiep'].includes(x.tt);$('xeDung').textContent=x&&x.tt!=='dangtiep'?'Tiếp nhận':'Dừng tiếp nhận';}
 let luot=0;async function moXe(id){const n=++luot;if(ngheTD){ngheTD();ngheTD=null;}if(XEID&&hoanLuu)await luuXe(XEID);
   if(!id){XEID=null;load();hienS();veXe();return;}
@@ -3222,7 +3233,7 @@ async function tiepXe(){
       bao('Xe đã được tiếp trước đó, đã mở lại báo giá của xe. Bấm in lần nữa.');return false;}
     let tin='';if(x.tt!=='xong'){
       const h=veCho(XE,me.ban,id);Object.assign(u,h.u);tin=h.tin;
-      const cv=x.cv||'BD',v={tt:'dangtiep',ban:me.ban,tiepluc:x.tiepluc||L.TS,tiepboi:me.ten};
+      const cv=x.cv||(laBP()?'DS':'BD'),v={tt:'dangtiep',ban:me.ban,tiepluc:x.tiepluc||L.TS,tiepboi:me.ten};
       if(!x.so)v.so=LOAI[cv][0]+String(await L.tang(`dem/${nay}/${cv}`)).padStart(3,'0');
       if(!den)v.vao=L.TS;
       if(!c)Object.assign(v,{bs,cv,ngay:nay,kh:S.f.tenKH||'',sdt:S.f.dienThoai||''});
@@ -3237,6 +3248,44 @@ async function tiepXe(){
     bao(`Đang tiếp nhận ${bs}`+(den?'':', KH tới lúc '+S.f.tgToi.slice(-5))+tin+(khac?`. Xe còn chip hẹn của ${ten(khac[1])}.`:''));
   }catch(e){bao('Chưa tiếp nhận được xe. '+L.loi(e),true);}
   return true;}
+/* loại hình: tự theo Dashboard lễ tân (Đồng sơn, Làm đẹp = form Đồng sơn), CVDV bấm nút thì theo nút */
+const theoXe=()=>{const x=XEID&&XE[XEID];return x?(['DS','LD'].includes(x.cv)?'BP':'GJ'):'';};
+function laBP(){return (S.loai||theoXe()||'GJ')==='BP';}
+const duoi=()=>laBP()?'bp':'gj';
+function nhomCV(j){return j.n||(/^\s*sơn(\s|$)/i.test(j.name||'')?'son':'than');}
+let loaiVe=false;
+function tongCV(a){return a.reduce((r,j)=>{const d=disc(j.price,j.disc);r.d+=d;r.t+=(+j.price||0)-d;return r;},{d:0,t:0});}
+function veLoai(){const bp=loaiVe=laBP(),x=XEID&&XE[XEID];
+  document.querySelectorAll('.loai button').forEach(b=>{const o=(b.dataset.loai==='BP')===bp;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o);});
+  $('loaiTin').textContent=x?(S.loai&&S.loai!==theoXe()?'Chọn tay, khác Dashboard: ':'Theo Dashboard: ')+LOAI[x.cv][1]:'';
+  $('tieuDe').textContent=bp?'BÁO GIÁ SỬA CHỮA THÂN XE VÀ SƠN':'BÁO GIÁ SỬA CHỮA CHUNG';$('h2Job').textContent=bp?'CÔNG S/C THÂN XE':'CÔNG VIỆC CẦN THỰC HIỆN';$('addJob').textContent=bp?'+ Thêm công thân xe':'+ Thêm công việc';$('sonKhoi').hidden=!bp;
+  if(!bp)return;for(const [n,b] of [['than','job'],['son','son']]){const v=tongCV(S.jobs.filter(j=>nhomCV(j)===n));$(b+'Tot').textContent=fmt(v.t);$(b+'Disc').textContent=fmt(v.d);}
+  for(const b of ['bJob','bSon'])[...$(b).rows].forEach((r,i)=>r.querySelector('.stt span').textContent=i+1);}
+document.querySelectorAll('.loai button').forEach(b=>b.onclick=()=>{const v=b.dataset.loai;if(v===theoXe())delete S.loai;else S.loai=v;if(v==='BP')S.jobs.forEach(j=>j.n=nhomCV(j));render();});
+$('addSon').onclick=()=>{S.jobs.push({id:uid++,code:'',name:'',price:0,disc:'0',note:'',n:'son'});render();const r=$('bSon').rows;r[r.length-1].querySelector('[data-k=code]').focus();};
+/* ---------- in theo mẫu Word: mẫu Quản trị nạp trước, không có thì Đồng sơn dùng mẫu gốc, Sửa chữa chung dùng form có sẵn ---------- */
+const MAU={};
+async function layMau(k){if(!(k in MAU))MAU[k]=await L.get('gia/mau/'+k);const m=MAU[k],goc=window.MAU_GOC[k]||null;
+  if(!m)return goc;
+  if(k!=='pkx'&&S.parts.some(p=>p.code||String(p.name||'').trim())&&!(m.co||[]).includes('pt')){bao('Mẫu Word đang dùng không có bảng phụ tùng nên in bằng mẫu gốc của web.');return goc;}
+  return m;}
+function duLieu(){const f={},co=o=>o.code||String(o.name||'').trim(),ban=S.f.ban||'1',so=v=>{const n=String(v||'').replace(/[,.\s]/g,'');return /^\d+$/.test(n)&&+n?fmt(n):v||'';};
+  FIELDS.forEach(k=>f[k]=S.f[k]||'');const dt=f.cvdvPhone.replace(/^\(|\)$/g,'').trim(),ten=MODEL_NAME[S.model]||'';
+  Object.assign(f,{bienSo:f.bienSo.toUpperCase(),vin:f.vin.toUpperCase(),tenXe:ten,model:S.model||'',kieuXe:(ten+'  '+(S.model||'')).trim(),soKM:so(f.soKM),kmTruoc:S.km0&&S.km0.bs===nPlate(f.bienSo)?so(S.km0.km):'',dkBD:f.dkBD||cham(36),dkKT:f.dkKT||cham(60),cvdvPhone:dt?'('+(/\D{3}/.test(dt)?dt:'Điện thoại: '+dt)+')':''});
+  CKS.forEach(k=>f[k]=S.ck[k]?'X':'');['1','2','3'].forEach(v=>f['qc'+v]=S.qc===v?'X':'');
+  for(const k of ['tC','tD','tE'])f[k]=$(k).textContent;for(const k of ['tG','tH','tK'])f[k]=fmt(parseNum(S.f[k]));
+  const J=S.jobs.filter(co),P=S.parts.filter(co),dong=(o,goc)=>{const d=disc(goc,o.disc);return {ma:o.code,ten:o.name,gia:fmt(o.price),giam:fmt(d),tien:fmt(goc-d),thue:fmtTax(taxOf(o)),note:o.note||'',ban};};
+  const b={cv:J.map(j=>dong(j,+j.price||0)),pt:P.map(p=>{const q=qtyOf(p);return {...dong(p,(+p.price||0)*q),sl:fq(q),dv:p.unit||''};}),ps:S.ps.filter(r=>r.name||r.ps||r.ls).map(r=>({ten:r.name||'',ps:r.ps||'',ls:r.ls||''}))};while(b.ps.length<2)b.ps.push({});
+  const t={};for(const n of ['than','son'])b[n]=J.filter(j=>nhomCV(j)===n).map(j=>dong(j,+j.price||0));
+  for(const [n,a] of [['cv',J],['than',J.filter(j=>nhomCV(j)==='than')],['son',J.filter(j=>nhomCV(j)==='son')]]){const v=tongCV(a);t[n+'.tgiam']=fmt(v.d);t[n+'.ttien']=fmt(v.t);}
+  t['pt.tgiam']=$('partDisc').textContent;t['pt.ttien']=$('partTot').textContent;
+  return {f,b,t,an:laBP(),qr:{pay:$('payQR').src,info:$('infoQR').src}};}
+/* trả true = đã in bằng mẫu Word */
+async function inWord(k,ten){let m;try{m=await layMau(k);}catch(e){console.warn(e);m=window.MAU_GOC[k];}if(!m)return false;
+  const h=$('mauW'),r=h.shadowRoot||h.attachShadow({mode:'open'}),cu=document.title;
+  await MauWord.dung(m,duLieu(),r);await Promise.all([...r.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
+  document.body.classList.add('mau-w');document.title=ten;inXong(()=>{boMau();document.title=cu;});window.print();return true;}
+async function inBG(){if(!await inWord('bg-'+duoi(),nPlate(S.f.bienSo)+'_'+S.f.soPhieu+'_BaoGia'))window.print();}
 let CDban=[];L.on('caidat/ban',null,v=>CDban=v||[]);
 $('chonXe').onchange=()=>{const id=$('chonXe').value;return dangCho(id)?tiepNhan(id):moXe(id);};
 $('xeTD').onclick=()=>L.mo('tiendo');
@@ -3263,7 +3312,7 @@ $('xeXong').onclick=async()=>{
     u[`xe/${id}/bs`]=bs;u[`xe/${id}/ro`]=ro;
     await L.up(u);x.ro=ro;S.f.soPhieu=ro;hienS();await luuXe(id);
     bao(v.tt===undefined?`In lại ${ro}`+(v.gx?', đã báo Dự kiến g/x mới cho Điều phối':''):`${bs} · RO ${ro} đã chuyển Điều phối`);
-    await inMau(mauLSC(),bs+'_'+ro+'_LenhSuaChua');
+    await inWord('lsc-'+duoi(),bs+'_'+ro+'_LenhSuaChua')||await inMau(mauLSC(),bs+'_'+ro+'_LenhSuaChua');
   }catch(e){bao(L.loi(e),true);}
   $('xeXong').disabled=false;};
 /* Quyết toán = xe ra cổng. Chỉ khi Điều phối đã bấm Kết thúc (máy chủ cũng kiểm) */

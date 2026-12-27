@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard lễ tân</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"><link rel="stylesheet" href="css/chung.css?v=20261226120148">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"><link rel="stylesheet" href="css/chung.css?v=20261227043948">
 <style>
 body{padding:8px 10px;min-width:1000px}
 #tren{display:flex;align-items:center;gap:8px;margin-bottom:6px}#tren .i{width:170px;font-style:italic}
@@ -35,7 +35,7 @@ body{padding:8px 10px;min-width:1000px}
 <div id="than"><div><div class="td"><span id="tCho"></span><button class="b sua" id="them">+ Thêm</button></div><div id="hang"></div>
 <div class="td" style="margin-top:12px"><span id="tHen"></span><button class="b sua" id="taoHen">+ Tạo hẹn</button><button class="b" id="dsHen">Danh sách khách hẹn</button></div><div class="h"><b id="nH"></b><div id="oH"></div></div></div>
 <div><div class="td">Cố vấn dịch vụ</div><div id="ban"></div></div></div><div id="phieu"></div>
-<script src="js/man.js?v=20261226120148"></script>
+<script src="js/man.js?v=20261227043948"></script>
 <script>
 const me=L.me,LT=me.vaitro==='letan'||me.vaitro==='master',CV=me.vaitro==='cvdv',HL=me.vaitro==='hotline';
 let XE={},CD={cholau:15,ban:[]};
@@ -48,8 +48,14 @@ function chip([id,x]){
   const duoc=(LT&&x.ban||CV&&(!x.ban||x.ban===me.ban));
   const nut=duoc&&(x.tt==='cho'||x.tt==='dungtiep')?`<button class="n" data-nhan="${id}">${x.tt==='dungtiep'?'Tiếp tục':LT?'Tiếp nhận dùm':'Tiếp nhận'}</button>`:CV&&x.tt==='dangtiep'&&x.ban===me.ban?`<button class="n" data-bg="${id}">Vào báo giá</button><button class="n tx" data-tx="${id}">Tiếp nhận xong</button>`:'';
   const tenTT={dangtiep:'Đang tiếp nhận',dungtiep:'Dừng tiếp nhận'}[x.tt]||(lau(x)?'Chờ lâu':'Đang chờ');
-  return `<div class="c ${x.tt} ${lau(x)?'lau':''} ${tim&&x.bs.includes(tim)?'tim':''}" data-id="${id}" ${LT&&x.tt==='cho'?'draggable="true"':''} title="${esc(x.kh)} · ${tenTT}"><span class="k">${esc(x.kh||'—')}</span><span>${esc(x.so||LOAI[x.cv][0])}</span><span class="s">${x.hen?'<span class="H">H</span>':''}${esc(x.bs)}</span><span>${gio(x.tt==='hen'?x.giohen:x.vao)}</span><span>${x.tt==='hen'&&x.giohen>L.now()?'':phut(x)+"'"}</span>${nut}</div>`;}
+  return `<div class="c ${x.tt} ${lau(x)?'lau':''} ${tim&&x.bs.includes(tim)?'tim':''}" data-id="${id}" ${keoDuoc(x)?'draggable="true"':''} title="${esc(x.kh)} · ${x.tt==='hen'?'Khách hẹn'+(keoDuoc(x)?', kéo thả vào CVDV khi khách đã tới':''):tenTT}"><span class="k">${esc(x.kh||'—')}</span><span>${esc(x.so||LOAI[x.cv][0])}</span><span class="s">${x.hen?'<span class="H">H</span>':''}${esc(x.bs)}</span><span>${gio(x.tt==='hen'?x.giohen:x.vao)}</span><span>${x.tt==='hen'&&x.giohen>L.now()?'':phut(x)+"'"}</span>${nut}</div>`;}
 let tim='';
+/* lễ tân kéo được mọi xe chờ và khách hẹn; CVDV chỉ kéo khách hẹn của mình (hoặc chưa phân) vào bàn mình */
+function keoDuoc(x){return LT&&['cho','hen'].includes(x.tt)||CV&&x.tt==='hen'&&(!x.ban||x.ban===me.ban);}
+const thaDuoc=(x,b)=>x&&(x.tt!=='hen'?LT:!!b&&(LT||b===me.ban));
+/* khách hẹn đã tới: giờ KH đến = lúc này, xe sang hàng chờ CVDV tiếp nhận */
+const henToi=(id,b,ok)=>lam(async()=>{const x=XE[id];if(!x||x.tt!=='hen')throw new Error('Khách hẹn này đã được xử lý.');const s=await so(x.cv),u={[`xe/${id}/tt`]:'cho',[`xe/${id}/vao`]:L.TS,[`xe/${id}/so`]:s};
+  if(b)u[`xe/${id}/ban`]=b;if(x.td){u[`tiendo/${id}/den`]=L.TS;if(b&&b!==x.ban)Object.assign(u,{[`tiendo/${id}/ban`]:b,[`tiendo/${id}/cvdv`]:CD.ban[b-1]||''});}await L.up(u);},ok);
 function ve(){
   const cho=ds(x=>x.tt==='cho'&&!x.ban),hen=ds(x=>x.tt==='hen'&&x.ngay===homnay());
   $('#tCho').textContent='Danh sách khách chờ : '+cho.length;$('#tHen').textContent='Danh sách khách hẹn : '+hen.length;
@@ -77,8 +83,8 @@ function moXe(id){const x=XE[id];if(!x)return;const hen=x.tt==='hen',cua=LT||CV&
   f.onsubmit=async e=>{e.preventDefault();if(await luu()){dongHop();bao('Đã lưu');}};
   f.onclick=async e=>{const a=e.target.dataset.a;if(!a)return;
     if(a==='huy'){if(e.target.dataset.c){const u={[`xe/${id}/tt`]:'huy'};if(x.td&&x.tt!=='xong')u['tiendo/'+id]=null;await lam(()=>L.up(u),'Đã hủy '+x.bs);dongHop();}else{e.target.dataset.c=1;e.target.textContent='Bấm lần nữa để hủy';}return;}
-    if(!await luu())return;const x2={...XE[id]};
-    if(a==='toi'){await lam(async()=>{const s=await so(x2.cv);await L.up({[`xe/${id}/tt`]:'cho',[`xe/${id}/vao`]:L.TS,[`xe/${id}/so`]:s,...(x2.td?{[`tiendo/${id}/den`]:L.TS}:{})});},'Khách đã tới, chuyển sang danh sách chờ');}
+    if(!await luu())return;
+    if(a==='toi')await henToi(id,null,'Khách đã tới, chuyển sang danh sách chờ');
     if(a==='dung')await dat(id,{tt:'dungtiep'},'Đã dừng tiếp nhận');
     if(a==='tx')await tiepXong(id);
     if(a==='nhan')await nhan(id);dongHop();};}
@@ -111,8 +117,8 @@ $('#than').addEventListener('click',e=>{const a=e.target.dataset;if(a.nhan)nhan(
 $('#than').addEventListener('dblclick',e=>{const c=e.target.closest('.c');if(c&&!e.target.closest('.n'))moXe(c.dataset.id);});
 let keo=null;const vung=e=>e.target.closest('[data-ban]');
 $('#than').addEventListener('dragstart',e=>{const c=e.target.closest('.c');keo=c&&c.dataset.id;e.dataTransfer.setData('text/plain',keo||'');});
-$('#than').addEventListener('dragover',e=>{const v=vung(e);document.querySelectorAll('.keo').forEach(x=>x!==v&&x.classList.remove('keo'));if(keo&&v){e.preventDefault();v.classList.add('keo');}});
-$('#than').addEventListener('drop',e=>{const v=vung(e);if(!keo||!v)return;e.preventDefault();const b=+v.dataset.ban||null;dat(keo,{ban:b},b?'Đã phân xe cho '+CD.ban[b-1]:'Đã trả về danh sách chờ');keo=null;});
+$('#than').addEventListener('dragover',e=>{const v=vung(e);document.querySelectorAll('.keo').forEach(x=>x!==v&&x.classList.remove('keo'));if(keo&&v&&thaDuoc(XE[keo],+v.dataset.ban)){e.preventDefault();v.classList.add('keo');}});
+$('#than').addEventListener('drop',e=>{const v=vung(e);const b=v?+v.dataset.ban||null:null;if(!keo||!v||!thaDuoc(XE[keo],b))return;e.preventDefault();if(XE[keo].tt==='hen')henToi(keo,b,`Khách ${XE[keo].bs} đã tới lúc ${gio(L.now())}, chờ ${CD.ban[b-1]} tiếp nhận`);else dat(keo,{ban:b},b?'Đã phân xe cho '+CD.ban[b-1]:'Đã trả về danh sách chờ');keo=null;});
 $('#than').addEventListener('dragend',()=>{keo=null;document.querySelectorAll('.keo').forEach(x=>x.classList.remove('keo'));});
 let hoan;const veS=()=>{if(keo){clearTimeout(hoan);hoan=setTimeout(veS,500);}else ve();};
 L.on('caidat',null,v=>{CD={cholau:15,ban:[],...v};veS();});
