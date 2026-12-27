@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiến độ sửa chữa</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"><link rel="stylesheet" href="css/chung.css?v=20261227043948">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"><link rel="stylesheet" href="css/chung.css?v=20261227050631">
 <style>
 body{display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;background:#fff;overflow:hidden}
 #tren{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:6px 10px;flex:none}
@@ -39,7 +39,7 @@ details div{position:absolute;z-index:20;background:#fff;border:1px solid var(--
 <span class="nn"><label>Từ ngày <input class="i" type="date" id="tu"></label><label>Đến ngày <input class="i" type="date" id="den"></label></span><label>Biển số <input class="i" id="q" placeholder="Nhập biển số xe…" style="width:130px"></label>
 <label><input type="checkbox" id="ht">Hiển thị xe hoàn thành</label><label>Zoom <input type="range" id="zoom" min="1" max="4" step=".25" value="1"></label><button class="b do" id="them" hidden>+ Thêm hẹn</button><span class="xem" id="xem">Chế độ chỉ xem</span></div>
 <div id="than"><div class="cot"><h3>Xe chờ</h3><div id="trai"></div></div><div id="giua"><div id="luoi"></div></div><div class="cot" id="phai"><h3>Xe dừng SC (ngoài khoang)</h3><div id="dung"></div></div></div><div id="bong"></div>
-<script src="js/man.js?v=20261227043948"></script>
+<script src="js/man.js?v=20261227050631"></script>
 <script>
 const VT=L.me.vaitro,SX=VT==='dieuphoi'||VT==='master',HL=VT==='hotline'||VT==='master',CV=VT==='cvdv',duoc=x=>SX&&x.tt!=='xong'||HL&&x.tt==='hen'||CV&&x.tt!=='xong'&&x.ban===L.me.ban;
 /* ký hiệu trên chip như TMSS */
