@@ -238,12 +238,13 @@ button.ls:hover{background:#FFF5F6}
 @media print{#archModal{display:none!important}}
 #mauW{display:none;color:#000}@media print{.mau-w #mauW{display:block}.mau-w .page{display:none!important}}
 .loai{display:flex;gap:0;justify-content:center;align-items:center;margin:8px 0 0}.loai button{border-radius:0;min-width:150px;padding:6px 14px;font-weight:700}.loai button:first-child{border-radius:8px 0 0 8px}.loai button:nth-child(2){border-radius:0 8px 8px 0;border-left:0}.loai button.on{background:var(--navy);border-color:var(--navy);color:#fff}.loai .hint{margin-left:10px}
-.xebar{background:#0B2E6F;color:#fff;padding:7px 12px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
-.xebar select{width:auto;max-width:330px;color:#111;padding:5px 8px}
+.xebar{display:flex;gap:6px;align-items:center;flex:1 1 auto;padding-right:10px;border-right:1px solid var(--line)}
+.xebar label{color:var(--navy);font-weight:700;white-space:nowrap}
+.xebar select{flex:1 1 auto;width:150px;max-width:330px;height:30px;color:#111;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:#F5F7FB}
 .bao{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1B1F2A;color:#fff;padding:9px 16px;border-radius:8px;z-index:99}.bao.loi{background:#B42318}
 input.khoa{background:#EEF1F6!important;pointer-events:none;border-color:transparent}
 .thieu{outline:2px solid #EB0A1E!important}
-.bar-in{max-width:1180px!important}.bar-in>button{padding:7px 12px;white-space:nowrap}
+.bar-in{max-width:1480px!important;padding:6px 12px!important;gap:6px!important}.bar button{height:30px;padding:0 10px;font-size:12.5px;white-space:nowrap}@media(max-width:1440px){.bar button{padding:0 7px}}@media(max-width:1340px){.bar button{padding:0 5px}.bar-in,.xebar{gap:5px!important}.xebar{padding-right:6px}}@media(max-width:600px){.xebar{flex-wrap:wrap;border:0;padding:0}.bar button{padding:0 9px}}#dataInfo:empty{display:none}@media screen{.page{margin-top:10px}}
 #moiHop{border:0;border-radius:12px;padding:18px;width:min(460px,calc(100vw - 24px));box-shadow:0 12px 40px rgba(0,0,0,.3)}#moiHop::backdrop{background:rgba(11,46,111,.35)}
 #moiHop form{display:grid;gap:10px}#moiTd{color:var(--navy);font-size:15px}
 #moiHop button{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;text-align:left;padding:11px 14px;white-space:normal;height:auto}#moiHop button b{font-size:15px}
@@ -252,11 +253,9 @@ input.khoa{background:#EEF1F6!important;pointer-events:none;border-color:transpa
 </style>
 </head>
 <body>
-<div class="xebar"><label for="chonXe">Xe đang tiếp:</label><select id="chonXe"></select><button id="xeDung" hidden>Dừng tiếp nhận</button><button id="xeTD">Xem tiến độ</button></div>
 <div class="bar">
   <div class="bar-in">
-    <div class="brand">BÁO GIÁ SỬA CHỮA<small>Toyota Lý Thường Kiệt</small></div>
-    <span class="sp"></span>
+    <div class="xebar"><label for="chonXe">Công việc dang dở:</label><select id="chonXe"></select><button id="xeDung" hidden>Dừng tiếp nhận</button><button id="xeTD">Xem tiến độ</button></div>
     <button id="btnPKX">In phiếu kiểm tra xe</button>
     <button id="btnTam">Báo giá tạm</button>
     <button class="pri" id="btnPrint">Báo giá</button>
@@ -2694,7 +2693,7 @@ var qrcode = function() {
 }));
 
 </script>
-<script src="js/man.js?v=20261227050631"></script><script src="js/jszip.js?v=20261227050631"></script><script src="js/docx-preview.js?v=20261227050631"></script><script src="js/mau-word.js?v=20261227050631"></script><script src="js/mau-goc.js?v=20261227050631"></script>
+<script src="js/man.js?v=20261227154758"></script><script src="js/jszip.js?v=20261227154758"></script><script src="js/docx-preview.js?v=20261227154758"></script><script src="js/mau-word.js?v=20261227154758"></script><script src="js/mau-goc.js?v=20261227154758"></script>
 <script>
 async function CHINH(DATA){
 const KH={c:[],v:[],r:[],pt:{},pn:DATA.pn||{},meta:DATA.kh||{ro:0,ptro:0}};
@@ -3177,7 +3176,7 @@ $('btnNew').onclick=async()=>{const cu=S,k=await hoiMoi();if(!k)return;if(S!==cu
 // tự giãn ô yêu cầu s/c
 $('yeuCau').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=e.target.scrollHeight+'px';});
 
-$('dataInfo').textContent=`Bảng giá: ${DATA.meta.models} model · ${DATA.meta.pairs.toLocaleString('en-US')} gói CV theo model · ${DATA.meta.parts.toLocaleString('en-US')} mã vật tư · giá cập nhật ${DATA.meta.updated} · đơn giá công ${fmt(DATA.meta.labor)}/giờ`;
+if(L.me.vaitro==='master')$('dataInfo').textContent=`Bảng giá: ${DATA.meta.models} model · ${DATA.meta.pairs.toLocaleString('en-US')} gói CV theo model · ${DATA.meta.parts.toLocaleString('en-US')} mã vật tư · giá cập nhật ${DATA.meta.updated} · đơn giá công ${fmt(DATA.meta.labor)}/giờ`;
 /* ---------- bản web: gắn báo giá với xe trên Dashboard ---------- */
 function khoa(id,b){$(id).classList.toggle('khoa',b);$(id).readOnly=b;$(id).tabIndex=b?-1:0;}
 function hienS(){for(const k in TOI)if(!S.f[k])S.f[k]=TOI[k];const g=!!XEID;['tgToi','dkBD','dkKT'].forEach(k=>khoa(k,g));khoa('soPhieu',!!(g&&(XE[XEID]||{}).ro));
@@ -3291,7 +3290,7 @@ $('chonXe').onchange=()=>{const id=$('chonXe').value;return dangCho(id)?tiepNhan
 $('xeTD').onclick=()=>L.mo('tiendo');
 $('xeDung').onclick=()=>dangCho(XEID)?tiepNhan(XEID):lam(()=>L.up({[`xe/${XEID}/tt`]:'dungtiep'}),'Đã dừng tiếp nhận');
 $('xeXong').onclick=async()=>{
-  if(!XEID)return bao('Bấm "In phiếu kiểm tra xe" để tiếp nhận xe, hoặc chọn xe ở ô "Xe đang tiếp", rồi mới in lệnh sửa chữa.',true);
+  if(!XEID)return bao('Bấm "In phiếu kiểm tra xe" để tiếp nhận xe, hoặc chọn xe ở ô "Công việc dang dở", rồi mới in lệnh sửa chữa.',true);
   const id=XEID,x=XE[id],toi=pDT(S.f.tgToi),gx=pDT(S.f.dkGX),bs=nPlate(S.f.bienSo),jobs=S.jobs.filter(j=>String(j.name||'').trim()),thieu=[];
   const ktra=(id,ok,ten)=>{$(id).classList.toggle('thieu',!ok);if(!ok)thieu.push(ten);};
   ktra('bienSo',bs,'Biển số');ktra('addJob',jobs.length,'ít nhất 1 công việc');ktra('tgToi',toi,'Thời gian KH tới');ktra('dkGX',gx,'Dự kiến g/x');
