@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phụ tùng</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"><link rel="stylesheet" href="css/chung.css?v=20261228062807">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"><link rel="stylesheet" href="css/chung.css?v=20261228071300">
 <style>body{display:flex;flex-direction:column;overflow:hidden}
 #ph{display:flex;gap:4px;padding:8px 12px 0;border-bottom:2px solid var(--navy);background:#fff}#ph button{border:1px solid var(--line);border-bottom:0;background:#F5F7FB;color:var(--navy);font-weight:700;padding:8px 18px;border-radius:8px 8px 0 0;cursor:pointer}#ph button.on{background:var(--navy);border-color:var(--navy);color:#fff}#ph i{font-style:normal;background:var(--red);color:#fff;border-radius:9px;padding:1px 7px;margin-left:6px;font-size:11px}
 main{flex:1;overflow:auto;padding:10px 12px;display:grid;gap:10px;align-content:start}main[hidden]{display:none}
@@ -42,7 +42,7 @@ table.t th{background:#E3EBF9;text-align:center;border-bottom:1px solid #B9C8E6;
 <section><h3>Chi tiết xuất phụ tùng</h3><div class="cuon"><table class="t"><thead><tr><th style="width:50px">STT</th><th>Xuất vào lúc</th><th>Mã PT</th><th>Tên PT</th><th>Vị trí</th><th>SL</th><th>Trạng thái</th><th>Người xuất</th></tr></thead><tbody id="xC"></tbody></table></div></section>
 </main>
 <div id="mauW"></div>
-<script src="js/man.js?v=20261228062807"></script><script src="js/jszip.js?v=20261228062807"></script><script src="js/docx-preview.js?v=20261228062807"></script><script src="js/mau-word.js?v=20261228062807"></script><script src="js/pt.js?v=20261228062807"></script><script src="js/mau-pt.js?v=20261228062807"></script><script src="js/excel.js?v=20261228062807"></script>
+<script src="js/man.js?v=20261228071300"></script><script src="js/jszip.js?v=20261228071300"></script><script src="js/docx-preview.js?v=20261228071300"></script><script src="js/mau-word.js?v=20261228071300"></script><script src="js/pt.js?v=20261228071300"></script><script src="js/mau-pt.js?v=20261228071300"></script><script src="js/excel.js?v=20261228071300"></script>
 <script>
 const so3=n=>(Math.round(+n||0)||0).toLocaleString('en-US'),soVao=s=>{const n=parseFloat(String(s??'').replace(/,/g,'').trim());return isNaN(n)?0:n;},MASTER=L.me.vaitro==='master';
 /* 2 thẻ con */
@@ -70,7 +70,7 @@ function veDS(){const A=Object.entries(DS).filter(([,x])=>x.yc),cv=$('#xCv').val
   const cho=A.filter(([,x])=>tt(x)!=='du').length;$('#soCho').hidden=!cho;$('#soCho').textContent=cho;
   const D=A.filter(([,x])=>(!loc.ro||bien(x.yc.ro).includes(loc.ro))&&(!loc.bs||bien(x.yc.bs).includes(loc.bs))&&(!loc.cv||x.yc.cvdv===loc.cv)&&(!loc.tt||(tt(x)==='du')===(loc.tt==='du'))).sort((a,b)=>b[1].t-a[1].t);
   const [i,j]=chanTrang('x',$('#xTr'),D.length,veDS);if(!D.some(e=>e[0]===chon))chon=D.length?D[0][0]:null;
-  $('#xB').innerHTML=D.slice(i,j).map(([id,x],n)=>`<tr data-id="${esc(id)}" class="${id===chon?'sel':''}"><td class="c">${i+n+1}</td><td class="c"><b>${esc(x.yc.ro)}</b></td><td class="c">${esc(x.yc.bs)}</td><td>${esc(x.yc.cvdv)}</td><td class="c">${gio(x.t)} ${ngay(x.t)}</td><td class="c"><span class="nh ${tt(x)}">${NHAN[tt(x)]}</span></td></tr>`).join('')||'<tr><td colspan="6" class="trong">Không có lệnh nào. Lệnh hiện ở đây sau khi CVDV in Xuất PT.</td></tr>';
+  $('#xB').innerHTML=D.slice(i,j).map(([id,x],n)=>`<tr data-id="${esc(id)}" class="${id===chon?'sel':''}"><td class="c">${i+n+1}</td><td class="c"><b>${esc(x.yc.ro)}</b></td><td class="c">${esc(x.yc.bs)}</td><td>${esc(x.yc.cvdv)}</td><td class="c">${gio(x.t)} ${ngay(x.t)}</td><td class="c"><span class="nh ${tt(x)}">${NHAN[tt(x)]}</span></td></tr>`).join('')||'<tr><td colspan="6" class="trong">Không có lệnh nào. Lệnh hiện ở đây sau khi CVDV in Xuất P.Tùng.</td></tr>';
   veRO();}
 $('#xB').onclick=e=>{const r=e.target.closest('tr[data-id]');if(r){chon=r.dataset.id;veDS();}};
 /* vẽ lại lưới chỉ khi lệnh đang mở có thay đổi, để không mất số đang gõ */

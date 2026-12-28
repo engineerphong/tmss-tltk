@@ -246,7 +246,7 @@ button.ls:hover{background:#FFF5F6}
 .bao{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1B1F2A;color:#fff;padding:9px 16px;border-radius:8px;z-index:99}.bao.loi{background:#B42318}
 input.khoa{background:#EEF1F6!important;pointer-events:none;border-color:transparent}
 .thieu{outline:2px solid #EB0A1E!important}
-.bar-in{max-width:1480px!important;padding:6px 12px!important;gap:6px!important}.bar button{height:30px;padding:0 10px;font-size:12.5px;white-space:nowrap}@media(max-width:1440px){.bar button{padding:0 7px}}@media(max-width:1340px){.bar button{padding:0 4px;font-size:11.8px}.bar-in,.xebar{gap:5px!important}.xebar{padding-right:6px}}@media(max-width:600px){.xebar{flex-wrap:wrap;border:0;padding:0}.bar button{padding:0 9px}}#dataInfo:empty{display:none}@media screen{.page{margin-top:10px}}
+.bar-in{max-width:1640px!important;padding:6px 12px!important;gap:6px!important}.bar button{height:30px;padding:0 10px;font-size:12.5px;white-space:nowrap}@media(max-width:1600px){.bar button{padding:0 6px;font-size:12px}.bar-in,.xebar{gap:5px!important}.xebar{padding-right:6px}}@media(max-width:1440px){.bar button{padding:0 4px;font-size:11.5px}.bar-in,.xebar{gap:4px!important}.xebar label{font-size:11.5px}}@media(max-width:1340px){.bar button{padding:0 4px;font-size:11.2px;letter-spacing:-.1px}.bar-in{padding:6px 8px!important}.bar-in,.xebar{gap:3px!important}.xebar{padding-right:4px}.xebar label{font-size:11px;letter-spacing:-.15px}}@media(max-width:600px){.xebar{flex-wrap:wrap;border:0;padding:0}.bar button{padding:0 9px;font-size:12.5px}}#dataInfo:empty{display:none}@media screen{.page{margin-top:10px}}
 #moiHop{border:0;border-radius:12px;padding:18px;width:min(460px,calc(100vw - 24px));box-shadow:0 12px 40px rgba(0,0,0,.3)}#moiHop::backdrop{background:rgba(11,46,111,.35)}
 #moiHop form{display:grid;gap:10px}#moiTd{color:var(--navy);font-size:15px}
 #moiHop button{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;text-align:left;padding:11px 14px;white-space:normal;height:auto}#moiHop button b{font-size:15px}
@@ -261,7 +261,7 @@ input.khoa{background:#EEF1F6!important;pointer-events:none;border-color:transpa
     <button id="btnPKX">In phiếu kiểm tra xe</button>
     <button id="btnTam">Báo giá tạm</button>
     <button class="pri" id="btnPrint">Báo giá</button>
-    <button id="btnXPT">Xuất PT</button>
+    <button id="btnXPT">Xuất P.Tùng</button>
     <button id="xeXong">Lệnh sửa chữa</button>
     <button id="btnNew">Báo giá mới</button>
     <button id="btnArchive">Báo giá đã lưu</button>
@@ -2696,7 +2696,7 @@ var qrcode = function() {
 }));
 
 </script>
-<script src="js/man.js?v=20261228062807"></script><script src="js/jszip.js?v=20261228062807"></script><script src="js/docx-preview.js?v=20261228062807"></script><script src="js/mau-word.js?v=20261228062807"></script><script src="js/mau-goc.js?v=20261228062807"></script><script src="js/pt.js?v=20261228062807"></script><script src="js/mau-pt.js?v=20261228062807"></script>
+<script src="js/man.js?v=20261228071300"></script><script src="js/jszip.js?v=20261228071300"></script><script src="js/docx-preview.js?v=20261228071300"></script><script src="js/mau-word.js?v=20261228071300"></script><script src="js/mau-goc.js?v=20261228071300"></script><script src="js/pt.js?v=20261228071300"></script><script src="js/mau-pt.js?v=20261228071300"></script>
 <script>
 async function CHINH(DATA){
 const KH={c:[],v:[],r:[],pt:{},pn:DATA.pn||{},meta:DATA.kh||{ro:0,ptro:0}};
@@ -2789,7 +2789,7 @@ function applyJob(job){
 }
 function addAutoPart(pk,q,jid){
   let p=S.parts.find(x=>x.key===pk&&!x.lx);
-  /* mã này đã in Xuất PT: chỉ thêm phần còn thiếu thành dòng mới (gói trùng mã vẫn lấy SL lớn nhất) */
+  /* mã này đã in Xuất P.Tùng: chỉ thêm phần còn thiếu thành dòng mới (gói trùng mã vẫn lấy SL lớn nhất) */
   if(!p){q=PT.r3(q-S.parts.filter(x=>x.key===pk&&x.lx).reduce((a,x)=>a+qtyOf(x),0));if(q<=0)return;}
   if(!p){const d=DATA.P[pk]||[pk,'',0,0.08];p={id:uid++,key:pk,code:d[0],name:d[1],price:d[2],tax:d[3],unit:d[4]||unitOf(d[1],q),disc:'0',note:'',src:{}};S.parts.push(p);}
   p.src[jid]=q;
@@ -3119,10 +3119,10 @@ function mauPKX(){const f=k=>esc(S.f[k]||''),o='<i class="o"></i>',v=n=>`<span c
    <div style="border-bottom:0;padding:0"><table style="height:100%"><tr style="height:6mm"><td class="c" style="border-left:0;border-top:0">Ký tên</td><td class="c" style="border-top:0">Tiếp nhận</td><td class="c" style="border-right:0;border-top:0">Giao xe</td></tr><tr><td class="c" style="border-left:0;vertical-align:top">CVDV<div style="height:9mm"></div>${f('cvdv')}</td><td></td><td style="border-right:0"></td></tr><tr><td class="c" style="border-left:0;border-bottom:0">Khách hàng</td><td style="border-bottom:0"></td><td style="border-right:0;border-bottom:0"></td></tr></table></div></div></div>
   <div style="font-size:10px;margin-top:3px">Lưu ý đối với khách hàng: Đối với tiền mặt, giấy tờ xe và các vật dụng có giá trị, quý khách vui lòng không để lại trên xe để tránh việc thất lạc không mong muốn. Vui lòng rà soát tất cả hạng mục và tình trạng xe khi nhận lại xe. Đại lý sẽ không chịu trách nhiệm sau với mọi thất lạc, mất mát sau khi quý khách rời đại lý. Xin chân thành cảm ơn!</div>`;}
 /* phím tắt Alt+số */
-const PHIM={0:'btnPKX',1:'btnPrint',2:'btnXPT',3:'xeXong',5:'btnQT',6:'btnLS'};
+const PHIM={0:'btnPKX',1:'btnPrint',2:'btnXPT',3:'xeXong',4:'btnNew',5:'btnQT',6:'btnLS'};
 window.phimTat=n=>{const b=$(PHIM[n]);if(!b)return;const a=document.activeElement;if(a&&a!==document.body)a.blur(); // ghi nhận ô đang gõ trước khi in
   if(document.querySelector('dialog[open],.mnen')||$('archModal').classList.contains('show'))return;if(n!=6)$('lsm').classList.remove('show');b.click();};
-for(const n in PHIM)$(PHIM[n]).title='Phím tắt: Alt+'+n;
+for(const n in PHIM){const b=$(PHIM[n]);b.title='Phím tắt: Alt+'+n;b.prepend(n+'. ');}
 document.addEventListener('keydown',e=>{const m=e.altKey&&!e.ctrlKey&&!e.shiftKey&&!e.metaKey&&/^(?:Digit|Numpad)(\d)$/.exec(e.code);if(!m||!(m[1] in PHIM))return;e.preventDefault();if(!e.repeat)window.phimTat(m[1]);});
 $('btnLS').onclick=()=>openLS($('bienSo').value||$('vin').value);
 $('lsClose').onclick=()=>$('lsm').classList.remove('show');
@@ -3172,7 +3172,7 @@ $('archDelBtn').onclick=()=>{
 updateArchBtn();
 /* trả 'ok' | 'no' | '' ; Esc = THOÁT */
 function hoiMoi(){const d=$('moiHop'),xong=XEID&&daIn(XEID);
-  const xpt=XEID&&S.parts.some(p=>p.lx);$('moiNo').textContent=!xong&&xpt?'Không lưu bản sao. Báo giá của xe giữ nguyên vì đã in Xuất PT':xong?'Không lưu bản sao. Báo giá của xe giữ nguyên vì đã in lệnh sửa chữa':'Xóa báo giá đang làm, không lưu gì, không khôi phục được';
+  const xpt=XEID&&S.parts.some(p=>p.lx);$('moiNo').textContent=!xong&&xpt?'Không lưu bản sao. Báo giá của xe giữ nguyên vì đã in Xuất P.Tùng':xong?'Không lưu bản sao. Báo giá của xe giữ nguyên vì đã in lệnh sửa chữa':'Xóa báo giá đang làm, không lưu gì, không khôi phục được';
   return new Promise(r=>{d.returnValue='';d.onclose=()=>r(d.returnValue);d.showModal();});}
 /* KHÔNG LƯU: bỏ báo giá đang làm. Xe đang tiếp thì xóa luôn báo giá của xe trên máy chủ, xe vẫn ở Dashboard; xe đã in lệnh thì giữ */
 async function boBG(){const id=XEID;if(!id)return true;
@@ -3339,35 +3339,35 @@ $('btnQT').onclick=async()=>{const id=XEID,x=XE[id];if(!id)return bao('Chọn xe
   if(XECU[id])XECU[id].tt='ra';if(XEID===id)await moXe('');gomXe();bao(`Đã quyết toán ${x.bs}, xe ra cổng`);};
 /* tick KH chờ sau khi đã chuyển Điều phối: báo ngay lên chip (C) */
 $('khCho').addEventListener('change',async()=>{const id=XEID;if(!id||!daIn(id))return;const c=await L.get('tiendo/'+id);if(c&&c.tt!=='xong')lam(()=>L.up({[`tiendo/${id}/kc`]:$('khCho').checked||null}));});
-/* ---------- Xuất PT ---------- */
+/* ---------- Xuất P.Tùng ---------- */
 var XPT,ngheXPT;
-function khoaDong(tr){tr.classList.add('lx');tr.title='Đã in Xuất PT. Cần thêm hoặc bớt thì bấm Thêm phụ tùng, nhập dòng mới (bớt thì nhập SL âm), rồi in Xuất PT lần nữa.';tr.querySelector('.x').remove();tr.querySelector('.ce').contentEditable=false;
+function khoaDong(tr){tr.classList.add('lx');tr.title='Đã in Xuất P.Tùng. Cần thêm hoặc bớt thì bấm Thêm phụ tùng, nhập dòng mới (bớt thì nhập SL âm), rồi in Xuất P.Tùng lần nữa.';tr.querySelector('.x').remove();tr.querySelector('.ce').contentEditable=false;
   for(const k of ['code','qty','unit','price']){const e=tr.querySelector(`[data-k=${k}]`);e.classList.add('kh');e.readOnly=true;e.tabIndex=-1;}}
 function coPT(p){return p.code||String(p.name||'').trim();}
 function ptMoi(s){return s.parts.filter(p=>!p.lx&&coPT(p)&&qtyOf(p));}
-function goiBG(s){return {j:JSON.stringify({S:s,uid}),t:L.TS,pt:ptMoi(s).length?1:null};} // pt=1: còn phụ tùng chưa in Xuất PT, máy chủ không cho quyết toán
+function goiBG(s){return {j:JSON.stringify({S:s,uid}),t:L.TS,pt:ptMoi(s).length?1:null};} // pt=1: còn phụ tùng chưa in Xuất P.Tùng, máy chủ không cho quyết toán
 function vePT(){const b=$('btnXPT'),co=S.parts.some(p=>coPT(p)&&qtyOf(p)),mo=!(S.bgIn&&co);b.classList.toggle('mo',mo);b.title='Phím tắt: Alt+2'+(mo?'. Dùng được sau khi đã in Báo giá có phụ tùng':'');
   const e=$('ptTin'),lx=S.parts.some(p=>p.lx),no=(XEID&&XPT?PT.tinh(XPT):[]).filter(r=>r.no),moi=ptMoi(S).length;e.hidden=!lx;if(!lx)return;
-  e.className='hint noprint'+(XPT&&!no.length&&!moi?' du':'');e.textContent=(!XPT?'Đã in Xuất PT.':no.length?`Kho chưa xuất đủ ${no.length} mã: `+no.slice(0,4).map(r=>`${r.ma||r.ten} (${r.no>0?'còn '+PT.so(r.no):'trả lại '+PT.so(-r.no)})`).join(', ')+(no.length>4?'…':'')+'.':'Kho đã xuất đủ phụ tùng.')+(moi?` Có ${moi} dòng mới chưa in Xuất PT.`:'');}
-/* trả câu báo lỗi, hoặc '' nếu đã khớp. Luật Firebase chưa Publish bản có Xuất PT thì chưa kiểm */
+  e.className='hint noprint'+(XPT&&!no.length&&!moi?' du':'');e.textContent=(!XPT?'Đã in Xuất P.Tùng.':no.length?`Kho chưa xuất đủ ${no.length} mã: `+no.slice(0,4).map(r=>`${r.ma||r.ten} (${r.no>0?'còn '+PT.so(r.no):'trả lại '+PT.so(-r.no)})`).join(', ')+(no.length>4?'…':'')+'.':'Kho đã xuất đủ phụ tùng.')+(moi?` Có ${moi} dòng mới chưa in Xuất P.Tùng.`:'');}
+/* trả câu báo lỗi, hoặc '' nếu đã khớp. Luật Firebase chưa Publish bản có Xuất P.Tùng thì chưa kiểm */
 const khongQuyen=e=>/permission/i.test((e.code||'')+e.message);
 async function lechPT(id){let v;try{v=await L.get('xuatpt/'+id);}catch(e){if(khongQuyen(e))return '';throw e;}
-  const m=ptMoi(S);if(m.length)return `còn ${m.length} dòng phụ tùng chưa in Xuất PT (${m.slice(0,3).map(p=>p.code||p.name).join(', ')}).`;
+  const m=ptMoi(S);if(m.length)return `còn ${m.length} dòng phụ tùng chưa in Xuất P.Tùng (${m.slice(0,3).map(p=>p.code||p.name).join(', ')}).`;
   const no=PT.tinh(v).filter(r=>r.no);return no.length?'phụ tùng chưa khớp. '+no.slice(0,4).map(r=>`${r.ma||r.ten}: cần ${PT.so(r.can)}, đã xuất ${PT.so(r.da)}`).join('; ')+'. Báo nhân viên phụ tùng xác nhận.':'';}
 nutIn('btnXPT',async()=>{
-  if(!XEID)return bao('Bấm "In phiếu kiểm tra xe" để tiếp nhận xe, hoặc chọn xe ở ô "Công việc dang dở", rồi mới in Xuất PT.',true);
-  if(!S.bgIn)return bao('In Báo giá trước, rồi mới in Xuất PT.',true);
+  if(!XEID)return bao('Bấm "In phiếu kiểm tra xe" để tiếp nhận xe, hoặc chọn xe ở ô "Công việc dang dở", rồi mới in Xuất P.Tùng.',true);
+  if(!S.bgIn)return bao('In Báo giá trước, rồi mới in Xuất P.Tùng.',true);
   if(!S.parts.some(p=>coPT(p)&&qtyOf(p)))return bao('Báo giá chưa có phụ tùng để xuất.',true);
   const id=XEID,x=XE[id],ro=await capS();if(XEID!==id)return;datSo(ro);
   if(ptMoi(S).length){
-    let cu;try{cu=await L.get('xuatpt/'+id);}catch(e){return bao(khongQuyen(e)?'Chưa dùng được Xuất PT: Quản trị cần Publish luật Firebase bản mới.':L.loi(e),true);}
+    let cu;try{cu=await L.get('xuatpt/'+id);}catch(e){return bao(khongQuyen(e)?'Chưa dùng được Xuất P.Tùng: Quản trị cần Publish luật Firebase bản mới.':L.loi(e),true);}
     if(XEID!==id)return;
     const S2=JSON.parse(JSON.stringify(S)),khoaMoi=new Map(ptMoi(S2).map(p=>[p.id,p]));khoaMoi.forEach(p=>Object.assign(p,{qty:qtyOf(p),manual:true,src:{},lx:1}));
     const yc={ro,bs:nPlate(S.f.bienSo)||x.bs,kh:S.f.tenKH||'',dc:S.f.diaChi||'',model:S.model||'',cvdv:S.f.cvdv||L.me.ten,yeucau:S.f.yeuCau||'',lan:((cu&&cu.yc&&cu.yc.lan)||0)+1,
       d:S2.parts.filter(p=>p.lx).map(p=>({ma:p.code||'',ten:p.name||'',dv:p.unit||'',sl:PT.r3(qtyOf(p)),gia:+p.price||0,thue:taxOf(p)}))};
     const moi={yc,xuat:cu&&cu.xuat},am=PT.tinh(moi).filter(r=>r.can<0);if(am.length)return bao('Số lượng trừ lại nhiều hơn số đã yêu cầu: '+am.map(r=>r.ma||r.ten).join(', '),true);
     try{await L.up({[`xuatpt/${id}/yc`]:yc,[`xuatpt/${id}/t`]:L.TS,[`xuatpt/${id}/khop`]:PT.khop(moi),[`xuatpt/${id}/v`]:((cu&&cu.v)||0)+1,['baogia/'+id]:goiBG(S2)});}
-    catch(e){return bao('Chưa gửi được sang kho, bấm Xuất PT lại. '+L.loi(e),true);}
+    catch(e){return bao('Chưa gửi được sang kho, bấm Xuất P.Tùng lại. '+L.loi(e),true);}
     if(XEID!==id)return;S.parts=S.parts.map(p=>khoaMoi.get(p.id)||p);render();bao(`Đã gửi ${khoaMoi.size} dòng phụ tùng sang kho · RO ${ro}`);
   }
   const D=duLieu(),nay=L.now();let A=0,B=0,V=0;
