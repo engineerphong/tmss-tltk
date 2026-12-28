@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quản trị</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"><link rel="stylesheet" href="css/chung.css?v=20261228054531">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"><link rel="stylesheet" href="css/chung.css?v=20261228062807">
 <style>body{padding:16px;overflow:auto}main{max-width:1100px;margin:auto}h2{color:var(--navy);font-size:18px;margin:0 0 10px}section{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
 .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.r .i{width:auto}.cuon{max-height:360px;overflow:auto}textarea.i{height:190px;font-family:inherit}.hai{display:grid;grid-template-columns:1fr 1fr;gap:16px}p{margin:4px 0 10px;color:#475069}
 .ba{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.th1{border:1px solid var(--line);border-radius:8px;padding:12px 14px}.th1 h3{margin:0 0 4px;font-size:14.5px;color:var(--navy)}.th1 span{display:block;margin-top:8px}.th1 progress{width:100%;margin-top:8px}.chon{display:inline-block;border:1.5px solid var(--navy);color:var(--navy);font-weight:700;border-radius:6px;padding:7px 14px;cursor:pointer}.chon:hover,.chon:focus-within{background:#EEF3FC}.chon.ban{opacity:.45;pointer-events:none}.chon input{position:absolute;opacity:0;width:1px;height:1px}.tick{display:flex;gap:7px;margin-top:10px;font-size:12.5px;align-items:flex-start}.nut.trai{justify-content:flex-start;margin-top:10px}.nut[hidden]{display:none}#tW{margin-top:10px;font-size:12px}#tW td{padding:5px 4px}#tW .b{padding:3px 8px;font-size:12px}details{margin-top:14px}summary{cursor:pointer;color:#475069}
@@ -8,16 +8,16 @@
 @media(max-width:900px){.ba{grid-template-columns:1fr}}</style></head><body><main>
 <section><h2>Tài khoản</h2><div class="r"><b>Tạo hàng loạt từ file Cơ cấu tổ chức.xlsx</b> <input type="file" id="fX" accept=".xlsx"><span id="px"></span></div><p>File đọc ngay trên máy này, không đưa lên GitHub. Tài khoản trùng tên hoặc trùng bàn được thay bằng tài khoản trong file, kèm mật khẩu trong file.</p><form class="r" id="fT"><select class="i" name="vaitro"><option value="letan">Lễ tân</option><option value="cvdv">CVDV</option><option value="dieuphoi">Điều phối</option><option value="hotline">Hotline</option><option value="phutung">Phụ tùng</option><option value="ktv">KTV</option></select><input class="i" name="ten" placeholder="Tên hiển thị" required><label id="lb" hidden>Bàn số <input class="i" name="ban" type="number" min="1" max="30" style="width:64px"></label><input class="i" name="sdt" placeholder="Số điện thoại" style="width:130px"><input class="i" name="mk" placeholder="Mật khẩu (từ 8 ký tự)" minlength="8" required autocomplete="off"><button class="b do">Thêm tài khoản</button></form><div class="cuon"><table class="t" id="tT"></table></div></section>
 <section><h2>Nhật ký xem lịch sử sửa chữa</h2><div class="r"><label>Từ <input class="i" type="date" id="n1"></label><label>Đến <input class="i" type="date" id="n2"></label><input class="i" id="nq" placeholder="Lọc tên / biển số"><span id="nd"></span><span style="flex:1"></span><label>Giữ nhật ký <input class="i" type="number" id="giu" min="1" max="3650" style="width:72px"> ngày</label><button class="b" id="luuGiu">Lưu</button><button class="b rd" id="xoaN">Xóa các dòng đang hiện</button></div><div class="cuon"><table class="t" id="tN"></table></div><p>Tài khoản quản trị xem lịch sử không ghi nhật ký. Dòng quá hạn tự xóa mỗi khi mở trang này.</p></section>
-<section><h2>Cài đặt Dashboard và Tiến độ</h2><div class="r"><label>Chuyển đỏ "Chờ lâu" sau <input class="i" type="number" id="cl" min="1" max="240" style="width:64px"> phút</label></div><div class="hai"><div><b>Bàn CVDV</b> (mỗi dòng 1 bàn, theo thứ tự)<textarea class="i" id="tB"></textarea></div><div><b>Khoang</b> (mỗi dòng: mã khoang | KTV 1, KTV 2)<textarea class="i" id="tK"></textarea></div></div><div class="nut" style="margin-top:10px"><button class="b do" id="luuC">Lưu cài đặt</button></div></section>
-<section><h2>Cài đặt Đồng sơn</h2><p>Dùng cho tab Tiến độ đồng sơn. Mã công đoạn: Đồng, Nền, Sơn, Lắp ráp, Pat. Khoang không ghi công đoạn là khoang đa năng.</p><div class="ba"><div><b>Tổ / nhóm</b> (mỗi dòng: tên tổ | công đoạn)<textarea class="i" id="dTo"></textarea></div><div><b>Khoang</b> (mỗi dòng: tên khoang | công đoạn)<textarea class="i" id="dKh"></textarea></div><div><b>KTV</b> (mỗi dòng 1 tên)<textarea class="i" id="dKt"></textarea></div></div><div class="nut" style="margin-top:10px"><button class="b do" id="luuDS">Lưu cài đặt Đồng sơn</button></div></section>
+<section><h2>Cài đặt Dashboard và Tiến độ</h2><div class="r"><label>Chuyển đỏ "Chờ lâu" sau <input class="i" type="number" id="cl" min="1" max="240" style="width:64px"> phút</label></div><div class="hai"><div><b>Bàn CVDV</b> (mỗi dòng 1 bàn, theo thứ tự)<textarea class="i" id="tB"></textarea></div><div><b>Khoang</b> (mỗi dòng: mã khoang | KTV 1, KTV 2)<textarea class="i" id="tK"></textarea></div></div><div class="r" style="margin:12px 0 0"><button class="b do" id="luuC">Lưu cài đặt</button><label class="chon">Nạp từ file<input type="file" id="fC" accept=".json,.xlsx,.docx"></label><button class="b" id="taiC">Tải file Excel để sửa</button><span id="psC"></span></div><p>File .json, Excel hoặc Word. Nạp xong dữ liệu hiện ở các ô trên để sửa tiếp, <b>bấm lưu thì web mới đổi</b>.</p></section>
+<section><h2>Cài đặt Đồng sơn</h2><p>Dùng cho tab Tiến độ đồng sơn. Mã công đoạn: Đồng, Nền, Sơn, Lắp ráp, Pat. Khoang không ghi công đoạn là khoang đa năng.</p><div class="ba"><div><b>Tổ / nhóm</b> (mỗi dòng: tên tổ | công đoạn)<textarea class="i" id="dTo"></textarea></div><div><b>Khoang</b> (mỗi dòng: tên khoang | công đoạn)<textarea class="i" id="dKh"></textarea></div><div><b>KTV</b> (mỗi dòng 1 tên)<textarea class="i" id="dKt"></textarea></div></div><div class="r" style="margin:12px 0 0"><button class="b do" id="luuDS">Lưu cài đặt Đồng sơn</button><label class="chon">Nạp từ file<input type="file" id="fDS" accept=".json,.xlsx,.docx"></label><button class="b" id="taiDS">Tải file Excel để sửa</button><span id="psDS"></span></div><p>File .json, Excel hoặc Word. Nạp xong dữ liệu hiện ở các ô trên để sửa tiếp, <b>bấm lưu thì web mới đổi</b>.</p></section>
 <section><h2>Dọn dữ liệu cũ</h2><div class="r"><label>Giữ xe đã ra cổng hoặc đã hủy <input class="i" type="number" id="gx" min="30" max="3650" value="90" style="width:72px"> ngày</label><button class="b" id="dxem">Kiểm tra</button><button class="b rd" id="dxoa" hidden></button><label><input type="checkbox" id="dtu"> Tự dọn mỗi khi mở trang này</label><button class="b" id="dluu">Lưu</button></div><p id="dkq"></p><p>Xóa hẳn xe, báo giá, chip và số đếm quá hạn, không lấy lại được. Không đụng bảng giá, khách hàng, lịch sử sửa chữa và xe chưa ra cổng.</p></section>
 <section><h2>Thống kê: tải Tổng hợp RO</h2><div class="r"><label>Từ <input class="i" type="date" id="x1"></label><label>Đến <input class="i" type="date" id="x2"></label><label>Tính theo <select class="i" id="xk"><option value="vao">ngày xe vào</option><option value="ra">ngày quyết toán</option></select></label><button class="b do" id="xTai">Tải file Excel</button><span id="xs"></span></div><p>Mỗi dòng 1 RO đã cấp số trên web, đủ 34 cột như file <b>Tổng hợp RO.xlsx</b>, kèm sheet Tổng hợp theo CVDV và loại hình. Chỉ tài khoản Quản trị thấy và tải được. <span id="xg"></span></p></section>
-<section id="nap"><h2>Nạp dữ liệu</h2><div class="ba">
-<div class="th1"><h3>1. Mẫu in (Word)</h3><p>File <b>.docx</b> báo giá, lệnh sửa chữa hoặc phiếu kiểm tra xe. Web tự nhận loại phiếu và các chỗ cần điền, cho xem trước rồi mới dùng.</p><label class="chon">Chọn file Word<input type="file" id="fW" accept=".docx"></label><span id="pw"></span><table class="t" id="tW"></table></div>
-<div class="th1"><h3>2. Gói công việc, mã phụ tùng, giá (Excel)</h3><p>File <b>.xlsx</b> có sheet <b>Giá vật tư</b> và / hoặc <b>Full data mã CV</b>, như Bảng giá bảo dưỡng.xlsx.</p><label class="chon">Chọn file Excel<input type="file" id="fG" accept=".xlsx"></label><label class="tick"><input type="checkbox" id="gd"> Đây là file đầy đủ: bỏ gói và mã không còn trong file</label><span id="pg2"></span><div class="nut trai" id="gn" hidden><button class="b do" id="gOk">Cập nhật lên web</button><button class="b" id="gHuy">Bỏ</button></div></div>
-<div class="th1"><h3>3. Khách hàng, xe, lịch sử (Excel)</h3><p>File <b>.xlsx</b> có sheet <b>KPI Năm 2026</b>, như TLTK_KPI-2026.xlsx. RO mới được thêm, RO trùng số được cập nhật, năm khác và phụ tùng đã có giữ nguyên.</p><label class="chon">Chọn file Excel<input type="file" id="fK" accept=".xlsx"></label><progress id="pk" max="1" value="0" hidden></progress><span id="ps3"></span><div class="nut trai" id="kn" hidden><button class="b do" id="kOk">Cập nhật lên web</button><button class="b" id="kHuy">Bỏ</button></div></div></div>
-<details><summary>Cách cũ: file báo giá .html, khoang-ktv.json, dong-son-ktv.json</summary><p><b>Bao-gia-sua-chua-chung-Toyota-LTK.html</b> thay toàn bộ bảng giá, khách hàng, lịch sử, gồm cả phụ tùng thay thế theo RO. <b>khoang-ktv.json</b>: khoang và KTV trên bảng tiến độ. <b>dong-son-ktv.json</b>: KTV Đồng sơn.</p><div class="r"><input type="file" id="fD" accept=".html,.json"><progress id="pg" max="1" value="0" hidden></progress><span id="ps"></span></div></details></section></main>
-<script src="js/man.js?v=20261228054531"></script><script src="js/jszip.js?v=20261228054531"></script><script src="js/docx-preview.js?v=20261228054531"></script><script src="js/mau-word.js?v=20261228054531"></script><script src="js/mau-goc.js?v=20261228054531"></script><script src="js/excel.js?v=20261228054531"></script>
+<section id="nap"><h2>Nạp dữ liệu</h2><div class="th1" style="margin-bottom:14px"><h3>Nạp mọi loại file (json, Word, Excel)</h3><p>Chọn 1 file, web tự nhận ra là file gì: <b>khoang-ktv.json</b>, <b>dong-son-ktv.json</b>, file Excel hoặc Word cài đặt khoang và KTV, mẫu in Word, bảng giá Excel, KPI Excel, Cơ cấu tổ chức.xlsx, file báo giá .html (thay toàn bộ bảng giá, khách hàng, lịch sử).</p><label class="chon">Chọn file<input type="file" id="fD" accept=".json,.docx,.xlsx,.html"></label><progress id="pg" max="1" value="0" hidden></progress><span id="ps"></span></div><div class="ba">
+<div class="th1"><h3>1. Mẫu in (Word)</h3><p>File <b>.docx</b> báo giá, lệnh sửa chữa hoặc phiếu kiểm tra xe. Web tự nhận loại phiếu và các chỗ cần điền, cho xem trước rồi mới dùng.</p><label class="chon">Chọn file Word<input type="file" id="fW" accept=".json,.docx,.xlsx,.html"></label><span id="pw"></span><table class="t" id="tW"></table></div>
+<div class="th1"><h3>2. Gói công việc, mã phụ tùng, giá (Excel)</h3><p>File <b>.xlsx</b> có sheet <b>Giá vật tư</b> và / hoặc <b>Full data mã CV</b>, như Bảng giá bảo dưỡng.xlsx.</p><label class="chon">Chọn file Excel<input type="file" id="fG" accept=".json,.docx,.xlsx,.html"></label><label class="tick"><input type="checkbox" id="gd"> Đây là file đầy đủ: bỏ gói và mã không còn trong file</label><span id="pg2"></span><div class="nut trai" id="gn" hidden><button class="b do" id="gOk">Cập nhật lên web</button><button class="b" id="gHuy">Bỏ</button></div></div>
+<div class="th1"><h3>3. Khách hàng, xe, lịch sử (Excel)</h3><p>File <b>.xlsx</b> có sheet <b>KPI Năm 2026</b>, như TLTK_KPI-2026.xlsx. RO mới được thêm, RO trùng số được cập nhật, năm khác và phụ tùng đã có giữ nguyên.</p><label class="chon">Chọn file Excel<input type="file" id="fK" accept=".json,.docx,.xlsx,.html"></label><progress id="pk" max="1" value="0" hidden></progress><span id="ps3"></span><div class="nut trai" id="kn" hidden><button class="b do" id="kOk">Cập nhật lên web</button><button class="b" id="kHuy">Bỏ</button></div></div></div>
+</section></main>
+<script src="js/man.js?v=20261228062807"></script><script src="js/jszip.js?v=20261228062807"></script><script src="js/docx-preview.js?v=20261228062807"></script><script src="js/mau-word.js?v=20261228062807"></script><script src="js/mau-goc.js?v=20261228062807"></script><script src="js/excel.js?v=20261228062807"></script>
 <script>
 let DB={},CD={},NK={},HS={};
 /* tài khoản */
@@ -41,7 +41,8 @@ async function docXlsx(file){const b=new Uint8Array(await file.arrayBuffer()),d=
   const ten=Object.keys(F).filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a,b)=>a.match(/\d+/)-b.match(/\d+/))[0],sh=await lay(ten);
   return [...sh.getElementsByTagNameNS('*','row')].map(r=>{const o=[];for(const c of r.getElementsByTagNameNS('*','c')){let i=0;for(const k of c.getAttribute('r').replace(/\d/g,''))i=i*26+k.charCodeAt(0)-64;const v=c.getElementsByTagNameNS('*','v')[0],t=c.getAttribute('t');o[i-1]=t==='s'?S[+v.textContent]:t==='inlineStr'?chu(c):v?v.textContent:'';}return o;});}
 const kd=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/\s+/g,' ').trim();
-$('#fX').onchange=async e=>{const file=e.target.files[0];if(!file)return;e.target.disabled=true;const px=s=>$('#px').textContent=s;
+$('#fX').onchange=async e=>{const file=e.target.files[0];if(!file)return;e.target.disabled=true;await napTK(file);e.target.disabled=false;e.target.value='';};
+async function napTK(file){const px=s=>$('#px').textContent=s;
   try{
     const R=await docXlsx(file),h=R.findIndex(r=>r.some(c=>kd(c).startsWith('ho & ten')));if(h<0)throw new Error('không thấy cột "Họ & tên"');
     const cot=k=>{const i=[...R[h]].findIndex(c=>kd(c).startsWith(k));if(i<0)throw new Error('thiếu cột '+k);return i;},cT=cot('ho & ten'),cV=cot('vi tri'),cS=cot('so dien thoai'),cB=cot('ban so'),cM=cot('password');
@@ -55,8 +56,7 @@ $('#fX').onchange=async e=>{const file=e.target.files[0];if(!file)return;e.targe
     const cv=ds.filter(x=>x.vaitro==='cvdv'),duoi=(t,k)=>t.split(/\s+/).slice(-k).join(' '),ban=[...(CD.ban||[])];cv.forEach(x=>ban[x.ban-1]=duoi(x.ten,cv.filter(y=>duoi(y.ten,1)===duoi(x.ten,1)).length>1?2:1));
     const mx=Math.max(...cv.map(x=>x.ban));if(ban.length===mx)ban.push('Chờ_Bảo hiểm','Bảo_Hành');for(let i=0;i<ban.length;i++)ban[i]=ban[i]||'—';
     await L.up({'caidat/ban':ban});px(`Xong: ${ds.length} tài khoản, ${cv.length} bàn CVDV.`);
-  }catch(x){console.error(x);px('Chưa tạo xong: '+L.loi(x));}
-  e.target.disabled=false;e.target.value='';};
+  }catch(x){console.error(x);px('Chưa tạo xong: '+L.loi(x));}}
 /* nhật ký */
 $('#n2').value=isoD(L.now());$('#n1').value=isoD(L.now()-6*864e5);let hn;
 function ngheN(){if(hn)hn();const a=new Date($('#n1').value+'T00:00').getTime(),b=new Date($('#n2').value+'T23:59:59').getTime();if(!a||!b)return;hn=L.on('nhatky',{by:'t',tu:a,den:b},v=>{NK=v||{};veN();},e=>bao(L.loi(e),true));}
@@ -68,10 +68,11 @@ $('#xoaN').onclick=()=>{const a=locN();if(!a.length||!confirm('Xóa vĩnh viễn
 $('#luuGiu').onclick=()=>{const v=+$('#giu').value;if(v>=1)lam(async()=>{await L.up({'caidat/giulog':v});await don(v);},'Đã lưu, giữ nhật ký '+v+' ngày');};
 async function don(n){const c=await L.get('nhatky',{by:'t',tu:0,den:L.now()-n*864e5});if(c)await L.up(Object.fromEntries(Object.keys(c).map(k=>['nhatky/'+k,null])));}
 /* cài đặt */
+const dongK=k=>k.ma+' | '+(k.ktv||'').replace(/\n/g,', ');
 const dongDS=x=>x.ma+(x.cd?' | '+CDOAN[x.cd][0]:'');
 $('#luuDS').onclick=()=>{const loi=[],doc=(o,batBuoc)=>$(o).value.split('\n').map(s=>s.split('|').map(x=>x.trim())).filter(a=>a[0]).map(([ma,c])=>{const cd=Object.keys(CDOAN).find(k=>kd(CDOAN[k][0])===kd(c))||'';if(c&&!cd||batBuoc&&!cd)loi.push(ma);return {ma,cd};}),to=doc('#dTo',true),khoang=doc('#dKh'),ktv=$('#dKt').value.split('\n').map(s=>s.trim()).filter(Boolean);
   if(loi.length)return bao('Công đoạn chưa đúng ở dòng: '+loi.join(', '),true);lam(()=>L.up({'caidat/ds':{to,khoang,ktv}}),'Đã lưu cài đặt Đồng sơn');};
-let da=false;L.on('caidat',null,v=>{CD={cholau:15,giulog:90,giuxe:90,tudon:true,ban:[],khoang:[],...v};$('#giu').value=CD.giulog;$('#gx').value=CD.giuxe;$('#dtu').checked=CD.tudon===true;$('#cl').value=CD.cholau;$('#tB').value=CD.ban.join('\n');$('#dTo').value=dsCD(CD).to.map(dongDS).join('\n');$('#dKh').value=dsCD(CD).khoang.map(dongDS).join('\n');$('#dKt').value=dsCD(CD).ktv.join('\n');$('#tK').value=CD.khoang.map(k=>k.ma+' | '+(k.ktv||'').replace(/\n/g,', ')).join('\n');if(!da){da=true;don(CD.giulog).catch(()=>{});if(CD.tudon===true)tuDon().catch(e=>console.warn(e));}});
+let da=false;L.on('caidat',null,v=>{CD={cholau:15,giulog:90,giuxe:90,tudon:true,ban:[],khoang:[],...v};$('#giu').value=CD.giulog;$('#gx').value=CD.giuxe;$('#dtu').checked=CD.tudon===true;$('#cl').value=CD.cholau;$('#tB').value=CD.ban.join('\n');$('#dTo').value=dsCD(CD).to.map(dongDS).join('\n');$('#dKh').value=dsCD(CD).khoang.map(dongDS).join('\n');$('#dKt').value=dsCD(CD).ktv.join('\n');$('#tK').value=CD.khoang.map(dongK).join('\n');if(!da){da=true;don(CD.giulog).catch(()=>{});if(CD.tudon===true)tuDon().catch(e=>console.warn(e));}});
 $('#luuC').onclick=()=>lam(()=>L.up({'caidat/cholau':Math.max(1,+$('#cl').value||15),'caidat/ban':$('#tB').value.split('\n').map(s=>s.trim()).filter(Boolean),'caidat/khoang':$('#tK').value.split('\n').map(s=>s.split('|')).filter(a=>a[0].trim()).map(a=>({ma:a[0].trim(),ktv:(a[1]||'').split(',').map(s=>s.trim()).filter(Boolean).join('\n')}))}),'Đã lưu cài đặt');
 /* dọn dữ liệu cũ: chỉ xe đã ra cổng / đã hủy quá hạn, kèm báo giá, chip và số đếm của các ngày đó */
 const soNgay=()=>Math.max(30,Math.round(+$('#gx').value)||90);
@@ -91,14 +92,56 @@ $('#dluu').onclick=()=>{const n=soNgay(),t=$('#dtu').checked;$('#gx').value=n;if
 async function tuDon(){const c=await timCu(Math.max(30,CD.giuxe||90));if(!Object.keys(c.u).length)return;await xoaCu(c.u);$('#dkq').textContent=`Vừa tự dọn: ${c.xe} xe, số đếm của ${c.ng} ngày.`;}
 /* nạp dữ liệu */
 const buoc=(p,s)=>{$('#pg').hidden=false;$('#pg').value=p;$('#ps').textContent=s;};
-$('#fD').onchange=async e=>{const file=e.target.files[0];if(!file)return;e.target.disabled=true;
-  try{
-    if(L.THU)throw new Error('Bản chạy thử không nạp dữ liệu thật. Cấu hình Firebase trước.');
-    buoc(0,'Đang đọc file…');const t=await file.text();
-    if(/\.json$/i.test(file.name)){const o=JSON.parse(t);const v={};if(o.ban)v['caidat/ban']=o.ban;if(o.khoang)v['caidat/khoang']=o.khoang;if(o.ds)for(const k of ['to','khoang','ktv'])if(o.ds[k])v['caidat/ds/'+k]=o.ds[k];if(!Object.keys(v).length)throw new Error('file không có khoang, tên bàn hoặc KTV Đồng sơn');await L.up(v);buoc(1,'Xong: '+[o.khoang&&o.khoang.length+' khoang',o.ban&&o.ban.length+' bàn CVDV',o.ds&&o.ds.ktv&&o.ds.ktv.length+' KTV Đồng sơn'].filter(Boolean).join(', ')+'.');}
-    else await napBaoGia(t);
-  }catch(x){console.error(x);buoc(0,'Chưa nạp được: '+L.loi(x));}
-  e.target.disabled=false;e.target.value='';};
+/* đọc cài đặt khoang, bàn, KTV từ .json, hoặc bảng trong Excel / Word có đúng tên cột */
+const COTCD={'ban cvdv':'ban','khoang':'k','ktv':'kk','to dong son':'to','cong doan cua to':'tc','khoang dong son':'dk','cong doan cua khoang':'dc','ktv dong son':'dktv'};
+const laDauCD=a=>{const h=[...a].map(c=>COTCD[Excel.kd(c)]);return h.includes('ban')||h.includes('k')&&h.includes('kk')||['to','dk','dktv'].some(c=>h.includes(c))?h:null;};
+async function bangTu(file){
+  if(/\.docx$/i.test(file.name)){const x=new DOMParser().parseFromString(await (await JSZip.loadAsync(file)).file('word/document.xml').async('string'),'application/xml'),con=(n,t)=>[...n.children].filter(c=>c.localName===t);
+    return [...x.getElementsByTagNameNS('*','tbl')].map(b=>con(b,'tr').map(d=>con(d,'tc').map(o=>[...o.getElementsByTagNameNS('*','p')].map(q=>[...q.getElementsByTagNameNS('*','*')].map(t=>t.localName==='t'?t.textContent:t.localName==='br'?'\n':t.localName==='tab'&&t.parentNode.localName==='r'?' ':'').join('')).join('\n').trim())));}
+  const X=await Excel.mo(file),B=[];for(const t of X.ten){const R=[];await X.doc(t,a=>{R.push(a);return R.length<500;});B.push(R);}return B;}
+function tuBang(B){const v={},ds={},sai=[],chu=c=>String(c??'').trim(),ma=(c,ten,bb)=>{const k=Object.keys(CDOAN).find(k=>kd(CDOAN[k][0])===kd(c))||'';if(chu(c)&&!k||bb&&!k)sai.push(ten);return k;};
+  for(const R of B){const i=R.slice(0,10).findIndex(laDauCD);if(i<0)continue;const h=laDauCD(R[i]),D=R.slice(i+1),lay=(a,k)=>h.includes(k)?chu(a[h.indexOf(k)]):'',co=k=>h.includes(k)?D.filter(a=>lay(a,k)):[],them=(o,k,m)=>{if(m.length)o[k]=(o[k]||[]).concat(m);};
+    them(v,'ban',co('ban').map(a=>lay(a,'ban')));if(h.includes('kk'))them(v,'khoang',co('k').map(a=>({ma:lay(a,'k'),ktv:lay(a,'kk').split(/[,;\n]/).map(s=>s.trim()).filter(Boolean).join('\n')})));
+    them(ds,'to',co('to').map(a=>({ma:lay(a,'to'),cd:ma(lay(a,'tc'),lay(a,'to'),true)})));them(ds,'khoang',co('dk').map(a=>({ma:lay(a,'dk'),cd:ma(lay(a,'dc'),lay(a,'dk'))})));them(ds,'ktv',co('dktv').map(a=>lay(a,'dktv')));}
+  if(sai.length)throw new Error('công đoạn chưa đúng ở dòng: '+sai.join(', '));if(Object.keys(ds).length)v.ds=ds;return v;}
+async function docCD(file){
+  if(!/\.json$/i.test(file.name))return tuBang(await bangTu(file));
+  let o;try{o=JSON.parse((await file.text()).replace(/^\uFEFF/,''));}catch(e){throw new Error('file .json bị hỏng, không đọc được');}
+  const v={},ds={},mang=a=>Array.isArray(a)&&a.length;if(mang(o.ban))v.ban=o.ban;if(mang(o.khoang))v.khoang=o.khoang;for(const k of ['to','khoang','ktv'])if(o.ds&&mang(o.ds[k]))ds[k]=o.ds[k];if(Object.keys(ds).length)v.ds=ds;return v;}
+const keCD=o=>{const d=o.ds||{};return [o.khoang&&o.khoang.length+' khoang',o.ban&&o.ban.length+' bàn CVDV',d.to&&d.to.length+' tổ Đồng sơn',d.khoang&&d.khoang.length+' khoang Đồng sơn',d.ktv&&d.ktv.length+' KTV Đồng sơn'].filter(Boolean).join(', ');};
+/* nút Nạp từ file ở 2 mục cài đặt: chỉ điền vào ô, chưa ghi lên web */
+const dienCD=(o,ps,cua)=>$(o).onchange=async e=>{const file=e.target.files[0];if(!file)return;const px=s=>$(ps).textContent=s;px('Đang đọc '+file.name+'…');
+  try{const v=await docCD(file),d=v.ds||{},m=cua==='ds'?{ds:v.ds}:{ban:v.ban,khoang:v.khoang},ke=keCD(m);
+    if(!ke)throw new Error(keCD(v)?`file này là của mục ${cua==='ds'?'Cài đặt Dashboard và Tiến độ':'Cài đặt Đồng sơn'}, bấm Nạp từ file ở mục đó`:'không thấy cài đặt nào trong file. Bấm Tải file Excel để sửa để có mẫu đúng cột');
+    if(cua==='ds'){if(d.to)$('#dTo').value=d.to.map(dongDS).join('\n');if(d.khoang)$('#dKh').value=d.khoang.map(dongDS).join('\n');if(d.ktv)$('#dKt').value=d.ktv.join('\n');}
+    else{if(v.ban)$('#tB').value=v.ban.join('\n');if(v.khoang)$('#tK').value=v.khoang.map(dongK).join('\n');}
+    px(`Đã điền ${ke}. Kiểm lại rồi bấm ${cua==='ds'?'Lưu cài đặt Đồng sơn':'Lưu cài đặt'}.`);}
+  catch(x){console.error(x);px('Chưa nạp được: '+L.loi(x));}e.target.value='';};
+dienCD('#fC','#psC','c');dienCD('#fDS','#psDS','ds');
+/* tải cài đặt đang có ra Excel, sửa xong nạp lại */
+async function taiCD(ten,dau,rong,cot){const n=Math.max(1,...cot.map(c=>c.length)),c=v=>({v:v||'',k:'chu'}),D=[dau.map(v=>({v,k:'dau'}))];for(let i=0;i<n;i++)D.push(cot.map(a=>c(a[i])));
+  const T=[[{v:'Mục',k:'dau'},{v:'Số dòng',k:'dau'}],...dau.map((v,i)=>[c('Số dòng cột '+v),{f:`COUNTA('Cài đặt'!$${'ABCDE'[i]}$2:$${'ABCDE'[i]}$500)`,v:cot[i].filter(Boolean).length,k:'so'}])];
+  const u=URL.createObjectURL(await Excel.ghi([{ten:'Cài đặt',cot:rong,dong:D},{ten:'Tổng hợp',cot:[38,12],dong:T}])),l=document.createElement('a');l.href=u;l.download=ten+'.xlsx';l.click();setTimeout(()=>URL.revokeObjectURL(u),6e4);}
+$('#taiC').onclick=()=>lam(()=>taiCD('Cài đặt Dashboard và Tiến độ',['Bàn CVDV','Khoang','KTV'],[22,22,46],[CD.ban||[],CD.khoang.map(k=>k.ma),CD.khoang.map(k=>(k.ktv||'').replace(/\n/g,', '))]),'Đã tải file Excel');
+$('#taiDS').onclick=()=>{const d=dsCD(CD),t=k=>k?CDOAN[k][0]:'';lam(()=>taiCD('Cài đặt Đồng sơn',['Tổ đồng sơn','Công đoạn của tổ','Khoang đồng sơn','Công đoạn của khoang','KTV đồng sơn'],[24,20,24,22,28],[d.to.map(x=>x.ma),d.to.map(x=>t(x.cd)),d.khoang.map(x=>x.ma),d.khoang.map(x=>t(x.cd)),d.ktv]),'Đã tải file Excel');};
+/* nhận dạng file: W mẫu in, G bảng giá, K KPI, TK tài khoản, C cài đặt, H file báo giá */
+async function loaiFile(file,rieng){
+  if(/\.json$/i.test(file.name))return 'C';if(/\.html?$/i.test(file.name))return 'H';
+  if(/\.docx$/i.test(file.name))return (await bangTu(file)).some(R=>R.slice(0,10).some(laDauCD))?'C':'W';
+  if(!/\.xlsx$/i.test(file.name))throw new Error('web chỉ nhận file .json, .docx, .xlsx, .html. File Word, Excel đời cũ thì lưu lại thành .docx, .xlsx');
+  const X=await Excel.mo(file),t=X.ten.map(Excel.kd);if(t.some(n=>n.startsWith('kpi nam')))return 'K';if(t.some(n=>/^gia vat tu|ma cv/.test(n)))return 'G';
+  let k='';for(const n of X.ten){let i=0;await X.doc(n,a=>{if(laDauCD(a))k='C';else if([...a].some(c=>Excel.kd(c).startsWith('ho & ten')))k='TK';return !k&&++i<30;});if(k)break;}
+  if(!k&&(rieng==='G'||rieng==='K'))return rieng;if(!k)throw new Error('không nhận ra file Excel này. Cần sheet Giá vật tư, Full data mã CV, KPI Năm …, cột "Họ & tên", hoặc file cài đặt tải từ web');return k;}
+const TENF={W:['ô 1, Mẫu in','#fW'],G:['ô 2, bảng giá','#fG'],K:['ô 3, khách hàng','#fK'],TK:['mục Tài khoản','#fX']};
+const napFile=(o,ps,rieng)=>$(o).onchange=async e=>{const file=e.target.files[0];if(!file)return;const px=s=>$(ps).textContent=s,nut=e.target.parentNode;nut.classList.add('ban');px('Đang đọc '+file.name+'…');$('#pg').hidden=true;
+  try{const k=await loaiFile(file,rieng);
+    if(k==='C'||k==='H'){biChan();if(ps!=='#ps')px('Kết quả xem ở dòng Nạp mọi loại file phía trên.');buoc(0,'Đang đọc '+file.name+'…');
+      try{if(k==='H')await napBaoGia(await file.text());else{const v=await docCD(file),u={},ke=keCD(v);if(!ke)throw new Error('file không có khoang, tên bàn hoặc cài đặt Đồng sơn');if(v.ban)u['caidat/ban']=v.ban;if(v.khoang)u['caidat/khoang']=v.khoang;for(const c in v.ds)u['caidat/ds/'+c]=v.ds[c];await L.up(u);buoc(1,'Xong: '+ke+'.');}}
+      catch(x){console.error(x);buoc(0,'Chưa nạp được: '+L.loi(x));}}
+    else{if(k!==rieng){px(`${file.name}: đã chuyển sang ${TENF[k][0]}.`);$(TENF[k][1]).parentNode.scrollIntoView({block:'center'});}await {W:napWord,G:docGia,K:napKPI,TK:napTK}[k](file);}
+  }catch(x){console.error(x);px('Chưa nạp được: '+L.loi(x));}
+  nut.classList.remove('ban');e.target.value='';};
+napFile('#fD','#ps');napFile('#fW','#pw','W');napFile('#fG','#pg2','G');napFile('#fK','#ps3','K');
 async function napBaoGia(t){
   const dong=(b)=>{const i=t.indexOf('\nconst '+b+'=');if(i<0)throw new Error('File không đúng: thiếu dữ liệu '+b);const s=i+8+b.length,z=t.indexOf('\n',s);return JSON.parse(t.slice(s,z).trim().replace(/;$/,''));};
   const D=dong('DATA'),K=dong('KH');t='';
@@ -127,13 +170,12 @@ function veW(){$('#tW').innerHTML=Object.entries(MauWord.LOAI).map(([k,t])=>{con
 const taiW=async()=>{MW=await L.get('gia/mau')||{};veW();};taiW().catch(e=>{console.warn(e);veW();});
 $('#tW').onclick=e=>{const a=e.target.dataset;if(a.xw)lam(async()=>{hop(MauWord.LOAI[a.xw],'<div class="xem"><div id="xemW"></div></div>',900);await xemWord(MW[a.xw]||window.MAU_GOC[a.xw]);});
   if(a.bw&&confirm(`${MauWord.LOAI[a.bw]}: bỏ file ${MW[a.bw].ten}, in lại bằng mẫu gốc của web?`))lam(async()=>{await L.up({['gia/mau/'+a.bw]:null});await taiW();},'Đã về mẫu gốc');};
-$('#fW').onchange=async e=>{const file=e.target.files[0];if(!file)return;const px=s=>$('#pw').textContent=s;e.target.parentNode.classList.add('ban');px('Đang đọc '+file.name+'…');
+async function napWord(file){const px=s=>$('#pw').textContent=s;px('Đang đọc '+file.name+'…');
   try{const m=await MauWord.nap(file),k=m.loai,thieu=canCo[k].filter(c=>!m.co.includes(c)),cot=m.co.filter(c=>!c.includes('.')&&!/^qc/.test(c));
     const n=hop(`${MauWord.LOAI[k]}: ${file.name}`,`<p>Nhận được <b>${cot.length}</b> chỗ điền: ${esc(cot.map(tenO).join(', '))}.</p>${m.la.length?`<p style="color:var(--red)">Chữ tô vàng web không hiểu nên sẽ để trống: <b>${esc(m.la.join(' · '))}</b></p>`:''}${thieu.length?`<p style="color:var(--red)"><b>Chưa dùng được:</b> mẫu thiếu ${esc(thieu.map(tenO).join(', '))}. Nhãn trong file cần giống mẫu TMSS, bảng công việc cần có ít nhất 1 dòng ví dụ.</p>`:''}<div class="xem"><div id="xemW"></div></div><div class="nut" style="margin-top:10px">${thieu.length?'':'<button class="b do" id="wOk">Dùng mẫu này</button>'}</div>`,900);
     await xemWord(m);px('');
     if(!thieu.length)n.querySelector('#wOk').onclick=async ev=>{ev.target.disabled=true;if(await lam(()=>L.up({['gia/mau/'+k]:{ten:file.name,t:L.TS,b64:m.b64,qr:m.qr,co:m.co}}),`Đã dùng mẫu mới cho ${MauWord.LOAI[k]}. Máy CVDV đang mở web thì tải lại trang để nhận mẫu`)){dongHop();taiW();}else ev.target.disabled=false;};
-  }catch(x){console.error(x);px('Chưa nạp được: '+(x.message||x));}
-  e.target.parentNode.classList.remove('ban');e.target.value='';};
+  }catch(x){console.error(x);px('Chưa nạp được: '+(x.message||x));}}
 /* ---------- 2. bảng giá Excel ---------- */
 const so3=n=>n.toLocaleString('en-US');let choG=null;
 const biChan=()=>{if(L.THU)throw new Error('bản chạy thử không nạp dữ liệu thật');};
@@ -142,17 +184,17 @@ const docGia=async(file)=>{const px=s=>$('#pg2').textContent=s;$('#gn').hidden=t
     const doi=q.vtMoi+q.vtGia+q.vtBo+q.goiMoi+q.goiSua+q.goiBo;px(`${file.name}: phụ tùng ${so3(q.vtMoi)} mã mới, ${so3(q.vtGia)} mã đổi giá hoặc thuế; gói công việc ${so3(q.goiMoi)} gói mới, ${so3(q.goiSua)} gói sửa.`+(q.vtBo||q.goiBo?` Bỏ ${so3(q.vtBo)} mã và ${so3(q.goiBo)} gói không còn trong file.`:'')+(doi?' Kiểm số rồi bấm Cập nhật.':' Giống bảng giá trên web, không cần cập nhật.'));
     if(doi){choG={D:r.D,file};$('#gn').hidden=false;}else choG={file};}
   catch(x){console.error(x);px('Chưa nạp được: '+L.loi(x));}$('#fG').parentNode.classList.remove('ban');};
-$('#fG').onchange=async e=>{const f=e.target.files[0];if(f)await docGia(f);e.target.value='';};$('#gd').onchange=()=>{if(choG)docGia(choG.file);};
+$('#gd').onchange=()=>{if(choG)docGia(choG.file);};
 $('#gHuy').onclick=()=>{choG=null;$('#gn').hidden=true;$('#pg2').textContent='Đã bỏ, web giữ bảng giá cũ.';};
 $('#gOk').onclick=async()=>{const D=choG.D;$('#gOk').disabled=true;$('#pg2').textContent='Đang nạp bảng giá…';if(await lam(()=>ghiGia(D))){choG=null;$('#gn').hidden=true;$('#pg2').textContent=`Xong: ${so3(D.meta.pairs)} gói theo model, ${so3(D.meta.parts)} mã vật tư, giá cập nhật ${D.meta.updated}.`;}$('#gOk').disabled=false;};
 async function ghiGia(D){await L.up({'gia/data':await L.nen(D),'gia/ver':Date.now()});GIA=D;}
 let GIA=null;const giaNay=async()=>GIA||await L.gia();
 /* ---------- 3. khách hàng, xe, lịch sử: ghép theo số RO vào dữ liệu đang có của từng xe ---------- */
 let choK=null;const kn=s=>{const m=String(s||'').match(/(\d{2})\/(\d{2})\/(\d{4})\s*(\d{2})?:?(\d{2})?/);return m?m[3]+m[2]+m[1]+(m[4]||'00')+(m[5]||'00'):'';};
-$('#fK').onchange=async e=>{const file=e.target.files[0];if(!file)return;const px=s=>$('#ps3').textContent=s;$('#kn').hidden=true;choK=null;e.target.parentNode.classList.add('ban');px('Đang đọc '+file.name+'…');
+async function napKPI(file){const px=s=>$('#ps3').textContent=s;$('#kn').hidden=true;choK=null;px('Đang đọc '+file.name+'…');
   try{biChan();const r=await Nguon.kpi(await Excel.mo(file),px);if(!r.R.length)throw new Error('sheet '+r.sheet+' không có RO nào');const ng=r.R.map(x=>kn(x[4])||kn(x[3])).filter(Boolean).sort(),d=s=>s?`${s.slice(6,8)}/${s.slice(4,6)}/${s.slice(0,4)}`:'';
     choK=r;px(`${file.name}, sheet ${r.sheet}: ${so3(r.R.length)} RO, ${so3(new Set(r.R.map(x=>bien(x[1]))).size)} biển số, quyết toán từ ${d(ng[0])} đến ${d(ng[ng.length-1])}.`);$('#kn').hidden=false;}
-  catch(x){console.error(x);px('Chưa nạp được: '+L.loi(x));}e.target.parentNode.classList.remove('ban');e.target.value='';};
+  catch(x){console.error(x);px('Chưa nạp được: '+L.loi(x));}}
 $('#kHuy').onclick=()=>{choK=null;$('#kn').hidden=true;$('#ps3').textContent='Đã bỏ, web giữ dữ liệu cũ.';};
 $('#kOk').onclick=async()=>{$('#kOk').disabled=$('#kHuy').disabled=true;$('#fK').parentNode.classList.add('ban');const px=(p,s)=>{$('#pk').hidden=false;$('#pk').value=p;$('#ps3').textContent=s;};
   try{const k=await ghiKPI(choK.R,px);choK=null;$('#kn').hidden=true;px(1,`Xong: thêm ${so3(k.moi)} RO, cập nhật ${so3(k.sua)} RO, ${so3(k.bien)} biển số mới.`);}
