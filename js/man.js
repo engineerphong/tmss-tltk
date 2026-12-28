@@ -35,10 +35,33 @@ function chonXoa(tieude, dau, dong, dv, tin, xoa, mo) {
 const ghiNhieu = async u => { const k = Object.keys(u); for (let i = 0; i < k.length; i += 300) await L.up(Object.fromEntries(k.slice(i, i + 300).map(x => [x, u[x]]))); };
 /* đọc nhiều nhánh nhỏ, 50 nhánh mỗi lượt */
 const docNhieu = async (ids, f) => { const r = {}; for (let i = 0; i < ids.length; i += 50) await Promise.all(ids.slice(i, i + 50).map(async id => { r[id] = await L.get(f(id)); })); return r; };
-/* Quản trị xóa chip khỏi 1 bảng tiến độ. Chip hẹn mà khách chưa tới: xóa luôn hẹn ở Dashboard. Xe đã vào xưởng: chỉ xóa chip, xe và báo giá giữ nguyên */
-const xoaChip = ids => lam(async () => { const tt = await docNhieu(ids, id => `xe/${id}/tt`), u = {}; let h = 0;
-  for (const id of ids) { u['tiendo/' + id] = null; if (tt[id] === 'hen') { u['xe/' + id] = null; h++; } else if (tt[id]) u[`xe/${id}/td`] = null; }
-  await ghiNhieu(u); bao(`Đã xóa ${ids.length} chip khỏi bảng tiến độ` + (h ? `, trong đó ${h} hẹn cũng đã xóa ở Dashboard lễ tân` : '')); });
+const CON = ['cho', 'dangtiep', 'dungtiep']; // xe đang hiện ở Dashboard lễ tân
+/* Quản trị > Xóa tiến độ: bỏ chip trên bảng và xe trên Dashboard. Hẹn khách chưa tới: xóa hẳn. Xe đã tới: báo giá, LXPT, LSC giữ nguyên, CVDV mở lại ở ô Công việc dang dở */
+const xoaTienDo = ids => lam(async () => { const xe = await docNhieu(ids, id => 'xe/' + id), td = await docNhieu(ids, id => `tiendo/${id}/tt`), u = {}; let h = 0;
+  for (const id of ids) { const x = xe[id]; u['tiendo/' + id] = null; if (!x) continue;
+    if (x.tt === 'hen') { u['xe/' + id] = null; h++; continue; }
+    if (x.td) u[`xe/${id}/td`] = null;
+    if (td[id] && td[id] !== 'hen' && !x.lsc && x.tt === 'xong') u[`xe/${id}/lsc`] = L.TS; // chip mất vẫn nhớ xe đã in LSC
+    if (CON.includes(x.tt)) { u[`xe/${id}/tt`] = 'xong'; u[`xe/${id}/xongluc`] = L.TS; } }
+  await ghiNhieu(u); bao(`Đã xóa tiến độ ${ids.length} xe` + (h ? `, trong đó ${h} hẹn` : '')); });
+/* Quản trị > Xóa xe: xóa sạch mọi dữ liệu của lượt xe này. Mỗi xe ghi 1 lần để không bị xóa dở dang */
+const xoaXe = ids => lam(async () => { const nh = ['xe', 'tiendo', 'baogia']; if (await L.get('xuatpt/x').then(() => 1, () => 0)) nh.push('xuatpt'); // luật cũ chưa có nhánh xuatpt
+  for (let i = 0; i < ids.length; i += 50) await L.up(Object.fromEntries(ids.slice(i, i + 50).flatMap(id => nh.map(n => [n + '/' + id, null]))));
+  bao(`Đã xóa hẳn ${ids.length} xe`); });
+/* nút Xóa xe ở bảng tiến độ, chỉ Quản trị. laBangDS: bảng Đồng sơn; hang() = [[id, [biển số, vị trí, trạng thái, CVDV, số RO]]…] của các chip đang có trên bảng */
+function moXoaXe(laBangDS, CD, hang) {
+  const n = hop('Chọn cách xóa', `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${[['xe', 'Xóa xe', 'Xóa hẳn xe: báo giá, LXPT, LSC, phiếu xuất kho, tiến độ và mọi dấu vết từ lúc xe vào. Không lấy lại được.'], ['td', 'Xóa tiến độ', 'Chỉ xóa tiến độ trên bảng này và ở Dashboard lễ tân. Báo giá, LXPT, LSC vẫn còn.']].map(a => `<button type="button" class="b ${a[0] === 'xe' ? 'rd' : ''}" data-x="${a[0]}" style="height:auto;padding:16px;white-space:normal;text-align:left;display:block"><b style="display:block;font-size:16px;margin-bottom:6px">${a[1]}</b><span style="font-weight:400;line-height:1.45">${a[2]}</span></button>`).join('')}</div>`, 620);
+  n.querySelectorAll('[data-x]').forEach(b => b.onclick = async () => { const het = b.dataset.x === 'xe'; n.querySelectorAll('[data-x]').forEach(e => e.disabled = true);
+    const r = await lam(async () => { const xe = await L.get('xe', { by: 'ngay', tu: L.ngayKey(L.now() - 90 * 864e5) }) || {}, co = hang(), roi = new Set(co.map(e => e[0]));
+      const them = Object.entries(xe).filter(([id, x]) => !roi.has(id) && (het ? !['ra', 'huy'].includes(x.tt) : x.tt === 'hen' || CON.includes(x.tt))), td = await docNhieu(them.map(e => e[0]), id => 'tiendo/' + id);
+      const d = [...co, ...them.filter(([id, x]) => (td[id] ? laDS(td[id]) : x.cv === 'DS') === laBangDS).map(([id, x]) => { const c = td[id]; return [id, [x.bs, c ? c.k || '' : CON.includes(x.tt) || x.tt === 'hen' ? 'Dashboard' : '', { hen: 'Hẹn ' + ngay(x.giohen), cho: 'Đang chờ', dangtiep: 'Đang tiếp nhận', dungtiep: 'Dừng tiếp nhận', khac: 'Việc khác' }[x.tt] || (c ? 'Đã kết thúc sửa chữa' : 'Chưa có trên bảng'), (CD.ban || [])[x.ban - 1] || '', x.ro || x.sh || x.so || '']]; })];
+      if (het) await Promise.all(d.map(async e => { e[1] = [...e[1], await daInPhieu(e[0], xe[e[0]] || {})]; }));
+      return d; });
+    if (r === false) return dongHop();
+    chonXoa(het ? 'Xóa xe' : 'Xóa tiến độ', ['Biển số', 'Vị trí', 'Trạng thái', 'CVDV', 'Số RO / phiếu hẹn', ...(het ? ['Đã in'] : [])], r, het ? 'xe' : 'tiến độ', het
+      ? 'Xóa hẳn xe được chọn: báo giá, LXPT, LSC, phiếu xuất kho, tiến độ, hẹn. Xe đã in LXPT hoặc LSC vẫn xóa được. Phụ tùng đã xuất kho thật thì báo NVPT nhập lại. Muốn xóa cả xe đã ra cổng, tick "Hiển thị xe hoàn thành" trước.'
+      : 'Xe rời bảng này và Dashboard lễ tân, còn báo giá, LXPT, LSC giữ nguyên; CVDV mở lại ở ô Công việc dang dở của tab Báo giá, in lại LSC thì xe hiện lại trên bảng. Khách hẹn chưa tới thì hẹn bị xóa.', het ? xoaXe : xoaTienDo); });
+}
 /* xe đã in LXPT hoặc LSC thì không hủy, không cho ra cổng: chỉ rời Đại lý bằng Quyết toán (luật máy chủ cũng chặn). Trả '' | 'LXPT' | 'LSC' | 'LXPT và LSC' */
 async function daInPhieu(id, x) { const q = p => L.get(p).catch(() => null), [lx, c] = await Promise.all([x.lx || q(`xuatpt/${id}/yc/lan`), x.lsc || q(`tiendo/${id}/tt`)]); return [lx && 'LXPT', c && c !== 'hen' && 'LSC'].filter(Boolean).join(' và '); }
 const VIECQT = p => (p === 'LSC' ? '' : 'Khách không làm nữa thì CVDV trừ hết phụ tùng (nhập SL âm, in lại Xuất P.Tùng), ') + (p === 'LSC' ? 'Điều phối bấm Kết thúc' : 'in LSC, Điều phối bấm Kết thúc') + ', rồi CVDV bấm Quyết toán.';

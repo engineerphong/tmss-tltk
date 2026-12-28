@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiến độ sửa chữa chung</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"><link rel="stylesheet" href="css/chung.css?v=20261228091628">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"><link rel="stylesheet" href="css/chung.css?v=20261228093921">
 <style>
 body{display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;background:#fff;overflow:hidden}
 #tren{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:6px 10px;flex:none}
@@ -37,9 +37,9 @@ details div{position:absolute;z-index:20;background:#fff;border:1px solid var(--
 <div id="tren"><div class="lg" id="lg"></div><div class="so" id="so"></div><div class="vien"><span><i style="background:#BF9000"></i>Sửa chữa</span><span><i style="background:#FF33CC"></i>Bảo dưỡng/++</span><span><i style="background:#000"></i>Làm đẹp</span><span><i style="background:#C00000"></i>Khác</span></div>
 <details id="ck"><summary>Chọn khoang ▾</summary><div id="ckd"></div></details>
 <span class="nn"><label>Từ ngày <input class="i" type="date" id="tu"></label><label>Đến ngày <input class="i" type="date" id="den"></label></span><label>Biển số <input class="i" id="q" placeholder="Nhập biển số xe…" style="width:130px"></label>
-<label><input type="checkbox" id="ht">Hiển thị xe hoàn thành</label><label>Zoom <input type="range" id="zoom" min="1" max="4" step=".25" value="1"></label><button class="b do" id="them" hidden>+ Thêm hẹn</button><button class="b rd" id="xoaTD" hidden>Xóa tiến độ</button><span class="xem" id="xem">Chế độ chỉ xem</span></div>
+<label><input type="checkbox" id="ht">Hiển thị xe hoàn thành</label><label>Zoom <input type="range" id="zoom" min="1" max="4" step=".25" value="1"></label><button class="b do" id="them" hidden>+ Thêm hẹn</button><button class="b rd" id="xoaTD" hidden>Xóa xe</button><span class="xem" id="xem">Chế độ chỉ xem</span></div>
 <div id="than"><div class="cot"><h3>Xe chờ</h3><div id="trai"></div></div><div id="giua"><div id="luoi"></div></div><div class="cot" id="phai"><h3>Xe dừng SC (ngoài khoang)</h3><div id="dung"></div></div></div><div id="bong"></div>
-<script src="js/man.js?v=20261228091628"></script>
+<script src="js/man.js?v=20261228093921"></script>
 <script>
 const VT=L.me.vaitro,SX=VT==='dieuphoi'||VT==='master',HL=VT==='hotline'||VT==='master',CV=VT==='cvdv',duoc=x=>SX&&x.tt!=='xong'||HL&&x.tt==='hen'||CV&&x.tt!=='xong'&&x.ban===L.me.ban;
 /* ký hiệu trên chip như TMSS */
@@ -136,7 +136,7 @@ $('#them').onclick=()=>moHen(CD,{bang:true,trung:trungMoi,k:(CD.khoang||[{}])[0]
 $('#than').addEventListener('click',e=>{if(!HL||Date.now()-vuaKeo<300||!e.target.classList.contains('tr'))return;const g=e.target.closest('.dg[data-k]');if(!g)return;const R=e.target.getBoundingClientRect(),t=Math.floor(tg((e.clientX-R.left)/R.width*W())/(15*P))*15*P;moHen(CD,{bang:true,trung:trungMoi,k:g.dataset.k,bd:t});});
 /* Quản trị xóa chip */
 $('#xoaTD').hidden=VT!=='master';
-$('#xoaTD').onclick=()=>chonXoa('Xóa tiến độ sửa chữa chung',['Biển số','Khoang','Trạng thái','CVDV','Số RO / phiếu hẹn'],Object.entries(tat()).sort((a,b)=>(a[1].k?0:1)-(b[1].k?0:1)||bd(a[1])-bd(b[1])).map(([id,x])=>[id,[x.bs,x.k||'',x.k?MAU[tt(x)][0]:x.tt==='dungngoai'?'Dừng ngoài khoang':x.tt==='hen'?'Hẹn '+ngay(x.toi):'Xe chờ',x.cvdv||'',x.ro||x.sh||'']]),'chip','Danh sách là các chip đang có trên bảng này (tick "Hiển thị xe hoàn thành" trước nếu muốn xóa cả xe đã xong). Xóa chip hẹn thì hẹn ở Dashboard lễ tân cũng mất. Xe đã vào xưởng thì chỉ mất chip, xe và báo giá vẫn còn; muốn chip hiện lại, CVDV in lại lệnh sửa chữa.',xoaChip);
+$('#xoaTD').onclick=()=>moXoaXe(false,CD,()=>Object.entries(tat()).sort((a,b)=>(a[1].k?0:1)-(b[1].k?0:1)||bd(a[1])-bd(b[1])).map(([id,x])=>[id,[x.bs,x.k||'',x.k?MAU[tt(x)][0]:x.tt==='dungngoai'?'Dừng ngoài khoang':x.tt==='hen'?'Hẹn '+ngay(x.toi):'Xe chờ',x.cvdv||'',x.ro||x.sh||'']]));
 /* bộ lọc */
 $('#q').oninput=()=>{ve();const t=$('.ch.tim');if(t)t.scrollIntoView({block:'center',inline:'center'});};$('#zoom').oninput=ve;goiYBien($('#q'),()=>Object.values(tat()).map(x=>x.bs));
 $('#ckd').onchange=e=>{const k=e.target.value;e.target.checked?an.delete(k):an.add(k);ve();};
