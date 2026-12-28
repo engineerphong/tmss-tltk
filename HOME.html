@@ -7,7 +7,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>Toyota Lý Thường Kiệt · Điều hành dịch vụ</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/chung.css?v=20261227154758">
+<link rel="stylesheet" href="css/chung.css?v=20261228050425">
 <style>
 body{overflow:hidden}
 /* ---- viền Glass Edge-Glow + Luxury Gold-Silver: chép nguyên văn từ Knowledge base/Luxury-gold-border.docx, phần A và B ---- */
@@ -185,7 +185,7 @@ body{overflow:hidden}
   <img src="img/logo.png" alt="Toyota"><div class="ten">TOYOTA LÝ THƯỜNG KIỆT<small>Hệ thống điều hành dịch vụ nội bộ</small></div>
   <form id="the">
     <h1 id="td">Đăng nhập</h1>
-    <div class="o" id="oVt"><label for="vt">Bộ phận</label><select id="vt"><option value="letan">Lễ tân</option><option value="cvdv">CVDV</option><option value="dieuphoi">Điều phối</option><option value="hotline">Hotline</option><option value="ktv">KTV</option></select></div>
+    <div class="o" id="oVt"><label for="vt">Bộ phận</label><select id="vt"><option value="letan">Lễ tân</option><option value="cvdv">CVDV</option><option value="dieuphoi">Điều phối</option><option value="hotline">Hotline</option><option value="phutung">Phụ tùng</option><option value="ktv">KTV</option></select></div>
     <div class="o"><label for="dl">Đại lý</label><select id="dl"></select></div>
     <div class="o" id="oTen"><label for="ten">Tên đăng nhập</label><select id="ten"></select></div>
     <div class="o" id="oEm" hidden><label for="em">Email quản trị</label><input id="em" type="email" autocomplete="username"></div>
@@ -199,11 +199,11 @@ body{overflow:hidden}
 </div></div></div></div></div></div></div>
 <div id="app"><div id="mat">Mất kết nối. Dữ liệu trên màn có thể đã cũ, đang thử kết nối lại…</div>
   <div id="thanh"><img src="img/logo.png" alt="Toyota"><div id="tabs" role="tablist"></div><div id="ai"></div></div><div id="khung"></div></div>
-<script>fetch('ban.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!=='20261227154758'&&sessionStorage.getItem('ban')!==v){sessionStorage.setItem('ban',v);location.reload();}}).catch(()=>{});</script>
-<script src="js/cau-hinh.js?v=20261227154758"></script><script src="js/firebase.js?v=20261227154758"></script><script src="js/mau.js?v=20261227154758"></script><script src="js/loi.js?v=20261227154758"></script>
+<script>fetch('ban.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!=='20261228050425'&&sessionStorage.getItem('ban')!==v){sessionStorage.setItem('ban',v);location.reload();}}).catch(()=>{});</script>
+<script src="js/cau-hinh.js?v=20261228050425"></script><script src="js/firebase.js?v=20261228050425"></script><script src="js/mau.js?v=20261228050425"></script><script src="js/loi.js?v=20261228050425"></script>
 <script>
 const $=id=>document.getElementById(id),L=LTK;
-const MAN={letan:['Dashboard lễ tân','letan.html'],baogia:['Báo giá · Lịch sử sửa chữa','baogia.html'],tiendo:['Tiến độ sửa chữa','tiendo.html'],quantri:['Quản trị','quantri.html']};
+const MAN={letan:['Dashboard lễ tân','letan.html'],baogia:['Báo giá','baogia.html'],phutung:['Phụ tùng','phutung.html'],tiendo:['Tiến độ sửa chữa','tiendo.html'],quantri:['Quản trị','quantri.html']};
 let danhba={},cheDo='nv',khoiTao=false;
 CAU_HINH.daiLy.forEach(d=>$('dl').add(new Option(d,d)));
 $('thu').hidden=!L.THU;
@@ -231,10 +231,12 @@ $('the').onsubmit=async e=>{e.preventDefault();const mk=$('mk').value;$('loi').t
     vaoApp();
   }catch(x){$('loi').textContent=L.loi(x);$('mk').select();}
   $('dnNut').disabled=false;};
+/* phím tắt Alt+số của màn Báo giá khi con trỏ đang ở thanh tab */
+addEventListener('keydown',e=>{const m=e.altKey&&!e.ctrlKey&&!e.shiftKey&&!e.metaKey&&/^(?:Digit|Numpad)(\d)$/.exec(e.code),f=khung.baogia;if(!m||!f||!f.classList.contains('on')||!f.contentWindow.phimTat)return;e.preventDefault();if(!e.repeat)f.contentWindow.phimTat(m[1]);});
 /* ---------- khung ứng dụng ---------- */
 const khung={};
 async function taiMan(k){const f=document.createElement('iframe');f.title=MAN[k][0];khung[k]=f;
-  const nhung=document.getElementById('nhung-'+k);if(nhung)f.srcdoc=decodeURIComponent(escape(atob(nhung.textContent)));else f.src=MAN[k][1]+'?v=20261227154758';
+  const nhung=document.getElementById('nhung-'+k);if(nhung)f.srcdoc=decodeURIComponent(escape(atob(nhung.textContent)));else f.src=MAN[k][1]+'?v=20261228050425';
   $('khung').append(f);return f;}
 L.mo=(k,tin)=>{if(!L.QUYEN[L.me.vaitro].includes(k))return;
   if(tin)L.tin=tin;

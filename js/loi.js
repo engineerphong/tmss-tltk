@@ -2,8 +2,8 @@
 (() => {
   const C = window.CAU_HINH, TS = { '.sv': 'timestamp' };
   const THU = !(C.firebase && C.firebase.apiKey);
-  const QUYEN = { letan: ['letan', 'tiendo'], cvdv: ['letan', 'baogia', 'tiendo'], dieuphoi: ['tiendo', 'letan'], hotline: ['letan', 'tiendo'], ktv: ['tiendo'], master: ['letan', 'baogia', 'tiendo', 'quantri'] };
-  const VAITRO = { letan: 'Lễ tân', cvdv: 'CVDV', dieuphoi: 'Điều phối', hotline: 'Hotline', ktv: 'KTV', master: 'Quản trị' };
+  const QUYEN = { letan: ['letan', 'tiendo'], cvdv: ['letan', 'baogia', 'tiendo'], dieuphoi: ['tiendo', 'letan'], hotline: ['letan', 'tiendo'], ktv: ['tiendo'], phutung: ['phutung'], master: ['letan', 'baogia', 'tiendo', 'phutung', 'quantri'] };
+  const VAITRO = { letan: 'Lễ tân', cvdv: 'CVDV', dieuphoi: 'Điều phối', hotline: 'Hotline', ktv: 'KTV', phutung: 'Phụ tùng', master: 'Quản trị' };
   let cn = C.daiLy[0], me = null, lech = 0;
 
   /* ---------- kho Firebase ---------- */
@@ -34,7 +34,7 @@
 
   /* ---------- kho chạy thử (chỉ trên máy này, dữ liệu mẫu) ---------- */
   function khoThu() {
-    const K = 'ltk-chay-thu-v2', nghe = new Set();
+    const K = 'ltk-chay-thu-v3', nghe = new Set();
     const doc = () => { try { return JSON.parse(localStorage.getItem(K)); } catch (e) { return null; } };
     let cay = doc(); if (!cay) { cay = window.MAU(); luu(); }
     function luu() { localStorage.setItem(K, JSON.stringify(cay)); }
@@ -62,16 +62,24 @@
   const now = () => Date.now() + lech;
   const ngayKey = t => { const d = new Date(t ?? now()); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
 
+  /* ---------- mã phụ tùng NVPT / Quản trị thêm hoặc sửa ở tab Phụ tùng (nhánh pt), ghép lên bảng giá; so với file giá đã nạp, cái nào mới hơn thì thắng ---------- */
+  function ghepPT(D, v) {
+    if (!D) return D; if (!D.goc) for (const k of ['goc', 'ngung']) Object.defineProperty(D, k, { value: {} }); // không lẫn vào bảng giá khi Quản trị nạp lại
+    for (const x of Object.values(v || {})) { const u = String(x.ma).toUpperCase(), n = u.replace(/[\s\-.]/g, ''); if (!(u in D.goc)) D.goc[u] = D.P[u] || null; const g = D.goc[u];
+      D.P[u] = g && !(x.t > D.ver) ? [...g.slice(0, 4), x.dv] : [x.ma, x.ten, x.gia, x.thue, x.dv]; if (n !== u) D.A[n] = u; if (x.tt === 0) D.ngung[u] = 1; else delete D.ngung[u]; }
+    return D;
+  }
   /* ---------- bảng giá: nén, tải 1 lần rồi lưu trên máy ---------- */
   let giaP = null;
   async function gia() {
     return giaP = giaP || (async () => {
       const ver = await kho.get(P('gia/ver')); if (!ver) return null;
-      if (THU) return kho.get(P('gia/tho'));
+      const xong = async D => { Object.defineProperty(D, 'ver', { value: ver }); return ghepPT(D, await kho.get(P('pt')).catch(() => null)); };
+      if (THU) return xong(await kho.get(P('gia/tho')));
       const url = 'https://ltk.cache/' + cn + '/' + ver; let kc = null, b64 = null;
       try { kc = await caches.open('ltk-gia'); const r = await kc.match(url); if (r) b64 = await r.text(); } catch (e) {}
       if (!b64) { b64 = await kho.get(P('gia/data')); try { for (const k of await kc.keys()) await kc.delete(k); await kc.put(url, new Response(b64)); } catch (e) {} }
-      return giaiNen(b64);
+      return xong(await giaiNen(b64));
     })().catch(e => { giaP = null; throw e; });
   }
   /* ---------- gợi ý biển số: chỉ có biển số, không có tên / SĐT khách; tải 1 lần mỗi lần đăng nhập ---------- */
@@ -93,7 +101,7 @@
   }
 
   const LTK = window.LTK = {
-    THU, TS, VAITRO, QUYEN, kho, P, now, ngayKey, gia, bien, nen, docKH,
+    THU, TS, VAITRO, QUYEN, kho, P, now, ngayKey, gia, ghepPT, bien, nen, docKH,
     get me() { return me; }, get cn() { return cn; }, datCN: v => { cn = v; },
     on: (p, o, cb, loi) => kho.on(P(p), o, cb, loi), get: (p, o) => kho.get(P(p), o), id: kho.id,
     up: v => kho.up(Object.fromEntries(Object.entries(v).map(([k, x]) => [P(k), x]))),

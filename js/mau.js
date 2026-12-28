@@ -3,7 +3,7 @@ window.MAU = () => {
   const n = Date.now(), p = 60000, d = new Date(), g = (h, m = 0) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m).getTime();
   const nk = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
   const ban = ['Hồng', 'Tài', 'Phúc', '88', 'Thanh', 'Việt (6)', 'Đông', 'Tấn', 'Việt (9)', 'Chờ_Bảo hiểm', 'Bảo_Hành'];
-  const danhba = { m: { ten: 'Quản trị', vaitro: 'master' }, lt1: { ten: 'Lễ tân 1', vaitro: 'letan', email: 'lt1' }, lt2: { ten: 'Lễ tân 2', vaitro: 'letan', email: 'lt2' }, dp1: { ten: 'Điều phối 1', vaitro: 'dieuphoi', email: 'dp1' }, hl1: { ten: 'Hotline', vaitro: 'hotline', email: 'hl1' }, ktv: { ten: 'Kỹ thuật viên', vaitro: 'ktv', email: 'ktv' } };
+  const danhba = { m: { ten: 'Quản trị', vaitro: 'master' }, lt1: { ten: 'Lễ tân 1', vaitro: 'letan', email: 'lt1' }, lt2: { ten: 'Lễ tân 2', vaitro: 'letan', email: 'lt2' }, dp1: { ten: 'Điều phối 1', vaitro: 'dieuphoi', email: 'dp1' }, hl1: { ten: 'Hotline', vaitro: 'hotline', email: 'hl1' }, ktv: { ten: 'Kỹ thuật viên', vaitro: 'ktv', email: 'ktv' }, pt1: { ten: 'Phụ tùng 1', vaitro: 'phutung', email: 'pt1' } };
   const hoso = {};
   ban.slice(0, 9).forEach((t, i) => danhba['cv' + (i + 1)] = { ten: t, vaitro: 'cvdv', email: 'cv' + (i + 1), ban: i + 1 });
   for (const u in danhba) hoso[u] = { ten: danhba[u].ten, sdt: '09000000' + String(danhba[u].ban || 0).padStart(2, '0') };
