@@ -21,10 +21,20 @@ window.MAU = () => {
   };
   tiendo.h1 = { bs: '51F00006', cv: 'BD', hen: true, sh: 'H08060-MAU-1', tt: 'hen', mo: 1, toi: g(9, 30), cvdv: 'Phúc', ban: 3, k: '3.EM3', bd: g(10), kt: g(11), dai: 60 };
   tiendo.h2 = { bs: '51M00007', cv: 'SCC', hen: true, sh: 'H08060-MAU-2', tt: 'hen', mo: 1, toi: g(16), cvdv: '', dai: 60 };
+  const ds = (bs, tt, cd, o = {}) => k(bs, 'DS', tt, { ro: 'S08060-' + bs.slice(-3), cd, ...o }), c = (to, ktv, a, z, o = {}) => ({ to, ktv: [ktv], bd: a, kt: z, ...o });
+  const H = 60 * p, r = Math.floor(n / (15 * p)) * 15 * p;
+  Object.assign(tiendo, {
+    d1: ds('51D30001', 'dangsua', { dong: c('Tổ Body1', 'KTV Mẫu A', r - 4 * H, r - 2 * H, { bdtt: r - 4 * H, kttt: r - 2 * H }), nen: c('Sơn nhanh (NỀN)', 'KTV Mẫu B', r - 1 * H, r + 2 * H, { bdtt: r - 0.5 * H }), son: c('Sơn nhanh', 'KTV Mẫu C', r + 3 * H, r + 5 * H) }, { gx: r + 26 * H }),
+    d2: ds('51D30002', 'dangsua', { dong: c('Tổ Body2', 'KTV Mẫu A', r - 3 * H, r - 1 * H, { bdtt: r - 3 * H }) }, { gx: r + 4 * H, ut: true }),
+    d3: ds('51D30003', 'kehoach', { lap: c('Tổ lắp ráp 1', 'KTV Mẫu A', r + H, r + 3 * H) }, { gx: r + 2 * H }),
+    d4: ds('51D30004', 'dung', { pat: c('Nhóm đánh bóng', 'KTV Mẫu D', r - 2 * H, r + H, { bdtt: r - 2 * H, tt: 'dung', lydo: 'Chờ phụ tùng' }) }, { gx: r - H }),
+    d5: ds('51D30005', 'dungngoai', { son: { bdtt: r - 3 * H, tt: 'dung', lydo: 'Chờ ý kiến khách hàng' } }, { gx: r + 30 * H }),
+    d6: ds('51D30006', 'cho', null, { gx: r + 28 * H, kc: true })
+  });
   const khoang = ['1.GJ1', '2.EM2', '3.EM3', '4.EM4', '5.EM5', '6.GJ6', '7.GJ7', '8.GJ8', '9.GJ9', '10.GJ10', '11.GJ11', 'DP1', 'DP2', 'DP3', 'DP4'].map((ma, i) => ({ ma, ktv: 'KTV ' + (i + 1) }));
   const M = 'MAU100L-XYZ', J = { BD5K: ['Bảo dưỡng cấp nhỏ (mẫu)', 200000, .5, [['MAU-DAU', 4], ['MAU-LOC', 1]], .08], BD20K: ['Bảo dưỡng cấp trung bình (mẫu)', 600000, 1.5, [['MAU-DAU', 4], ['MAU-LOC', 1], ['MAU-GIO', 1]], .08] };
   const gia = { meta: { models: 1, pairs: 2, parts: 3, updated: 'dữ liệu mẫu', labor: 400000 }, M: [[M, 'XE MẪU']], J: { [M]: J }, N: { BD5K: J.BD5K[0], BD20K: J.BD20K[0] }, P: { 'MAU-DAU': ['MAU-DAU', 'Dầu máy (mẫu)', 100000, .08], 'MAU-LOC': ['MAU-LOC', 'Lọc dầu (mẫu)', 150000, .08], 'MAU-GIO': ['MAU-GIO', 'Lọc gió (mẫu)', 300000, .08] }, A: {}, pn: {}, kh: { ro: 2, ptro: 1 } };
   gia.pn = { 'MAU-DAU': 'Dầu máy (mẫu)' };
   const kh = { '51H00003': JSON.stringify({ c: [['Trần Thị Mẫu', '1 Đường Mẫu', 'Phường Mẫu', 'TP.HCM', 'Trần Thị Mẫu', '0900000000']], v: ['Hồng', 'Tài'], r: [['S-MAU-2', '51H-000.03', 0, '02/10/2026 08:10', '02/10/2026 10:30', M, 'MAUVIN00000000003', 20150, 'Bảo dưỡng 20.000 km (mẫu)', 0, 1450000], ['S-MAU-1', '51H-000.03', 1, '05/04/2026 09:00', '05/04/2026 10:00', M, 'MAUVIN00000000003', 10020, 'Bảo dưỡng 10.000 km (mẫu)', 0, 800000]], pt: { 'S-MAU-2': [['MAU-DAU', 4]] } }) };
-  return { TLTK: { danhba, hoso, xe, tiendo, kh, bien: '51H00003,51H00013,51K00003,60A00003', vin: { MAUVIN00000000003: '51H00003' }, gia: { ver: 1, tho: gia }, caidat: { cholau: 15, giulog: 90, ban, khoang }, dem: { [nk]: { BD: 2, SCC: 1, LD: 1, K: 1 } } } };
+  return { TLTK: { danhba, hoso, xe, tiendo, kh, bien: '51H00003,51H00013,51K00003,60A00003', vin: { MAUVIN00000000003: '51H00003' }, gia: { ver: 1, tho: gia }, caidat: { ds: { ktv: ['KTV Mẫu A', 'KTV Mẫu B', 'KTV Mẫu C', 'KTV Mẫu D'] }, cholau: 15, giulog: 90, ban, khoang }, dem: { [nk]: { BD: 2, SCC: 1, LD: 1, K: 1 } } } };
 };

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiến độ sửa chữa</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"><link rel="stylesheet" href="css/chung.css?v=20261228050425">
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiến độ sửa chữa chung</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"><link rel="stylesheet" href="css/chung.css?v=20261228054531">
 <style>
 body{display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;background:#fff;overflow:hidden}
 #tren{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:6px 10px;flex:none}
@@ -37,9 +37,9 @@ details div{position:absolute;z-index:20;background:#fff;border:1px solid var(--
 <div id="tren"><div class="lg" id="lg"></div><div class="so" id="so"></div><div class="vien"><span><i style="background:#BF9000"></i>Sửa chữa</span><span><i style="background:#FF33CC"></i>Bảo dưỡng/++</span><span><i style="background:#000"></i>Làm đẹp</span><span><i style="background:#C00000"></i>Khác</span></div>
 <details id="ck"><summary>Chọn khoang ▾</summary><div id="ckd"></div></details>
 <span class="nn"><label>Từ ngày <input class="i" type="date" id="tu"></label><label>Đến ngày <input class="i" type="date" id="den"></label></span><label>Biển số <input class="i" id="q" placeholder="Nhập biển số xe…" style="width:130px"></label>
-<label><input type="checkbox" id="ht">Hiển thị xe hoàn thành</label><label>Zoom <input type="range" id="zoom" min="1" max="4" step=".25" value="1"></label><button class="b do" id="them" hidden>+ Thêm hẹn</button><span class="xem" id="xem">Chế độ chỉ xem</span></div>
+<label><input type="checkbox" id="ht">Hiển thị xe hoàn thành</label><label>Zoom <input type="range" id="zoom" min="1" max="4" step=".25" value="1"></label><button class="b do" id="them" hidden>+ Thêm hẹn</button><button class="b rd" id="xoaTD" hidden>Xóa tiến độ</button><span class="xem" id="xem">Chế độ chỉ xem</span></div>
 <div id="than"><div class="cot"><h3>Xe chờ</h3><div id="trai"></div></div><div id="giua"><div id="luoi"></div></div><div class="cot" id="phai"><h3>Xe dừng SC (ngoài khoang)</h3><div id="dung"></div></div></div><div id="bong"></div>
-<script src="js/man.js?v=20261228050425"></script>
+<script src="js/man.js?v=20261228054531"></script>
 <script>
 const VT=L.me.vaitro,SX=VT==='dieuphoi'||VT==='master',HL=VT==='hotline'||VT==='master',CV=VT==='cvdv',duoc=x=>SX&&x.tt!=='xong'||HL&&x.tt==='hen'||CV&&x.tt!=='xong'&&x.ban===L.me.ban;
 /* ký hiệu trên chip như TMSS */
@@ -60,7 +60,7 @@ function tg(x){x=Math.max(0,Math.min(W()-1,x));const i=Math.floor(x/NG);return n
 const kt=x=>x.tt==='xong'?x.kttt:x.tt==='dangsua'||x.tt==='dung'?Math.max(x.kt,L.now()):x.kt;
 const bd=x=>x.bdtt||x.bd;
 function tt(x){const n=L.now();if(x.tt==='xong')return x.ra?'ra':'xong';if(x.tt==='dung')return 'dung';if(x.tt==='dangsua')return n>x.kt||x.gx&&n>x.gx?'tre':x.kt-n<=15*P?'sap':'dangsua';if(x.k&&n>x.bd||x.gx&&n>x.gx)return 'tre';return x.tt==='hen'?'kehoach':'cho';}
-const tat=()=>({...($('#ht').checked?XONG:{}),...MO});
+const tat=()=>Object.fromEntries(Object.entries({...($('#ht').checked?XONG:{}),...MO}).filter(e=>!laDS(e[1]))); // xe Đồng sơn ở bảng riêng
 function ve(){
   if(keo)return;
   const q=bien($('#q').value),T=tat(),E=Object.entries(T),px=v=>(v/W()*100)+'%';
@@ -98,7 +98,10 @@ function moXe(id){const x=tat()[id];if(!x)return;const s=x.k?MAU[tt(x)][0]:x.tt=
   f.onsubmit=async e=>{e.preventDefault();const a=new Date(f.bd.value).getTime(),z=new Date(f.kt.value).getTime();if(!(z>a))return bao('Giờ kết thúc phải sau giờ bắt đầu.',true);if(trung(id,f.k.value,a,z))return;if(hen&&HL){const t=tuGio(f.g.value);if(!t)return;if(!await lam(()=>L.up({[`xe/${id}/giohen`]:t,[`xe/${id}/ngay`]:L.ngayKey(t),[`tiendo/${id}/toi`]:t})))return;MO[id].toi=t;}if(await xep(id,f.k.value,a,z))dongHop();};
   f.onclick=async e=>{const l=e.target.dataset.l,a=e.target.dataset.a;
     /* Điều phối đổi loại CV: cvdp để lúc CVDV in lệnh không ghi đè lại loại cũ; hẹn chưa tới thì đổi luôn trên Dashboard */
-    if(l){if(l===x.cv)return;if(await lam(()=>L.up({[`tiendo/${id}/cv`]:l,[`tiendo/${id}/cvdp`]:true,...(hen&&!x.den?{[`xe/${id}/cv`]:l}:{})}),`${x.bs}: đổi sang ${LOAI[l][1]}`)){x.cv=l;f.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));}return;}
+    if(l){if(l===x.cv)return;
+      /* chuyển sang Đồng sơn: rời khoang GJ, sang bảng Tiến độ đồng sơn (xe đã bắt đầu thì ở lại bảng này tới khi xong) */
+      const roi=l==='DS'&&!x.bdtt?Object.fromEntries(Object.entries({k:null,bd:null,kt:null,tt:x.tt==='kehoach'?'cho':x.tt}).map(([c,y])=>[`tiendo/${id}/${c}`,y])):{};
+      if(await lam(()=>L.up({[`tiendo/${id}/cv`]:l,[`tiendo/${id}/cvdp`]:true,...(hen&&!x.den?{[`xe/${id}/cv`]:l}:{}),...roi}),l==='DS'&&!x.bdtt?`${x.bs}: đã chuyển sang bảng Tiến độ đồng sơn`:`${x.bs}: đổi sang ${LOAI[l][1]}`)){if(l==='DS'&&!x.bdtt)return dongHop();x.cv=l;f.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));}return;}
     if(!a)return;if(a==='dung'||a==='thoi'){f.querySelector('.nut').hidden=a==='dung';f.querySelector('#chonDung').hidden=a!=='dung';return;}const N=L.now();let v;if(a==='huy'){if(!e.target.dataset.c){e.target.dataset.c=1;e.target.textContent='Bấm lần nữa để hủy';}else if(await lam(()=>L.up({[`xe/${id}/tt`]:'huy',['tiendo/'+id]:null}),'Đã hủy hẹn '+x.bs))dongHop();return;}
     if(a==='ut')v={ut:x.ut?null:true};
     if(a==='ve')v={tt:hen?'hen':'cho',k:null,bd:null,kt:null,bdtt:null,lydo:null,dai:Math.max(5,Math.round((x.kt-bd(x))/P))};
@@ -131,6 +134,9 @@ $('#than').addEventListener('contextmenu',e=>{const c=e.target.closest('[data-id
 const trungMoi=(k,a,z)=>trung('',k,a,z);
 $('#them').onclick=()=>moHen(CD,{bang:true,trung:trungMoi,k:(CD.khoang||[{}])[0].ma});
 $('#than').addEventListener('click',e=>{if(!HL||Date.now()-vuaKeo<300||!e.target.classList.contains('tr'))return;const g=e.target.closest('.dg[data-k]');if(!g)return;const R=e.target.getBoundingClientRect(),t=Math.floor(tg((e.clientX-R.left)/R.width*W())/(15*P))*15*P;moHen(CD,{bang:true,trung:trungMoi,k:g.dataset.k,bd:t});});
+/* Quản trị xóa chip */
+$('#xoaTD').hidden=VT!=='master';
+$('#xoaTD').onclick=()=>chonXoa('Xóa tiến độ sửa chữa chung',['Biển số','Khoang','Trạng thái','CVDV','Số RO / phiếu hẹn'],Object.entries(tat()).sort((a,b)=>(a[1].k?0:1)-(b[1].k?0:1)||bd(a[1])-bd(b[1])).map(([id,x])=>[id,[x.bs,x.k||'',x.k?MAU[tt(x)][0]:x.tt==='dungngoai'?'Dừng ngoài khoang':x.tt==='hen'?'Hẹn '+ngay(x.toi):'Xe chờ',x.cvdv||'',x.ro||x.sh||'']]),'chip','Danh sách là các chip đang có trên bảng này (tick "Hiển thị xe hoàn thành" trước nếu muốn xóa cả xe đã xong). Chỉ xóa chip: xe, khách hẹn trên Dashboard và báo giá vẫn còn. Muốn chip hiện lại, CVDV in lại lệnh sửa chữa.',xoaChip);
 /* bộ lọc */
 $('#q').oninput=()=>{ve();const t=$('.ch.tim');if(t)t.scrollIntoView({block:'center',inline:'center'});};$('#zoom').oninput=ve;goiYBien($('#q'),()=>Object.values(tat()).map(x=>x.bs));
 $('#ckd').onchange=e=>{const k=e.target.value;e.target.checked?an.delete(k):an.add(k);ve();};

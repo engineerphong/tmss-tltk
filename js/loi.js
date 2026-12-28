@@ -2,7 +2,7 @@
 (() => {
   const C = window.CAU_HINH, TS = { '.sv': 'timestamp' };
   const THU = !(C.firebase && C.firebase.apiKey);
-  const QUYEN = { letan: ['letan', 'tiendo'], cvdv: ['letan', 'baogia', 'tiendo'], dieuphoi: ['tiendo', 'letan'], hotline: ['letan', 'tiendo'], ktv: ['tiendo'], phutung: ['phutung'], master: ['letan', 'baogia', 'tiendo', 'phutung', 'quantri'] };
+  const QUYEN = { letan: ['letan', 'tiendo', 'dongson'], cvdv: ['letan', 'baogia', 'tiendo', 'dongson'], dieuphoi: ['tiendo', 'dongson', 'letan'], hotline: ['letan', 'tiendo', 'dongson'], ktv: ['tiendo', 'dongson'], phutung: ['phutung'], master: ['letan', 'baogia', 'tiendo', 'dongson', 'phutung', 'quantri'] };
   const VAITRO = { letan: 'Lễ tân', cvdv: 'CVDV', dieuphoi: 'Điều phối', hotline: 'Hotline', ktv: 'KTV', phutung: 'Phụ tùng', master: 'Quản trị' };
   let cn = C.daiLy[0], me = null, lech = 0;
 
@@ -34,7 +34,7 @@
 
   /* ---------- kho chạy thử (chỉ trên máy này, dữ liệu mẫu) ---------- */
   function khoThu() {
-    const K = 'ltk-chay-thu-v3', nghe = new Set();
+    const K = 'ltk-chay-thu-v4', nghe = new Set();
     const doc = () => { try { return JSON.parse(localStorage.getItem(K)); } catch (e) { return null; } };
     let cay = doc(); if (!cay) { cay = window.MAU(); luu(); }
     function luu() { localStorage.setItem(K, JSON.stringify(cay)); }

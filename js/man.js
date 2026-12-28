@@ -11,9 +11,30 @@ const isoD = t => { const d = new Date(t); return d.getFullYear() + '-' + p2(d.g
 const isoDT = t => isoD(t) + 'T' + gio(t);
 const bien = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 const LOAI = { BD: ['BD', 'Bảo dưỡng/++', '#FF33CC'], SCC: ['SCC', 'SCC/Kiểm tra', '#BF9000'], DS: ['ĐS', 'Đồng sơn', '#BF9000'], LD: ['LĐ', 'Làm đẹp', '#000'], K: ['K', 'Khác', '#C00000'] };
+/* xe Đồng sơn nằm ở bảng Tiến độ đồng sơn; xe Đồng sơn cũ còn nằm trong khoang GJ thì vẫn ở bảng Sửa chữa chung cho tới khi xong */
+const laDS = x => x.cv === 'DS' && !x.k;
+/* công đoạn, tổ, khoang Đồng sơn lấy theo TMSS; Quản trị sửa ở mục Cài đặt Đồng sơn. cd trống = khoang đa năng */
+const CDOAN = { dong: ['Đồng', '#000000'], nen: ['Nền', '#2ADF36'], son: ['Sơn', '#1E76C2'], lap: ['Lắp ráp', '#EDE60C'], pat: ['Pat', '#DD5427'] };
+const DS_GOC = { ktv: [],
+  to: [['Tổ Body1', 'dong'], ['Tổ Body2', 'dong'], ['Đồng 2', 'dong'], ['Đồng 1', 'dong'], ['Nhóm Body', 'dong'], ['Sơn 2 (nặng) NỀN', 'nen'], ['Sơn nhanh (NỀN)', 'nen'], ['Sơn 2 (nặng)', 'son'], ['Sơn nhanh', 'son'], ['Nhóm Paint1', 'son'], ['Nhóm Paint2', 'son'], ['Tổ lắp ráp 1', 'lap'], ['Tổ lắp ráp 2', 'lap'], ['Nhóm đánh bóng', 'pat']].map(([ma, cd]) => ({ ma, cd })),
+  khoang: [['Sơn nặng 3 (SƠN)', 'son'], ['Sơn nhanh 4 (SƠN)', 'son'], ['Pat2', 'pat'], ['Pat3', 'pat'], ['TBS2', 'pat'], ...['Đồng 1', 'Đồng 2', 'Đồng 3', 'Đồng 4', 'Đồng 5', 'Pat1', 'Sơn nặng 1 (NỀN)', 'Sơn nặng 2 (NỀN)', 'Sơn nhanh 1 (NỀN)', 'Sơn nhanh 2 (NỀN)', 'Sơn nhanh 3 (NỀN)', 'TBS1'].map(m => [m, ''])].map(([ma, cd]) => ({ ma, cd })) };
+const dsCD = CD => ({ ...DS_GOC, ...(CD && CD.ds) });
 function bao(m, loi) { document.querySelectorAll('.bao').forEach(e => e.remove()); const d = document.createElement('div'); d.className = 'bao' + (loi ? ' loi' : ''); d.setAttribute('role', 'status'); d.textContent = m; document.body.append(d); setTimeout(() => d.remove(), loi ? 6000 : 2800); }
 const lam = async (f, ok) => { try { const r = await f(); if (ok) bao(ok); return r === undefined ? true : r; } catch (e) { console.warn(e); bao(L.loi(e), true); return false; } };
 function hop(tieude, html, rong) { dongHop(); const n = document.createElement('div'); n.className = 'mnen'; n.innerHTML = `<div class="mhop" role="dialog" style="${rong ? 'width:min(' + rong + 'px,100%)' : ''}"><header><span>${esc(tieude)}</span><button aria-label="Đóng">×</button></header><div class="th">${html}</div></div>`; document.body.append(n); n.querySelector('header button').onclick = dongHop; n.onmousedown = e => { if (e.target === n) dongHop(); }; return n; }
+/* hộp chọn vài dòng hoặc tất cả để xóa. dong = [[id, [ô…]]…]; xoa(ids) trả false nếu lỗi */
+function chonXoa(tieude, dau, dong, dv, tin, xoa) {
+  const n = hop(tieude, `<p style="margin:0 0 8px">${tin}</p><div style="max-height:52vh;overflow:auto;border:1px solid var(--line)"><table class="t"><tr><th><input type="checkbox" id="xTat" aria-label="Chọn tất cả" ${dong.length ? '' : 'disabled'}></th>${dau.map(d => `<th>${d}</th>`).join('')}</tr>${dong.map(([id, o]) => `<tr><td><input type="checkbox" class="xCh" value="${esc(id)}"></td>${o.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${dau.length + 1}">Không có gì để xóa.</td></tr>`}</table></div><div class="nut" style="margin-top:12px"><button type="button" class="b" id="xBo">Đóng</button><button type="button" class="b rd" id="xOk" disabled></button></div>`, 820);
+  const o = [...n.querySelectorAll('.xCh')], nut = n.querySelector('#xOk'), tat = n.querySelector('#xTat'), chon = () => o.filter(c => c.checked).map(c => c.value);
+  const ve = () => { const k = chon().length; nut.disabled = !k; delete nut.dataset.c; nut.className = 'b rd'; nut.style.cssText = ''; nut.textContent = k === o.length && k ? `Xóa tất cả ${k} ${dv}` : `Xóa ${k} ${dv}`; tat.checked = !!k && k === o.length; tat.indeterminate = !!k && k < o.length; };
+  tat.onchange = () => { o.forEach(c => c.checked = tat.checked); ve(); }; o.forEach(c => c.onchange = ve); n.querySelector('#xBo').onclick = dongHop;
+  n.querySelectorAll('tr').forEach(r => r.onclick = e => { const c = r.querySelector('.xCh'); if (c && e.target !== c) { c.checked = !c.checked; ve(); } });
+  nut.onclick = async () => { const a = chon(); if (!nut.dataset.c) { nut.dataset.c = 1; nut.style.cssText = 'background:#C62828;color:#fff'; nut.textContent = `Bấm lần nữa để xóa ${a.length} ${dv}, không lấy lại được`; return; } nut.disabled = true; if (await xoa(a) !== false) dongHop(); else ve(); };
+  ve(); return n;
+}
+const ghiNhieu = async u => { const k = Object.keys(u); for (let i = 0; i < k.length; i += 300) await L.up(Object.fromEntries(k.slice(i, i + 300).map(x => [x, u[x]]))); };
+/* Quản trị xóa chip khỏi 1 bảng tiến độ; xe, báo giá, khách hẹn trên Dashboard giữ nguyên */
+const xoaChip = ids => lam(() => ghiNhieu(Object.assign({}, ...ids.map(id => ({ ['tiendo/' + id]: null, [`xe/${id}/td`]: null })))), `Đã xóa ${ids.length} chip khỏi bảng tiến độ`);
 function dongHop() { document.querySelectorAll('.mnen').forEach(e => e.remove()); }
 /* mỗi CVDV chỉ tiếp 1 xe: xe khác cùng bàn đang tiếp quay về hàng chờ tiếp, báo giá đang làm vẫn giữ */
 function veCho(XE, ban, id) { const a = Object.entries(XE).filter(([i, x]) => i !== id && x.tt === 'dangtiep' && x.ban === ban); return { u: Object.fromEntries(a.map(([i]) => [`xe/${i}/tt`, 'cho'])), tin: a.length ? `. Xe ${a.map(e => e[1].bs).join(', ')} về hàng chờ tiếp` : '' }; }
@@ -47,9 +68,9 @@ const tuGio = v => new Date(v).getTime();
 /* m = {k, bd, ban, khoa:true nếu khóa ô CVDV, bang:true nếu mở từ bảng tiến độ} */
 function moHen(CD, m = {}) {
   const d = m.bd || (() => { const x = new Date(L.now() + 36e5); x.setMinutes(0, 0, 0); return x.getTime(); })();
-  const f = hop('Tạo hẹn', `<form><div class="f"><label>Biển số *</label><input class="i" name="bs" required autocomplete="off"><label>Khách hàng</label><input class="i" name="kh"><label>Số điện thoại</label><input class="i" name="sdt" inputmode="tel"><label>Loại CV</label>${chonCV('BD')}<label>Giờ hẹn KH tới *</label><input class="i" type="datetime-local" name="g" required value="${isoDT(d)}"><label>CVDV</label>${chonBan(CD, m.ban)}${m.bang ? `<label>Khoang</label>${chonKhoang(CD, m.k)}<label>Bắt đầu</label><input class="i" type="datetime-local" name="bd" required value="${isoDT(d)}"><label>Kết thúc</label><input class="i" type="datetime-local" name="kt" required value="${isoDT(d + 36e5)}">` : ''}</div><div class="nut"><button class="b do">Lưu hẹn</button></div></form>`).querySelector('form');
+  const f = hop('Tạo hẹn', `<form><div class="f"><label>Biển số *</label><input class="i" name="bs" required autocomplete="off"><label>Khách hàng</label><input class="i" name="kh"><label>Số điện thoại</label><input class="i" name="sdt" inputmode="tel"><label>Loại CV</label>${chonCV(m.cv || 'BD')}<label>Giờ hẹn KH tới *</label><input class="i" type="datetime-local" name="g" required value="${isoDT(d)}"><label>CVDV</label>${chonBan(CD, m.ban)}${m.bang ? `<label>Khoang</label>${chonKhoang(CD, m.k)}<label>Bắt đầu</label><input class="i" type="datetime-local" name="bd" required value="${isoDT(d)}"><label>Kết thúc</label><input class="i" type="datetime-local" name="kt" required value="${isoDT(d + 36e5)}">` : ''}</div><div class="nut"><button class="b do">Lưu hẹn</button></div></form>`).querySelector('form');
   if (m.khoa) f.ban.disabled = true; goiYBien(f.bs); f.bs.focus();
-  f.onsubmit = async e => { e.preventDefault(); const nut = f.querySelector('button.do'), t = tuGio(f.g.value), bs = bien(f.bs.value), ban = +f.ban.value || null, k = m.bang && f.k.value || null, bd = k ? tuGio(f.bd.value) : null, kt = k ? tuGio(f.kt.value) : null;
+  f.onsubmit = async e => { e.preventDefault(); const nut = f.querySelector('button.do'), t = tuGio(f.g.value), bs = bien(f.bs.value), ban = +f.ban.value || null, k = m.bang && f.cv.value !== 'DS' && f.k.value || null, /* hẹn Đồng sơn xếp ở bảng Tiến độ đồng sơn */ bd = k ? tuGio(f.bd.value) : null, kt = k ? tuGio(f.kt.value) : null;
     if (!bs) return bao('Nhập biển số.', true); if (k && !(kt > bd)) return bao('Giờ kết thúc phải sau giờ bắt đầu.', true); if (k && m.trung && m.trung(k, bd, kt)) return; nut.disabled = true;
     if (await lam(async () => { const sh = await L.soLenh('H'), id = L.id();
       await L.up({ ['xe/' + id]: { bs, kh: f.kh.value.trim(), sdt: f.sdt.value.trim(), cv: f.cv.value, so: '', sh, td: true, tt: 'hen', hen: true, giohen: t, ngay: L.ngayKey(t), ban },

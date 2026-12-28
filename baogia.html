@@ -2696,7 +2696,7 @@ var qrcode = function() {
 }));
 
 </script>
-<script src="js/man.js?v=20261228050425"></script><script src="js/jszip.js?v=20261228050425"></script><script src="js/docx-preview.js?v=20261228050425"></script><script src="js/mau-word.js?v=20261228050425"></script><script src="js/mau-goc.js?v=20261228050425"></script><script src="js/pt.js?v=20261228050425"></script><script src="js/mau-pt.js?v=20261228050425"></script>
+<script src="js/man.js?v=20261228054531"></script><script src="js/jszip.js?v=20261228054531"></script><script src="js/docx-preview.js?v=20261228054531"></script><script src="js/mau-word.js?v=20261228054531"></script><script src="js/mau-goc.js?v=20261228054531"></script><script src="js/pt.js?v=20261228054531"></script><script src="js/mau-pt.js?v=20261228054531"></script>
 <script>
 async function CHINH(DATA){
 const KH={c:[],v:[],r:[],pt:{},pn:DATA.pn||{},meta:DATA.kh||{ro:0,ptro:0}};
@@ -3225,7 +3225,7 @@ let luot=0;async function moXe(id){const n=++luot;if(ngheTD){ngheTD();ngheTD=nul
   if(o){const p=JSON.parse(o.j);S=p.S;uid=p.uid||1;S.f.tgToi=toi;if(x.ro)S.f.soPhieu=x.ro;hienS();}
   else{S=blank();uid=1;Object.assign(S.f,{bienSo:x.bs,tenKH:x.kh||'',dienThoai:x.sdt||'',tgToi:toi});hienS();traBien();}
   /* Dự kiến bắt đầu / kết thúc = giờ của chip do Điều phối xếp, khác với KH tới và Dự kiến g/x */
-  ngheTD=L.on('tiendo/'+id,null,c=>{if(XEID!==id)return;const f=t=>t?fDT(new Date(t)):'',a=f(c&&c.k&&(c.bdtt||c.bd)),z=f(c&&c.k&&(c.kttt||c.kt));if(S.f.dkBD===a&&S.f.dkKT===z)return;S.f.dkBD=$('dkBD').value=a;S.f.dkKT=$('dkKT').value=z;save();});
+  ngheTD=L.on('tiendo/'+id,null,c=>{if(XEID!==id)return;const f=t=>t?fDT(new Date(t)):'',a=f(c&&(c.k||c.cd)&&(c.bdtt||c.bd)),z=f(c&&(c.k||c.cd)&&(c.kttt||c.kt));if(S.f.dkBD===a&&S.f.dkKT===z)return;S.f.dkBD=$('dkBD').value=a;S.f.dkKT=$('dkKT').value=z;save();});
   ngheXPT=L.on('xuatpt/'+id,null,v=>{if(XEID!==id)return;XPT=v;vePT();},()=>{});
   veXe();}
 /* CVDV in phiếu kiểm tra xe khi chưa gắn xe: tự thêm xe vào Dashboard, giờ KH tới = lúc bấm, trạng thái Đang tiếp nhận. Trả false = không in */
@@ -3300,7 +3300,7 @@ async function inW(m,D,ten){const h=$('mauW'),r=h.shadowRoot||h.attachShadow({mo
 async function inBG(){if(!await inWord('bg-'+duoi(),nPlate(S.f.bienSo)+'_'+S.f.soPhieu+'_BaoGia'))window.print();}
 let CDban=[];L.on('caidat/ban',null,v=>CDban=v||[]);
 $('chonXe').onchange=()=>{const id=$('chonXe').value;return dangCho(id)?tiepNhan(id):moXe(id);};
-$('xeTD').onclick=()=>L.mo('tiendo');
+$('xeTD').onclick=()=>{const c=TD[XEID];L.mo(c&&laDS(c)||!c&&laBP()&&(XE[XEID]||{}).cv==='DS'?'dongson':'tiendo');};
 $('xeDung').onclick=()=>dangCho(XEID)?tiepNhan(XEID):lam(()=>L.up({[`xe/${XEID}/tt`]:'dungtiep'}),'Đã dừng tiếp nhận');
 $('xeXong').onclick=async()=>{
   if(!XEID)return bao('Bấm "In phiếu kiểm tra xe" để tiếp nhận xe, hoặc chọn xe ở ô "Công việc dang dở", rồi mới in lệnh sửa chữa.',true);
@@ -3313,7 +3313,7 @@ $('xeXong').onclick=async()=>{
   $('xeXong').disabled=true;
   try{
     const c=await L.get('tiendo/'+id),ro=await capS(),u={},nd=jobs.map(j=>j.name).join('; ').slice(0,300);
-    const v=c&&c.tt==='xong'?{}:{gx:gx.getTime(),nd,kc:S.ck.khCho||null};
+    const v=c&&c.tt==='xong'?{}:{gx:gx.getTime(),nd,kc:S.ck.khCho||null,rx:S.ck.ruaXe||null};
     if(x.tt!=='xong'||!c||c.tt==='hen'){
       const san=c&&c.tt==='hen'&&c.k; // hẹn đã được xếp khoang thì giữ nguyên chỗ
       Object.assign(v,{bs,cv:c&&c.cvdp?c.cv:x.cv,so:x.so||null,cvdv:L.me.vaitro==='cvdv'?L.me.ten:(S.f.cvdv||''),ban:x.ban||null,hen:x.hen||null,tt:san?'kehoach':'cho',mo:1,toi:x.vao,ro,den:null});
