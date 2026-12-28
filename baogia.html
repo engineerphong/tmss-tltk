@@ -2696,7 +2696,7 @@ var qrcode = function() {
 }));
 
 </script>
-<script src="js/man.js?v=20261228071300"></script><script src="js/jszip.js?v=20261228071300"></script><script src="js/docx-preview.js?v=20261228071300"></script><script src="js/mau-word.js?v=20261228071300"></script><script src="js/mau-goc.js?v=20261228071300"></script><script src="js/pt.js?v=20261228071300"></script><script src="js/mau-pt.js?v=20261228071300"></script>
+<script src="js/man.js?v=20261228091628"></script><script src="js/jszip.js?v=20261228091628"></script><script src="js/docx-preview.js?v=20261228091628"></script><script src="js/mau-word.js?v=20261228091628"></script><script src="js/mau-goc.js?v=20261228091628"></script><script src="js/pt.js?v=20261228091628"></script><script src="js/mau-pt.js?v=20261228091628"></script>
 <script>
 async function CHINH(DATA){
 const KH={c:[],v:[],r:[],pt:{},pn:DATA.pn||{},meta:DATA.kh||{ro:0,ptro:0}};
@@ -3195,7 +3195,7 @@ function hienS(){for(const k in TOI)if(!S.f[k])S.f[k]=TOI[k];const g=!!XEID;['tg
 async function luuXe(id){if(!id||id!==XEID)return;clearTimeout(hoanLuu);hoanLuu=null;try{await L.up({['baogia/'+id]:goiBG(S)});}catch(e){bao('Chưa lưu được báo giá. '+L.loi(e),true);}}
 /* trạng thái xe ở ô chọn xe: trước lệnh lấy từ Dashboard, sau lệnh lấy từ chip trên bảng tiến độ */
 const NHOM=['Đang tiếp','Chờ tiếp','Tiếp nhận xong, chưa in lệnh','Đã chuyển Điều phối','Chờ sửa chữa','Đang sửa chữa','Dừng công việc','Chờ giao xe'];
-let TD={},tdMo=null,tdXong=null,XECU={},XENAY={};
+let TD={},tdMo=null,tdXong=null,XECU={},XENAY={},MOLAI={}; // MOLAI: xe ngày trước đã in LXPT / LSC mà không còn chip, mở lại bằng biển số
 function nhom(id,x){
   if(x.tt==='dangtiep')return NHOM[0];if(['cho','dungtiep'].includes(x.tt))return x.vao?NHOM[1]:null;if(x.tt!=='xong')return null;
   if(!tdMo||!tdXong)return NHOM[3];const c=TD[id];if(!c||c.tt==='hen')return NHOM[2];
@@ -3204,7 +3204,7 @@ const daIn=id=>{const x=XE[id]||{},c=TD[id];return x.tt==='xong'&&(!tdMo||!tdXon
 /* xe ở lại qua ngày không còn trong danh sách hôm nay: lấy theo chip trên bảng tiến độ */
 async function gomXe(){TD={...tdXong,...tdMo};
   for(const [id,c] of Object.entries(TD))if(c.tt!=='hen'&&!c.ra&&!XENAY[id]&&!XECU[id]&&(L.me.vaitro==='master'||c.ban===L.me.ban)){XECU[id]={};L.get('xe/'+id).then(x=>{if(x)XECU[id]=x;gomXe();}).catch(()=>{delete XECU[id];});}
-  XE={...Object.fromEntries(Object.entries(XECU).filter(([id,x])=>x.bs&&TD[id]&&!TD[id].ra)),...XENAY};veXe();}
+  XE={...Object.fromEntries(Object.entries(XECU).filter(([id,x])=>x.bs&&(TD[id]?!TD[id].ra:MOLAI[id]&&!['ra','huy'].includes(x.tt)))),...XENAY};veXe();}
 /* tiếp nhận 1 xe từ ô chọn xe; xe đang tiếp dở quay về hàng chờ */
 async function tiepNhan(id){const x=XE[id];if(!x)return false;if(!x.ban){bao('Xe chưa phân CVDV. Phân ở Dashboard lễ tân trước.',true);veXe();return false;}
   if(XEID&&hoanLuu)await luuXe(XEID);const c=veCho(XE,x.ban,id);
@@ -3234,12 +3234,13 @@ async function tiepXe(){
   const bs=nPlate(S.f.bienSo),me=L.me,nay=L.ngayKey();
   if(!bs){bao('Chưa có biển số nên xe chưa được tiếp nhận.',true);return true;}
   try{
-    const o=Object.entries(await L.get('xe',{by:'bs',eq:bs})||{}).filter(([,x])=>x.ngay===nay&&!['ra','huy'].includes(x.tt)),toi=o.filter(([,x])=>!x.ban||x.ban===me.ban),khac=o.find(([,x])=>x.ban&&x.ban!==me.ban);
+    const o=Object.entries(await L.get('xe',{by:'bs',eq:bs})||{}).filter(([,x])=>(x.ngay===nay||x.lx||x.lsc)&&!['ra','huy'].includes(x.tt)),toi=o.filter(([,x])=>!x.ban||x.ban===me.ban),khac=o.find(([,x])=>x.ban&&x.ban!==me.ban);
     const ten=x=>'CVDV '+(CDban[x.ban-1]||x.ban),c=toi.find(([,x])=>x.tt!=='hen')||(khac&&khac[1].tt!=='hen'?null:toi[0]);
     if(!c&&khac&&khac[1].tt!=='hen'){bao(`Xe này đang do ${ten(khac[1])} tiếp nên không chuyển sang bạn. Phiếu vẫn in được.`,true);return true;}
     const id=c?c[0]:L.id(),x=c?c[1]:{},den=x.vao&&x.tt!=='hen',u={};
     if(c&&await L.get('baogia/'+id).catch(()=>null)){ // xe đã có báo giá: mở lại, không ghi đè
       if(coViec()&&!archiveCurrent())return false;
+      if(x.ngay!==nay){MOLAI[id]=1;XECU[id]=x;}
       if(['cho','dungtiep'].includes(x.tt)){XE[id]=x;if(!await tiepNhan(id))return false;}else await moXe(id);
       bao('Xe đã được tiếp trước đó, đã mở lại báo giá của xe. Bấm in lần nữa.');return false;}
     let tin='';if(x.tt!=='xong'){
@@ -3321,8 +3322,8 @@ $('xeXong').onclick=async()=>{
       u[`xe/${id}/tt`]='xong';u[`xe/${id}/xongluc`]=x.xongluc||L.TS;
     }
     for(const k in v)u[`tiendo/${id}/${k}`]=v[k];
-    u[`xe/${id}/bs`]=bs;u[`xe/${id}/ro`]=ro;
-    await L.up(u);x.ro=ro;S.f.soPhieu=ro;hienS();await luuXe(id);
+    u[`xe/${id}/bs`]=bs;u[`xe/${id}/ro`]=ro;u[`xe/${id}/lsc`]=x.lsc||L.TS;
+    await L.up(u);x.ro=ro;if(XECU[id])Object.assign(XECU[id],{tt:'xong',ro});S.f.soPhieu=ro;hienS();await luuXe(id);
     bao(v.tt===undefined?`In lại ${ro}`+(v.gx?', đã báo Dự kiến g/x mới cho Điều phối':''):`${bs} · RO ${ro} đã chuyển Điều phối`);
     await inWord('lsc-'+duoi(),bs+'_'+ro+'_LenhSuaChua')||await inMau(mauLSC(),bs+'_'+ro+'_LenhSuaChua');
   }catch(e){bao(L.loi(e),true);}
@@ -3366,7 +3367,7 @@ nutIn('btnXPT',async()=>{
     const yc={ro,bs:nPlate(S.f.bienSo)||x.bs,kh:S.f.tenKH||'',dc:S.f.diaChi||'',model:S.model||'',cvdv:S.f.cvdv||L.me.ten,yeucau:S.f.yeuCau||'',lan:((cu&&cu.yc&&cu.yc.lan)||0)+1,
       d:S2.parts.filter(p=>p.lx).map(p=>({ma:p.code||'',ten:p.name||'',dv:p.unit||'',sl:PT.r3(qtyOf(p)),gia:+p.price||0,thue:taxOf(p)}))};
     const moi={yc,xuat:cu&&cu.xuat},am=PT.tinh(moi).filter(r=>r.can<0);if(am.length)return bao('Số lượng trừ lại nhiều hơn số đã yêu cầu: '+am.map(r=>r.ma||r.ten).join(', '),true);
-    try{await L.up({[`xuatpt/${id}/yc`]:yc,[`xuatpt/${id}/t`]:L.TS,[`xuatpt/${id}/khop`]:PT.khop(moi),[`xuatpt/${id}/v`]:((cu&&cu.v)||0)+1,['baogia/'+id]:goiBG(S2)});}
+    try{await L.up({[`xuatpt/${id}/yc`]:yc,[`xuatpt/${id}/t`]:L.TS,[`xuatpt/${id}/khop`]:PT.khop(moi),[`xuatpt/${id}/v`]:((cu&&cu.v)||0)+1,[`xe/${id}/lx`]:1,['baogia/'+id]:goiBG(S2)});}
     catch(e){return bao('Chưa gửi được sang kho, bấm Xuất P.Tùng lại. '+L.loi(e),true);}
     if(XEID!==id)return;S.parts=S.parts.map(p=>khoaMoi.get(p.id)||p);render();bao(`Đã gửi ${khoaMoi.size} dòng phụ tùng sang kho · RO ${ro}`);
   }

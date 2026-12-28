@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiến độ đồng sơn</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"><link rel="stylesheet" href="css/chung.css?v=20261228071300">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"><link rel="stylesheet" href="css/chung.css?v=20261228091628">
 <style>
 body{display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;background:#fff;overflow:hidden}
 svg.g{width:14px;height:14px;fill:currentColor;flex:none;vertical-align:-2px}
@@ -43,7 +43,7 @@ svg.g{width:14px;height:14px;fill:currentColor;flex:none;vertical-align:-2px}
 <div id="than"><div class="cot" id="trai"><h3 id="nCho"></h3><div class="ds" id="cho"></div><h3 id="nTH"></h3><div class="ds" id="th"></div><h3 id="nDung"></h3><div class="ds" id="dung"></div></div>
 <div id="giua"><div id="luoi"></div></div>
 <div class="cot" id="phai"><h3 id="nGiao"></h3><div class="ds" id="giao"></div><h3 id="nCham"></h3><div class="ds" id="cham"></div></div></div><div id="tip"></div><div id="bong"></div>
-<script src="js/man.js?v=20261228071300"></script>
+<script src="js/man.js?v=20261228091628"></script>
 <script>
 const VT=L.me.vaitro,SX=VT==='dieuphoi'||VT==='master',HL=VT==='hotline'||VT==='master',CV=VT==='cvdv';
 const duoc=x=>x.tt!=='xong'&&(SX||HL&&x.tt==='hen'||CV&&x.ban===L.me.ban);
@@ -221,7 +221,7 @@ $('#zoom').oninput=()=>{const c=$('#giua'),lw=+$('#luoi').dataset.lw,t=(c.scroll
 let hx,tuX;function ngheXong(){const tu=Math.min(ngs[0],homnay-30*864e5);if(tuX<=tu)return;tuX=tu;if(hx)hx();hx=L.on('tiendo',{by:'kttt',tu},v=>{XG=v||{};ve();},e=>bao(L.loi(e),true));}
 $('#ht').onchange=ve;$('#tu').onchange=$('#den').onchange=()=>{tinhNgay();ngheXong();ve();};
 $('#them').onclick=()=>moHen(CD,{cv:'DS'});
-$('#xoaTD').onclick=()=>chonXoa('Xóa tiến độ đồng sơn',['Biển số','Công đoạn','Trạng thái','CVDV','Số RO / phiếu hẹn'],tren().sort((a,b)=>(daLam(a[1])?0:1)-(daLam(b[1])?0:1)).map(([id,x])=>[id,[x.bs,cs(x).map(s=>tenCD(s.key)).join(', '),tenTT(x)==='LSC'?'Xe chờ':tenTT(x),x.cvdv||'',x.ro||x.sh||'']]),'xe','Danh sách là các xe đang có trên bảng này, kể cả Xe chờ (tick "Hiển thị xe hoàn thành" trước nếu muốn xóa cả xe đã xong). Chỉ xóa chip tiến độ: xe, khách hẹn trên Dashboard và báo giá vẫn còn. Muốn xe hiện lại, CVDV in lại lệnh sửa chữa.',xoaChip);
+$('#xoaTD').onclick=()=>chonXoa('Xóa tiến độ đồng sơn',['Biển số','Công đoạn','Trạng thái','CVDV','Số RO / phiếu hẹn'],tren().sort((a,b)=>(daLam(a[1])?0:1)-(daLam(b[1])?0:1)).map(([id,x])=>[id,[x.bs,cs(x).map(s=>tenCD(s.key)).join(', '),tenTT(x)==='LSC'?'Xe chờ':tenTT(x),x.cvdv||'',x.ro||x.sh||'']]),'xe','Danh sách là các xe đang có trên bảng này, kể cả Xe chờ (tick "Hiển thị xe hoàn thành" trước nếu muốn xóa cả xe đã xong). Xóa chip hẹn thì hẹn ở Dashboard lễ tân cũng mất. Xe đã vào xưởng thì chỉ mất chip, xe và báo giá vẫn còn; muốn xe hiện lại, CVDV in lại lệnh sửa chữa.',xoaChip);
 L.on('caidat',null,v=>{CD={ban:[],khoang:[],...v};DM=dsCD(CD);ve();});
 L.on('tiendo',{by:'mo',eq:1},v=>{MO=v||{};ve();},e=>bao(L.loi(e),true));
 ngheXong();addEventListener('resize',ve);setInterval(ve,30000);
