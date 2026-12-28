@@ -2696,7 +2696,7 @@ var qrcode = function() {
 }));
 
 </script>
-<script src="js/man.js?v=20261228093921"></script><script src="js/jszip.js?v=20261228093921"></script><script src="js/docx-preview.js?v=20261228093921"></script><script src="js/mau-word.js?v=20261228093921"></script><script src="js/mau-goc.js?v=20261228093921"></script><script src="js/pt.js?v=20261228093921"></script><script src="js/mau-pt.js?v=20261228093921"></script>
+<script src="js/man.js?v=20261228095439"></script><script src="js/jszip.js?v=20261228095439"></script><script src="js/docx-preview.js?v=20261228095439"></script><script src="js/mau-word.js?v=20261228095439"></script><script src="js/mau-goc.js?v=20261228095439"></script><script src="js/pt.js?v=20261228095439"></script><script src="js/mau-pt.js?v=20261228095439"></script>
 <script>
 async function CHINH(DATA){
 const KH={c:[],v:[],r:[],pt:{},pn:DATA.pn||{},meta:DATA.kh||{ro:0,ptro:0}};
@@ -3208,8 +3208,24 @@ async function gomXe(){TD={...tdXong,...tdMo};
 /* tiếp nhận 1 xe từ ô chọn xe; xe đang tiếp dở quay về hàng chờ */
 async function tiepNhan(id){const x=XE[id];if(!x)return false;if(!x.ban){bao('Xe chưa phân CVDV. Phân ở Dashboard lễ tân trước.',true);veXe();return false;}
   if(XEID&&hoanLuu)await luuXe(XEID);const c=veCho(XE,x.ban,id);
-  if(!await lam(()=>L.up({...c.u,[`xe/${id}/tt`]:'dangtiep',[`xe/${id}/tiepluc`]:x.tiepluc||L.TS,[`xe/${id}/tiepboi`]:L.me.ten}),'Đang tiếp nhận '+x.bs+c.tin)){veXe();return false;}
-  if(XEID!==id)await moXe(id);return true;}
+  const u={...c.u,[`xe/${id}/tt`]:'dangtiep',[`xe/${id}/tiepluc`]:!x.xoatd&&x.tiepluc||L.TS,[`xe/${id}/tiepboi`]:L.me.ten};
+  if(x.xoatd)Object.assign(u,{[`xe/${id}/vao`]:L.TS,[`xe/${id}/xoatd`]:null}); // đã bị Xóa tiến độ: tính như xe vừa vào
+  if(x.ngay!==L.ngayKey())u[`xe/${id}/ngay`]=L.ngayKey(); // xe hôm trước: hiện lại ở Dashboard hôm nay
+  if(!await lam(()=>L.up(u),'Đang tiếp nhận '+x.bs+c.tin)){veXe();return false;}
+  if(XEID!==id)await moXe(id);else{S.f.tgToi=$('tgToi').value=fDT(new Date(XE[id].vao));save();}return true;}
+/* xe đã in lệnh và còn chip trên bảng = đang trong xưởng: in lại phiếu không đổi trạng thái */
+const trongXuong=async(id,x)=>{if(x.tt!=='xong')return false;const t=await L.get(`tiendo/${id}/tt`);return !!t&&t!=='hen';};
+/* Quản trị không có bàn: hỏi xe của CVDV nào. Trả số bàn hoặc 0 */
+const hoiCV=()=>new Promise(r=>{const d=document.createElement('dialog');d.style.cssText='border:0;border-radius:12px;padding:18px;width:min(460px,calc(100vw - 24px));box-shadow:0 12px 40px rgba(0,0,0,.3)';
+  d.innerHTML='<form method="dialog" style="display:grid;gap:8px"><b style="color:var(--navy);font-size:15px">Xe này CVDV nào tiếp nhận?</b>'+CDban.map((t,i)=>t?`<button value="${i+1}" style="padding:10px 14px;text-align:left">${i+1}. ${esc(t)}</button>`:'').join('')+'</form>';
+  d.onclose=()=>{d.remove();r(+d.returnValue||0);};document.body.append(d);d.showModal();});
+/* phiếu đang gắn xe A mà gõ biển số xe khác: giữ bản A trước khi gõ để trả lại nguyên vẹn */
+let GOC=null;$('bienSo').addEventListener('focus',()=>{if(XEID&&(!GOC||GOC.id!==XEID||nPlate(S.f.bienSo)===XE[XEID].bs))GOC={id:XEID,j:JSON.stringify({S,uid})};});
+async function tachXe(){const id=XEID,x=XE[id],bs=S.f.bienSo,o=GOC&&GOC.id===id?JSON.parse(GOC.j):{S:{...JSON.parse(JSON.stringify(S)),f:{...S.f,bienSo:x.bs}},uid},A=o.S,M=blank(),moi=(a,b)=>a.filter(y=>!y.lx&&!b.some(z=>z.id===y.id)),kh=(a,b)=>JSON.stringify(a)!==JSON.stringify(b);
+  for(const k in S.f)if(k==='bienSo'||S.f[k]!==A.f[k]&&k!=='soPhieu')M.f[k]=S.f[k];Object.assign(M.f,TOI);if(kh(S.model,A.model)||M.f.vin)M.model=S.model;
+  M.jobs=moi(S.jobs,A.jobs);M.parts=moi(S.parts,A.parts);if(kh(S.ps,A.ps))M.ps=S.ps;if(S.qc!==A.qc)M.qc=S.qc;const u=uid;
+  clearTimeout(hoanLuu);hoanLuu=null;if(!await lam(()=>L.up({['baogia/'+id]:goiBG(A)})))return false;
+  await moXe('');if(coViec()&&!archiveCurrent())return false;S=M;uid=u;S.f.bienSo=bs;hienS();return true;}
 const dangCho=id=>['cho','dungtiep'].includes((XE[id]||{}).tt);
 const cuaToi=x=>L.me.vaitro==='master'||x.ban===L.me.ban;
 function veXe(){const E=Object.entries(XE).filter(([,x])=>cuaToi(x)),o=(a)=>a.map(([id,x])=>`<option value="${id}">${esc(x.bs)} · ${esc(x.ro||x.so)} · ${esc(x.kh)}</option>`).join('');
@@ -3230,22 +3246,33 @@ let luot=0;async function moXe(id){const n=++luot;if(ngheTD){ngheTD();ngheTD=nul
   veXe();}
 /* CVDV in phiếu kiểm tra xe khi chưa gắn xe: tự thêm xe vào Dashboard, giờ KH tới = lúc bấm, trạng thái Đang tiếp nhận. Trả false = không in */
 async function tiepXe(){
-  if(XEID||L.me.vaitro!=='cvdv')return true;
-  const bs=nPlate(S.f.bienSo),me=L.me,nay=L.ngayKey();
+  const bs=nPlate(S.f.bienSo),QT=L.me.vaitro==='master',me={...L.me},nay=L.ngayKey();
+  if(XEID){const x=XE[XEID];
+    if(bs&&bs!==x.bs){
+      if(confirm(`Phiếu này đang của xe ${x.bs}.
+
+OK: ${bs} là xe khác vừa vào, tiếp nhận xe ${bs}. Báo giá xe ${x.bs} giữ nguyên.
+Hủy: chỉ sửa lại biển số của xe ${x.bs}.`)){if(!await tachXe())return false;return tiepXe();}
+      if(await lam(()=>L.up({[`xe/${XEID}/bs`]:bs})))x.bs=bs;}
+    if(x.tt!=='dangtiep'&&!await trongXuong(XEID,x))await tiepNhan(XEID);
+    return true;}
   if(!bs){bao('Chưa có biển số nên xe chưa được tiếp nhận.',true);return true;}
   try{
-    const o=Object.entries(await L.get('xe',{by:'bs',eq:bs})||{}).filter(([,x])=>(x.ngay===nay||x.lx||x.lsc)&&!['ra','huy'].includes(x.tt)),toi=o.filter(([,x])=>!x.ban||x.ban===me.ban),khac=o.find(([,x])=>x.ban&&x.ban!==me.ban);
+    const o=Object.entries(await L.get('xe',{by:'bs',eq:bs})||{}).filter(([,x])=>(x.ngay===nay||x.lx||x.lsc)&&!['ra','huy'].includes(x.tt)),toi=o.filter(([,x])=>QT||!x.ban||x.ban===me.ban),khac=o.find(([,x])=>x.ban&&x.ban!==me.ban);
     const ten=x=>'CVDV '+(CDban[x.ban-1]||x.ban),c=toi.find(([,x])=>x.tt!=='hen')||(khac&&khac[1].tt!=='hen'?null:toi[0]);
     if(!c&&khac&&khac[1].tt!=='hen'){bao(`Xe này đang do ${ten(khac[1])} tiếp nên không chuyển sang bạn. Phiếu vẫn in được.`,true);return true;}
-    const id=c?c[0]:L.id(),x=c?c[1]:{},den=x.vao&&x.tt!=='hen',u={};
+    const id=c?c[0]:L.id(),x=c?c[1]:{},den=x.vao&&x.tt!=='hen'&&!x.xoatd,u={},xuong=!!c&&await trongXuong(id,x);
+    if(QT&&!xuong){me.ban=x.ban||await hoiCV();if(!me.ban){bao('Chưa chọn CVDV nên xe chưa được tiếp nhận.',true);return true;}me.ten=CDban[me.ban-1]||'';if(!S.f.cvdv)S.f.cvdv=$('cvdv').value=me.ten;
+      if(c&&!x.ban){await L.up({[`xe/${id}/ban`]:me.ban});x.ban=me.ban;}}
     if(c&&await L.get('baogia/'+id).catch(()=>null)){ // xe đã có báo giá: mở lại, không ghi đè
       if(coViec()&&!archiveCurrent())return false;
       if(x.ngay!==nay){MOLAI[id]=1;XECU[id]=x;}
-      if(['cho','dungtiep'].includes(x.tt)){XE[id]=x;if(!await tiepNhan(id))return false;}else await moXe(id);
+      if(x.tt!=='dangtiep'&&!xuong){XE[id]=x;if(!await tiepNhan(id))return false;}else await moXe(id);
       bao('Xe đã được tiếp trước đó, đã mở lại báo giá của xe. Bấm in lần nữa.');return false;}
-    let tin='';if(x.tt!=='xong'){
+    let tin='';if(!xuong){
       const h=veCho(XE,me.ban,id);Object.assign(u,h.u);tin=h.tin;
-      const cv=x.cv||(laBP()?'DS':'BD'),v={tt:'dangtiep',ban:me.ban,tiepluc:x.tiepluc||L.TS,tiepboi:me.ten};
+      const cv=x.cv||(laBP()?'DS':'BD'),v={tt:'dangtiep',ban:me.ban,tiepluc:!x.xoatd&&x.tiepluc||L.TS,tiepboi:L.me.ten};
+      if(x.xoatd)v.xoatd=null;if(c&&x.ngay!==nay)v.ngay=nay;
       if(!x.so)v.so=LOAI[cv][0]+String(await L.tang(`dem/${nay}/${cv}`)).padStart(3,'0');
       if(!den)v.vao=L.TS;
       if(!c)Object.assign(v,{bs,cv,ngay:nay,kh:S.f.tenKH||'',sdt:S.f.dienThoai||''});

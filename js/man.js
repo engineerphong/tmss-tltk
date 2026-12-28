@@ -41,6 +41,7 @@ const xoaTienDo = ids => lam(async () => { const xe = await docNhieu(ids, id => 
   for (const id of ids) { const x = xe[id]; u['tiendo/' + id] = null; if (!x) continue;
     if (x.tt === 'hen') { u['xe/' + id] = null; h++; continue; }
     if (x.td) u[`xe/${id}/td`] = null;
+    if (!['ra', 'huy'].includes(x.tt)) u[`xe/${id}/xoatd`] = 1; // CVDV bấm In phiếu kiểm tra xe lại thì tính như xe vừa vào
     if (td[id] && td[id] !== 'hen' && !x.lsc && x.tt === 'xong') u[`xe/${id}/lsc`] = L.TS; // chip mất vẫn nhớ xe đã in LSC
     if (CON.includes(x.tt)) { u[`xe/${id}/tt`] = 'xong'; u[`xe/${id}/xongluc`] = L.TS; } }
   await ghiNhieu(u); bao(`Đã xóa tiến độ ${ids.length} xe` + (h ? `, trong đó ${h} hẹn` : '')); });
