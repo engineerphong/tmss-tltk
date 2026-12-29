@@ -252,6 +252,13 @@ input.khoa{background:#EEF1F6!important;pointer-events:none;border-color:transpa
 #moiHop form{display:grid;gap:10px}#moiTd{color:var(--navy);font-size:15px}
 #moiHop button{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;text-align:left;padding:11px 14px;white-space:normal;height:auto}#moiHop button b{font-size:15px}
 #moiHop .no{color:var(--red);border-color:#FECDCA}
+#gyHop{border:0;border-radius:12px;padding:0;width:min(820px,calc(100vw - 24px));max-height:calc(100vh - 32px);box-shadow:0 12px 40px rgba(0,0,0,.3);font-size:13px}#gyHop::backdrop{background:rgba(11,46,111,.35)}
+#gyHop form{display:flex;flex-direction:column;max-height:calc(100vh - 32px)}#gyHop header{padding:14px 18px 10px;border-bottom:1px solid var(--line);background:#fff}#gyHop h3{margin:0 0 4px;color:var(--navy);font-size:17px;font-weight:700}
+#gyND{overflow:auto;padding:12px 18px;display:grid;gap:10px}#gyHop h4{margin:0;color:var(--navy);font-size:13.5px}#gyHop select{height:34px;font-size:14px;font-weight:700;padding:4px 8px;border:1px solid var(--line);border-radius:6px;max-width:100%}
+#gyHop .gly{color:#475467}#gyHop .hoi{color:#B45309;font-weight:700}#gyHop .no{color:var(--red);font-weight:700}
+#gyHop label.d{display:grid;grid-template-columns:20px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line);cursor:pointer}#gyHop label.d input{width:16px;height:16px;margin:1px 0 0}
+#gyHop footer{display:flex;gap:10px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line)}#gyHop footer button{height:38px;padding:0 20px;font-size:14px;font-weight:700}
+@media print{#gyHop{display:none!important}}
 @media print{.xebar,.bao{display:none!important}}
 </style>
 </head>
@@ -273,6 +280,8 @@ input.khoa{background:#EEF1F6!important;pointer-events:none;border-color:transpa
 </div>
 
 <div id="mauIn"></div><div id="mauW"></div>
+<dialog id="gyHop" aria-labelledby="gyTd"><form method="dialog"><header><h3 id="gyTd">Làm theo báo giá gợi ý?</h3><div id="gyXe"></div></header><div id="gyND"></div>
+<footer><button value="">KHÔNG</button><button value="ok" class="pri" autofocus>CÓ, tạo báo giá</button></footer></form></dialog>
 <dialog id="moiHop" aria-labelledby="moiTd"><form method="dialog"><b id="moiTd">Làm báo giá mới. Báo giá đang làm xử lý thế nào?</b>
 <button value="ok" class="pri" autofocus><b>LƯU</b><span>Lưu vào Báo giá đã lưu, rồi mở phiếu trắng</span></button>
 <button value="no" class="no"><b>KHÔNG LƯU</b><span id="moiNo"></span></button>
@@ -2697,7 +2706,7 @@ var qrcode = function() {
 }));
 
 </script>
-<script src="js/man.js?v=20261229082919"></script><script src="js/jszip.js?v=20261229082919"></script><script src="js/docx-preview.js?v=20261229082919"></script><script src="js/mau-word.js?v=20261229082919"></script><script src="js/mau-goc.js?v=20261229082919"></script><script src="js/pt.js?v=20261229082919"></script><script src="js/mau-pt.js?v=20261229082919"></script>
+<script src="js/man.js?v=20261229154208"></script><script src="js/jszip.js?v=20261229154208"></script><script src="js/docx-preview.js?v=20261229154208"></script><script src="js/mau-word.js?v=20261229154208"></script><script src="js/mau-goc.js?v=20261229154208"></script><script src="js/pt.js?v=20261229154208"></script><script src="js/mau-pt.js?v=20261229154208"></script><script src="js/goi-y.js?v=20261229154208"></script>
 <script>
 async function CHINH(DATA){
 const KH={c:[],v:[],r:[],pt:{},pn:DATA.pn||{},meta:DATA.kh||{ro:0,ptro:0}};
@@ -2925,7 +2934,7 @@ function setModel(v){
   // tra lại toàn bộ công việc theo model mới
   S.parts=S.parts.filter(p=>p.manual);S.parts.forEach(p=>p.src={});
   S.jobs.forEach(j=>{if(j.code)applyJob(j);});
-  render();
+  render();if(gyCho)setTimeout(goiY);
 }
 FIELDS.forEach(f=>{const el=$(f);el.addEventListener('input',()=>{S.f[f]=el.value;if(['tG','tH','tK','ban','bienSo','cvdv','ngay'].includes(f))render();else save();});});
 $('addJob').onclick=()=>{S.jobs.push({id:uid++,code:'',name:'',price:0,disc:'0',note:'',...(laBP()?{n:'than'}:{})});render();const r=$('bJob').rows;r[r.length-1].querySelector('[data-k=code]').focus();};
@@ -3033,7 +3042,7 @@ function fillKH(ids,silent){
 let BIENS=[];L.bien().then(a=>BIENS=a);
 function acKH(q){const p=nPlate(q);if(p.length<3)return [];const a=[],g=[];for(const b of BIENS){const i=b.indexOf(p);if(i>=0)(i?g:a).push(b);}return a.concat(g).slice(0,15).map(b=>({value:b,html:'<b>'+esc(b)+'</b>'}));}
 attachAC($('bienSo'),acKH,it=>{$('bienSo').value=S.f.bienSo=it.value;traBien();});
-async function traBien(){const v=$('bienSo').value,xe=XEID,ids=await napKH(v,'Tra khách hàng');if($('bienSo').value!==v||XEID!==xe)return;if(ids.length)fillKH(ids);else $('khInfo').textContent=v?'Biển số này chưa có trong dữ liệu KPI 2025–2026, nhập tay thông tin KH.':'';}
+async function traBien(){const v=$('bienSo').value,xe=XEID,ids=await napKH(v,'Tra khách hàng');if($('bienSo').value!==v||XEID!==xe)return;if(ids.length)fillKH(ids);else $('khInfo').textContent=v?'Biển số này chưa có trong dữ liệu KPI 2025–2026, nhập tay thông tin KH.':'';goiY();}
 $('bienSo').addEventListener('change',traBien);
 $('vin').addEventListener('change',async()=>{const ids=await napKH($('vin').value,'Tra khách hàng');if(ids.length)fillKH(ids);});
 /* modal */
@@ -3404,6 +3413,46 @@ nutIn('btnXPT',async()=>{
   Object.assign(D.f,{loaiSC:laBP()?'Đồng sơn':'Sửa chữa chung',ngayTao:PT.luc(nay),ngayGiao:(S.f.dkGX||'').slice(0,10),cpT:PT.tien(A),cpS:PT.tien(B),cpV:PT.tien(V),cpE:PT.tien(Math.round(B)+Math.round(V))});
   await inW(MAU_PT.lxpt,D,nPlate(S.f.bienSo)+'_'+ro+'_LXPT_'+PT.maLuc(nay));});
 L.on('pt',null,v=>L.ghepPT(DATA,v),()=>{}); // mã, giá NVPT vừa sửa có hiệu lực ngay khi chọn mã
+/* ---------- gợi ý báo giá: nhập xong biển số + Km thì đối chiếu lịch sử với quy định, hỏi CVDV, CÓ thì tự thêm gói công việc + phụ tùng ---------- */
+var gyCho,gyHoi;
+const gyKm=()=>+String(S.f.soKM||'').replace(/[^0-9]/g,'')||0,gyKhoa=()=>nPlate(S.f.bienSo)+'|'+gyKm();
+const laLexus=()=>/^(JTH|JTJ|2T2|58A)/i.test(S.f.vin||'')||/lexus|\b(RX|LX|GX|ES|LS|NX|IS|UX|LM|GS|RC|SC) ?[0-9]/i.test(MODEL_NAME[S.model]||'');
+const gyGia=ma=>findJob(S.model,ma)?'goi':DATA.P[ma]&&DATA.P[ma][2]?'gia':''; // có gói theo model · chỉ có đơn giá trong Giá vật tư · chưa có giá
+function gyThem(ma,ten){const j={id:uid++,code:ma,name:ten,price:0,disc:'0',note:''},p=DATA.P[ma];applyJob(j);if(!j.name)j.name=ten;if(j.found!=='ok'&&p&&p[2])Object.assign(j,{price:p[2],tax:p[3],found:'ok'});S.jobs.push(j);}
+const gyBan=()=>!!document.querySelector('dialog[open]')||['btnPKX','btnPrint','btnTam','btnXPT','xeXong'].some(i=>$(i).disabled); // đang in, đang tiếp nhận xe hoặc đang hỏi việc khác: chờ xong mới hỏi gợi ý
+async function goiY(){
+  while(gyBan())await new Promise(r=>setTimeout(r,200));
+  const km=gyKm(),k=gyKhoa();gyCho=false;if(!km){gyHoi='';return;}
+  if(nPlate(S.f.bienSo).length<4||laBP()||(XEID&&daIn(XEID))||gyHoi===k||$('gyHop').open)return;
+  if(!findRO(S.f.bienSo).length)await napKH(S.f.bienSo,'Gợi ý báo giá');
+  if(gyKhoa()!==k||gyHoi===k)return;if(gyBan())return goiY();
+  if(!S.model){gyCho=true;return bao('Nhập Mã kiểu xe để hệ thống gợi ý báo giá theo Km.');}
+  gyHoi=k;
+  const ls=findRO(S.f.bienSo).map(i=>{const r=KH.r[i];return {d:pDT(r[3]),km:r[7],nd:r[8],pt:(KH.pt[r[0]]||[]).filter(x=>x[1]>0).map(x=>String(x[0]).toUpperCase())};});
+  const q=GoiY.tinh({km,nay:new Date(L.now()),ls,lexus:laLexus(),giaoXe:pDT(S.f.ngayGX),coGoi:ma=>!!findJob(S.model,ma)}),so=GoiY.so,C=GoiY.CAP,b=q.bd;
+  const co=new Set(S.jobs.map(j=>cvKey(j.code))),bdCu=C.some(c=>co.has(c[0])),sp=q.sp.filter(s=>s.q.ma?!co.has(s.q.ma)&&!co.has(s.bi):!S.parts.some(p=>p.key===s.q.pt1));
+  if((!b||bdCu)&&!sp.length)return bao(b?'Báo giá đã có đủ các gói gợi ý theo Km.':`Chưa tới hạn bảo dưỡng. Lần tới ở mốc ${so(q.mocSau*q.B)} km hoặc 6 tháng sau lần trước.`);
+  $('gyXe').innerHTML=`<b>${esc(S.f.bienSo.toUpperCase())}</b> · ${esc(MODEL_NAME[S.model]||'')} ${esc(S.model)} · <b>${so(km)} km</b><br><span class="gly">${q.cuoi?`Bảo dưỡng gần nhất: ${fD(q.cuoi.d)} · ${so(q.cuoi.km)} km · ${C[q.cuoi.cap][1]}`:ls.length?'Có lịch sử vào xưởng nhưng chưa thấy lần bảo dưỡng nào':'Xe chưa có lịch sử trong dữ liệu'}</span>`+(q.kmLui?`<br><span class="no">Km đang nhập thấp hơn lần vào xưởng trước (${so(q.kmLui)} km), kiểm lại số Km.</span>`:'');
+  const thieu=ma=>gyGia(ma)?'':' <span class="no">Chưa có giá cho xe này, phải nhập tay</span>',mien=b&&!laLexus()&&(b.cap===0||[50000,100000].includes(b.moc*q.B));
+  $('gyND').innerHTML=`<h4>Bảo dưỡng định kỳ</h4><div><select id="gyBD" aria-label="Cấp bảo dưỡng"><option value="">${bdCu?'Giữ gói bảo dưỡng đang có':'Không làm bảo dưỡng'}</option>${C.map((c,i)=>`<option value="${i}">${c[0]} · ${c[1]}</option>`).join('')}</select><span id="gyBDgia"></span></div>
+    <div class="gly">${b?esc(b.ly)+(b.hoi?' <span class="hoi">(chưa thấy trong lịch sử, hỏi lại khách)</span>':''):'Chưa tới hạn bảo dưỡng'}. Lần tới: ${C[q.capSau][1].toLowerCase()} ở mốc ${so(q.mocSau*q.B)} km hoặc sau 6 tháng.${mien?' Mốc này khách được miễn phí tiền công, lấy phiếu ở sổ bảo hành.':''}</div>
+    ${q.nghi?`<div class="hoi">Không có dữ liệu về ${C[q.nghi.cap][1].toLowerCase()} mốc ${so(q.nghi.km)} km. Hỏi khách: nếu chưa làm thì chọn ${C[q.nghi.cap][0]}</div>`:''}
+    ${sp.length?'<div><h4 style="margin-bottom:6px">Sản phẩm chuỗi giá trị cần làm</h4>'+sp.map((s,i)=>`<label class="d"><input type="checkbox" data-i="${i}" ${s.chon?'checked':''}><span><b>${esc(s.q.ma||s.q.pt1)}</b> · ${esc(s.q.ten)}${s.q.ma?thieu(s.q.ma):DATA.P[s.q.pt1]?'':' <span class="no">Chưa có giá, phải nhập tay</span>'}<br><span class="gly">${esc(s.ly)}${s.bi?`. Không áp dụng khi đã chọn ${s.bi}`:''}${s.q.ghiChu?'. '+esc(s.q.ghiChu):''}</span>${s.hoi&&!s.bi?' <span class="hoi">Hỏi khách</span>':''}</span></label>`).join('')+'</div>':''}`;
+  const o=ma=>{const i=sp.findIndex(s=>s.q.ma===ma);return i<0?null:$('gyND').querySelector(`[data-i="${i}"]`);},gia=()=>{const v=$('gyBD').value;$('gyBDgia').innerHTML=v===''?'':thieu(C[v][0]);};
+  $('gyBD').value=b&&!bdCu?b.cap:'';$('gyBD').onchange=gia;gia();
+  sp.filter(s=>s.q.thay).forEach(s=>{const a=o(s.q.ma),c=o(s.q.thay);if(a&&c){a.onchange=()=>{c.checked=!a.checked;};c.onchange=()=>{if(c.checked)a.checked=false;};}});
+  const d=$('gyHop');d.returnValue='';d.onclose=()=>{if(d.returnValue!=='ok')return;
+    if(gyKhoa()!==k)return bao('Phiếu trên màn hình đã đổi nên chưa thêm gợi ý. Nhập lại Km để xem lại.',true);
+    const v=$('gyBD').value,chon=sp.filter((s,i)=>$('gyND').querySelector(`[data-i="${i}"]`).checked);
+    S.jobs=S.jobs.filter(j=>j.code||String(j.name||'').trim());
+    if(v!=='')gyThem(...C[v]);chon.filter(s=>s.q.ma).forEach(s=>gyThem(s.q.ma,s.q.ten));
+    for(const s of chon)if(s.q.boPT)S.parts=S.parts.filter(p=>p.lx||p.manual||!s.q.boPT.includes(p.key)); // súc bằng máy thì bỏ chai dung dịch súc nằm trong gói bảo dưỡng
+    for(const s of chon)if(s.q.pt1&&!S.parts.some(p=>p.key===s.q.pt1)){const g=DATA.P[s.q.pt1]||[s.q.pt1,s.q.ten,0,0.08];S.parts.push({id:uid++,manual:true,key:DATA.P[s.q.pt1]?s.q.pt1:null,code:g[0],name:g[1],price:g[2],tax:g[3],unit:g[4]||unitOf(g[1],1),qty:1,disc:'0',note:'',src:{}});}
+    render();const n=S.jobs.filter(j=>!+j.price&&j.found!=='ok').length;bao(`Đã tạo báo giá gợi ý`+(n?`. Còn ${n} công việc chưa có giá, nhập tay.`:''),!!n);};
+  d.showModal();$('gyND').scrollTop=0;}
+/* gõ Km xong bấm thẳng 1 nút: để nút đó nhận cú bấm trước, rồi mới mở pop-up */
+let gyChuot=false;for(const [e,v] of [['pointerdown',true],['pointerup',false],['pointercancel',false]])addEventListener(e,()=>{gyChuot=v;},true);
+$('soKM').addEventListener('change',()=>{if(gyChuot)addEventListener('pointerup',()=>setTimeout(goiY,50),{once:true});else goiY();});
 load();hienS();
 window.nhanTin=t=>{if(t.xe)moXe(t.xe);L.tin=null;};
 L.on('xe',{by:'ngay',tu:L.ngayKey()},v=>{XENAY=v||{};gomXe();if(L.tin)window.nhanTin(L.tin);},e=>bao(L.loi(e),true));
