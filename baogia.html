@@ -111,6 +111,7 @@ tr:hover td.stt .x{opacity:1}
 .ac span.p{color:var(--mut);white-space:nowrap}
 /* cấp QC */
 .qc{display:flex;align-items:center;gap:5px;margin-right:6px}
+.qc.thieu{outline:2px solid #EB0A1E;outline-offset:3px;border-radius:4px}@media print{.qc.thieu{outline:none!important}}
 .qc span{font-weight:700;color:var(--navy);font-size:13px;white-space:nowrap}
 .qcb{width:26px;height:26px;padding:0;border:1.5px solid #9AA3B2;border-radius:4px;background:#fff;color:#9AA3B2;font-weight:700;font-size:15px}
 .qcb.on{border-color:var(--navy);background:var(--navy);color:#fff}
@@ -2696,7 +2697,7 @@ var qrcode = function() {
 }));
 
 </script>
-<script src="js/man.js?v=20261228095439"></script><script src="js/jszip.js?v=20261228095439"></script><script src="js/docx-preview.js?v=20261228095439"></script><script src="js/mau-word.js?v=20261228095439"></script><script src="js/mau-goc.js?v=20261228095439"></script><script src="js/pt.js?v=20261228095439"></script><script src="js/mau-pt.js?v=20261228095439"></script>
+<script src="js/man.js?v=20261229082919"></script><script src="js/jszip.js?v=20261229082919"></script><script src="js/docx-preview.js?v=20261229082919"></script><script src="js/mau-word.js?v=20261229082919"></script><script src="js/mau-goc.js?v=20261229082919"></script><script src="js/pt.js?v=20261229082919"></script><script src="js/mau-pt.js?v=20261229082919"></script>
 <script>
 async function CHINH(DATA){
 const KH={c:[],v:[],r:[],pt:{},pn:DATA.pn||{},meta:DATA.kh||{ro:0,ptro:0}};
@@ -2930,7 +2931,7 @@ FIELDS.forEach(f=>{const el=$(f);el.addEventListener('input',()=>{S.f[f]=el.valu
 $('addJob').onclick=()=>{S.jobs.push({id:uid++,code:'',name:'',price:0,disc:'0',note:'',...(laBP()?{n:'than'}:{})});render();const r=$('bJob').rows;r[r.length-1].querySelector('[data-k=code]').focus();};
 $('addPart').onclick=()=>{S.parts.push({id:uid++,manual:true,key:null,code:'',name:'',price:0,tax:0.08,unit:'Cái',qty:1,disc:'0',note:'',src:{}});render();const r=$('bPart').rows;r[r.length-1].querySelector('[data-k=code]').focus();};
 /* ---------- cấp QC ---------- */
-function renderQC(){document.querySelectorAll('.qcb').forEach(b=>b.classList.toggle('on',b.dataset.v===S.qc));$('qc').classList.toggle('has',!!S.qc);}
+function renderQC(){document.querySelectorAll('.qcb').forEach(b=>b.classList.toggle('on',b.dataset.v===S.qc));$('qc').classList.toggle('has',!!S.qc);if(S.qc)$('qc').classList.remove('thieu');}
 document.querySelectorAll('.qcb').forEach(b=>b.onclick=()=>{S.qc=S.qc===b.dataset.v?'':b.dataset.v;renderQC();save();});
 /* ---------- 3 ô tick ---------- */
 const CKS=['khCho','ruaXe','layPT'];
@@ -3334,7 +3335,7 @@ $('xeXong').onclick=async()=>{
   if(!XEID)return bao('Bấm "In phiếu kiểm tra xe" để tiếp nhận xe, hoặc chọn xe ở ô "Công việc dang dở", rồi mới in lệnh sửa chữa.',true);
   const id=XEID,x=XE[id],toi=pDT(S.f.tgToi),gx=pDT(S.f.dkGX),bs=nPlate(S.f.bienSo),jobs=S.jobs.filter(j=>String(j.name||'').trim()),thieu=[];
   const ktra=(id,ok,ten)=>{$(id).classList.toggle('thieu',!ok);if(!ok)thieu.push(ten);};
-  ktra('bienSo',bs,'Biển số');ktra('addJob',jobs.length,'ít nhất 1 công việc');ktra('tgToi',toi,'Thời gian KH tới');ktra('dkGX',gx,'Dự kiến g/x');
+  ktra('bienSo',bs,'Biển số');ktra('addJob',jobs.length,'ít nhất 1 công việc');ktra('tgToi',toi,'Thời gian KH tới');ktra('dkGX',gx,'Dự kiến g/x');ktra('qc',S.qc,'Cấp QC (bấm 1, 2 hoặc 3 ở góc trên phiếu)');
   if(thieu.length)return bao('Còn thiếu: '+thieu.join(' · '),true);
   if(gx<=toi){$('dkGX').classList.add('thieu');return bao('Dự kiến g/x phải sau Thời gian KH tới.',true);}
   const gioCong=jobs.reduce((a,j)=>a+(+((findJob(S.model,j.code)||[])[2])||0),0);
