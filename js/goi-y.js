@@ -20,9 +20,9 @@ const GoiY = (() => {
     { pt1: '0888980400', ten: 'Nước làm mát', km: 160000, thang: 192, nd: /thay (ket nuoc[^,]*)?nuoc (lam )?mat/, pt: /^08889(80400|80080)$/, ghiChu: 'Kiểm số lượng theo xe' },
     { ma: 'VSHN', ten: 'Vệ sinh họng nạp nâng cao hiệu suất động cơ (công nghệ bắn trấu bằng máy)', km: 50000, dau: 150000, thang: 60, thangDau: 60, nd: /ban trau|vshn/, pt: /^TRAU$/ },
     { ma: 'VSDPF', ten: 'Làm sạch bộ lọc khí thải DPF/Catalytic', km: 50000, dau: 150000, thang: 60, thangDau: 60, nd: /dpf|catalytic/, pt: /^DDVSDPF$/ },
-    { ma: 'BS1', ten: 'TBS1: Vệ sinh động cơ bằng máy hơi nước nóng, bảo dưỡng chi tiết nhựa khoang động cơ', km: 10000, nd: /ve sinh dong co bang may hoi nuoc|\bt?bs ?1(?![\d-])/ },
-    { ma: 'BS16', ten: 'TBS16: Khử mùi khoang hành khách', km: 10000, nd: /khu mui|\bt?bs ?16\b/ },
-    { ma: 'BS7', ten: 'TBS7: Hút bụi nội thất (sàn, cửa, tappie, cốp) + Vệ sinh tấm lót chân bằng nhựa', km: 5000, nd: /hut bui|\bt?bs ?7\b/ },
+    { ma: 'BS1(GJ)', ten: 'TBS1: Vệ sinh động cơ bằng máy hơi nước nóng, bảo dưỡng chi tiết nhựa khoang động cơ', km: 10000, nd: /ve sinh dong co bang may hoi nuoc|\bt?bs ?1(?![\d-])/ },
+    { ma: 'BS16(GJ)', ten: 'TBS16: Khử mùi khoang hành khách', km: 10000, nd: /khu mui|\bt?bs ?16\b/ },
+    { ma: 'BS7(GJ)', ten: 'TBS7: Hút bụi nội thất (sàn, cửa, tappie, cốp) + Vệ sinh tấm lót chân bằng nhựa', km: 5000, nd: /hut bui|\bt?bs ?7\b/ },
   ];
   /* cấp bảo dưỡng ghi trong nội dung lệnh; null = không phải lần bảo dưỡng */
   function capCua(nd) {
