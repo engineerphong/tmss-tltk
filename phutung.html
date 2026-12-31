@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phụ tùng</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"><link rel="stylesheet" href="css/chung.css?v=20261230154407">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"><link rel="stylesheet" href="css/chung.css?v=20261231111910">
 <style>body{display:flex;flex-direction:column;overflow:hidden}
 #ph{display:flex;gap:4px;padding:8px 12px 0;border-bottom:2px solid var(--navy);background:#fff}#ph button{border:1px solid var(--line);border-bottom:0;background:#F5F7FB;color:var(--navy);font-weight:700;padding:8px 18px;border-radius:8px 8px 0 0;cursor:pointer}#ph button.on{background:var(--navy);border-color:var(--navy);color:#fff}#ph i{font-style:normal;background:var(--red);color:#fff;border-radius:9px;padding:1px 7px;margin-left:6px;font-size:11px}
 main{flex:1;overflow:auto;padding:10px 12px;display:grid;gap:10px;align-content:start}main[hidden]{display:none}
@@ -42,7 +42,7 @@ table.t th{background:#E3EBF9;text-align:center;border-bottom:1px solid #B9C8E6;
 <section><h3>Chi tiết xuất phụ tùng</h3><div class="cuon"><table class="t"><thead><tr><th style="width:50px">STT</th><th>Xuất vào lúc</th><th>Mã PT</th><th>Tên PT</th><th>Vị trí</th><th>SL</th><th>Trạng thái</th><th>Người xuất</th></tr></thead><tbody id="xC"></tbody></table></div></section>
 </main>
 <div id="mauW"></div>
-<script src="js/man.js?v=20261230154407"></script><script src="js/jszip.js?v=20261230154407"></script><script src="js/docx-preview.js?v=20261230154407"></script><script src="js/mau-word.js?v=20261230154407"></script><script src="js/pt.js?v=20261230154407"></script><script src="js/mau-pt.js?v=20261230154407"></script><script src="js/excel.js?v=20261230154407"></script>
+<script src="js/man.js?v=20261231111910"></script><script src="js/jszip.js?v=20261231111910"></script><script src="js/docx-preview.js?v=20261231111910"></script><script src="js/mau-word.js?v=20261231111910"></script><script src="js/pt.js?v=20261231111910"></script><script src="js/mau-pt.js?v=20261231111910"></script><script src="js/excel.js?v=20261231111910"></script>
 <script>
 const so3=n=>(Math.round(+n||0)||0).toLocaleString('en-US'),soVao=s=>{const n=parseFloat(String(s??'').replace(/,/g,'').trim());return isNaN(n)?0:n;},MASTER=L.me.vaitro==='master';
 /* 2 thẻ con */
@@ -117,7 +117,7 @@ $('#qF').onsubmit=e=>{e.preventDefault();qloc={ma:PT.nk($('#qMa').value),ten:fol
 function veQ(){const [i,j]=chanTrang('q',$('#qTr'),KQ.length,veQ),a=KQ.slice(i,j);$('#qB').innerHTML=a.map((r,n)=>`<tr data-ma="${esc(r.u)}" class="${r.u===xemMa?'sel':''}"><td class="c"><input type="checkbox" ${qt.has(r.u)?'checked':''} aria-label="Chọn ${esc(r.ma)}"></td><td class="c">${i+n+1}</td><td><b>${esc(r.ma)}</b></td><td>${esc(r.ten)}${r.tt?'':' <span class="nh tra">Ngưng</span>'}</td><td class="n">${so3(r.gia)}</td><td class="c">${r.tao}</td></tr>`).join('')||`<tr><td colspan="6" class="trong">${G?'Không có mã nào khớp.':'Đang tải bảng giá…'}</td></tr>`;$('#qAll').checked=a.length>0&&a.every(r=>qt.has(r.u));}
 $('#qB').onclick=e=>{const r=e.target.closest('tr[data-ma]');if(!r)return;const u=r.dataset.ma;if(e.target.type==='checkbox'){e.target.checked?qt.add(u):qt.delete(u);veQ();return;}if(che!=='xem')return bao('Bấm Lưu hoặc Hủy phụ tùng đang nhập trước.',true);xemMa=u;veQ();veCT();};
 $('#qAll').onchange=e=>{const p=TR.q;KQ.slice((p.t-1)*p.n,p.t*p.n).forEach(r=>e.target.checked?qt.add(r.u):qt.delete(r.u));veQ();};
-const dongCua=u=>DL.find(r=>r.u===u),giaTri=(r,k)=>!r?({loai:'Phụ tùng',dv:'Cái',thue:'8',tt:'Kích hoạt'})[k]||'':k==='tt'?(r.tt?'Kích hoạt':'Ngưng'):k==='thue'?PT.pt100(r.thue):k==='gia'?so3(r.gia):k==='gianhap'?(r.c.gianhap?so3(r.c.gianhap):''):k in r&&k!=='c'?r[k]:r.c[k]||(k==='loai'?'Phụ tùng':'');
+const dongCua=u=>DL.find(r=>r.u===u),giaTri=(r,k)=>!r?({loai:'Phụ tùng',dv:'Cái',thue:'10',tt:'Kích hoạt'})[k]||'':k==='tt'?(r.tt?'Kích hoạt':'Ngưng'):k==='thue'?PT.pt100(r.thue):k==='gia'?so3(r.gia):k==='gianhap'?(r.c.gianhap?so3(r.c.gianhap):''):k in r&&k!=='c'?r[k]:r.c[k]||(k==='loai'?'Phụ tùng':'');
 function veCT(){const f=$('#cF'),xem=che==='xem',r=che==='them'?null:dongCua(xemMa);f.classList.toggle('sua',!xem);
   if(xem&&!r){f.innerHTML='<div class="trong r2">Chọn 1 mã trong danh sách để xem.</div>';$('#cL').innerHTML='';return;}
   f.innerHTML=COT.map(([k,t,,bb,kieu])=>{const v=String(giaTri(r,k)),khoa=xem||k==='ma'&&che==='sua',id='c_'+k,cl=`class="i ${bb?'bb':''}" id="${id}" name="${k}"`;return `<div class="o ${k==='note'?'r2':''}"><label for="${id}">${t}</label>${Array.isArray(kieu)?`<select ${cl} ${khoa?'disabled':''}>${(kieu.includes(v)?kieu:[v,...kieu]).map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select>`:`<input ${cl} value="${esc(v)}" ${khoa?'readonly':''} ${kieu==='so'?'inputmode="numeric" style="text-align:right"':''}>`}</div>`;}).join('')+(xem?'':'<div class="nut r2"><button class="b do">Lưu</button><button type="button" class="b" id="cHuy">Hủy</button></div>');
@@ -131,7 +131,7 @@ $('#bSua').onclick=()=>{const u=qt.size===1?[...qt][0]:xemMa,r=dongCua(u);if(!r)
 /* 1 dòng dữ liệu → các nhánh cần ghi; o = {khóa: chữ}, chỉ khóa có mặt mới đổi */
 function goiGhi(o,r){const ma=r?r.ma:String(o.ma).trim().toUpperCase(),k=PT.kFB(ma),lay=(c,m)=>c in o?o[c]:m,c={...(r?r.c:{})},gia=Math.round(soVao(lay('gia',r&&r.gia))),gn=Math.round(soVao(lay('gianhap',c.gianhap)));
   for(const [x,,nh] of COT)if(nh==='ct'&&x in o){const v=x==='gianhap'?gn:String(o[x]??'').trim();if(v)c[x]=v;else delete c[x];}
-  const pt={ma,ten:String(lay('ten',r&&r.ten)||'').trim(),gia,thue:'thue' in o?Math.round(soVao(String(o.thue).replace('%',''))*10)/1000:r?r.thue:.08,dv:String(lay('dv',r&&r.dv)||'').trim()||'Cái',tt:'tt' in o?(/^(ngung|0|khong)/.test(fold(o.tt))?0:1):r?r.tt:1,tao:r?r.tao:MASTER?'TMV':'TLTK',t:L.TS};
+  const pt={ma,ten:String(lay('ten',r&&r.ten)||'').trim(),gia,thue:'thue' in o?Math.round(soVao(String(o.thue).replace('%',''))*10)/1000:r?r.thue:.1,dv:String(lay('dv',r&&r.dv)||'').trim()||'Cái',tt:'tt' in o?(/^(ngung|0|khong)/.test(fold(o.tt))?0:1):r?r.tt:1,tao:r?r.tao:MASTER?'TMV':'TLTK',t:L.TS};
   if(r&&(r.gia!==gia||(r.c.gianhap||0)!==gn)){c.ls={...(c.ls||{}),[L.id()]:{gia:r.gia,gianhap:r.c.gianhap||0,dv:r.dv,tu:r.c.tgia||null,den:L.TS,boi:L.me.ten}};c.tgia=L.TS;}else if(!r)c.tgia=L.TS;
   c.boi=L.me.ten;return {['pt/'+k]:pt,['ptct/'+k]:c};}
 const loiDong=o=>!PT.nk(o.ma)?'thiếu Mã PT':/[^A-Z0-9_]/.test(PT.nk(o.ma))?'Mã PT chỉ gồm chữ không dấu và số':!String(o.ten||'').trim()?'thiếu VnName':soVao(o.gia)<=0?'Giá bán phải lớn hơn 0':soVao(o.thue)<0||soVao(o.thue)>100?'Thuế không đúng':'';
@@ -149,7 +149,7 @@ $('#fN').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!f
   await E.doc(E.ten[0],(a,o,sd)=>{n++;if(!C){const h=Array.from(a,Excel.kd),c={};ten.forEach(([k,t])=>{const i=h.indexOf(t);if(i>=0&&!(k in c))c[k]=i;});if('ma' in c)C=c;return n<20;}
     if(!String(a[C.ma]??'').trim())return;const d={};for(const k in C)if(a[C[k]]!==undefined)d[k]=a[C[k]];d.ma=String(d.ma).trim();if(dauNhap)d.loai=dauNhap;
     const r=DL.find(x=>PT.kFB(x.ma)===PT.kFB(d.ma));if(r&&!MASTER&&r.tao!=='TLTK'){kh++;return;}
-    const l=loiDong({ma:d.ma,ten:d.ten??(r&&r.ten),gia:d.gia??(r&&r.gia),thue:d.thue??8});if(l){sai.push(`dòng ${sd||n}: ${l}`);return;}A.push([d,r]);});
+    const l=loiDong({ma:d.ma,ten:d.ten??(r&&r.ten),gia:d.gia??(r&&r.gia),thue:d.thue??10});if(l){sai.push(`dòng ${sd||n}: ${l}`);return;}A.push([d,r]);});
   if(!C)throw new Error('không thấy cột "Mã PT". Bấm Xuất để lấy file mẫu đúng cột');
   if(!A.length)throw new Error('không có mã nào nhập được'+(kh?`, ${kh} mã do TMV tạo`:'')+(sai.length?'; '+sai.slice(0,3).join('; '):''));
   const moi=A.filter(x=>!x[1]).length;if(!await hoiYN(dauNhap?'Nhập dầu động cơ':'Nhập phụ tùng',`<p><b>${esc(file.name)}</b>: thêm <b>${so3(moi)}</b> mã mới, cập nhật <b>${so3(A.length-moi)}</b> mã đang có.</p>${kh?`<p>Bỏ qua ${so3(kh)} mã do TMV tạo.</p>`:''}${sai.length?`<p style="color:var(--red)">Bỏ qua ${so3(sai.length)} dòng lỗi: ${esc(sai.slice(0,5).join('; '))}</p>`:''}<p>Đồng ý nhập?</p>`))return;

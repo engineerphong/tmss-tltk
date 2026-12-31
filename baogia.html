@@ -2706,7 +2706,7 @@ var qrcode = function() {
 }));
 
 </script>
-<script src="js/man.js?v=20261230154407"></script><script src="js/jszip.js?v=20261230154407"></script><script src="js/docx-preview.js?v=20261230154407"></script><script src="js/mau-word.js?v=20261230154407"></script><script src="js/mau-goc.js?v=20261230154407"></script><script src="js/pt.js?v=20261230154407"></script><script src="js/mau-pt.js?v=20261230154407"></script><script src="js/goi-y.js?v=20261230154407"></script>
+<script src="js/man.js?v=20261231111910"></script><script src="js/jszip.js?v=20261231111910"></script><script src="js/docx-preview.js?v=20261231111910"></script><script src="js/mau-word.js?v=20261231111910"></script><script src="js/mau-goc.js?v=20261231111910"></script><script src="js/pt.js?v=20261231111910"></script><script src="js/mau-pt.js?v=20261231111910"></script><script src="js/goi-y.js?v=20261231111910"></script>
 <script>
 async function CHINH(DATA){
 const KH={c:[],v:[],r:[],pt:{},pn:DATA.pn||{},meta:DATA.kh||{ro:0,ptro:0}};
@@ -2791,7 +2791,7 @@ function applyJob(job){
   if(!code){job.name='';job.price=0;return;}
   const j=S.model?findJob(S.model,code):null;
   if(j){
-    job.code=code;job.name=j[0]||DATA.N[code]||'';job.price=j[1];job.tax=j[4]??0.08;job.found='ok';
+    job.code=code;job.name=j[0]||DATA.N[code]||'';job.price=j[1];job.tax=j[4]??0.1;job.found='ok';
     j[3].forEach(([pk,q])=>addAutoPart(pk,q,job.id));
   }else{
     job.name=DATA.N[code]||job.name||'';job.found=DATA.N[code]?'nomodel':'none';
@@ -2801,9 +2801,10 @@ function addAutoPart(pk,q,jid){
   let p=S.parts.find(x=>x.key===pk&&!x.lx);
   /* mã này đã in Xuất P.Tùng: chỉ thêm phần còn thiếu thành dòng mới (gói trùng mã vẫn lấy SL lớn nhất) */
   if(!p){q=PT.r3(q-S.parts.filter(x=>x.key===pk&&x.lx).reduce((a,x)=>a+qtyOf(x),0));if(q<=0)return;}
-  if(!p){const d=DATA.P[pk]||[pk,'',0,0.08];p={id:uid++,key:pk,code:d[0],name:d[1],price:d[2],tax:d[3],unit:d[4]||unitOf(d[1],q),disc:'0',note:'',src:{}};S.parts.push(p);}
+  if(!p){const d=DATA.P[pk]||[pk,'',0,0.1];p={id:uid++,key:pk,code:d[0],name:d[1],price:d[2],tax:d[3],unit:d[4]||unitOf(d[1],q),disc:'0',note:'',src:{}};S.parts.push(p);}
   p.src[jid]=q;
 }
+/* dòng mới luôn ghi sẵn thuế (nhập tay 10% từ 31/12/2026); 8% ở đây chỉ dành cho phiếu cũ chưa ghi thuế, không đổi */
 function taxOf(o){return o.tax==null||o.tax===''?0.08:+o.tax;}
 function fmtTax(t){return String(Math.round(t*1000)/10);}
 function qtyOf(p){if(p.qty!=null&&p.qty!=='')return parseNum(p.qty);return Object.values(p.src||{}).reduce((a,b)=>Math.max(a,b),0);}
@@ -2888,7 +2889,7 @@ function bindRow(tr,obj,type){
       if(String(v).trim().toUpperCase()===String(obj.code).toUpperCase()&&obj.key)return;
       const pk=partKey(v);obj.code=String(v).trim().toUpperCase();obj.key=pk;
       if(pk){const d=DATA.P[pk];obj.code=d[0];obj.name=d[1];obj.price=d[2];obj.tax=d[3];obj.unit=d[4]||unitOf(d[1],qtyOf(obj));}
-      else{obj.tax=obj.tax??0.08;}
+      else{obj.tax=taxOf(obj);}
     }
     render();
     setTimeout(()=>{const r=[...document.querySelectorAll('#bJob tr,#bSon tr,#bPart tr')].find(x=>x._o===obj);if(r){const n=r.querySelector(type==='job'?'[data-k=disc]':'[data-k=qty]');n&&n.focus();}},0);
@@ -2937,8 +2938,8 @@ function setModel(v){
   render();if(gyCho)setTimeout(goiY);
 }
 FIELDS.forEach(f=>{const el=$(f);el.addEventListener('input',()=>{S.f[f]=el.value;if(['tG','tH','tK','ban','bienSo','cvdv','ngay'].includes(f))render();else save();});});
-$('addJob').onclick=()=>{S.jobs.push({id:uid++,code:'',name:'',price:0,disc:'0',note:'',...(laBP()?{n:'than'}:{})});render();const r=$('bJob').rows;r[r.length-1].querySelector('[data-k=code]').focus();};
-$('addPart').onclick=()=>{S.parts.push({id:uid++,manual:true,key:null,code:'',name:'',price:0,tax:0.08,unit:'Cái',qty:1,disc:'0',note:'',src:{}});render();const r=$('bPart').rows;r[r.length-1].querySelector('[data-k=code]').focus();};
+$('addJob').onclick=()=>{S.jobs.push({id:uid++,code:'',name:'',price:0,tax:0.1,disc:'0',note:'',...(laBP()?{n:'than'}:{})});render();const r=$('bJob').rows;r[r.length-1].querySelector('[data-k=code]').focus();};
+$('addPart').onclick=()=>{S.parts.push({id:uid++,manual:true,key:null,code:'',name:'',price:0,tax:0.1,unit:'Cái',qty:1,disc:'0',note:'',src:{}});render();const r=$('bPart').rows;r[r.length-1].querySelector('[data-k=code]').focus();};
 /* ---------- cấp QC ---------- */
 function renderQC(){document.querySelectorAll('.qcb').forEach(b=>b.classList.toggle('on',b.dataset.v===S.qc));$('qc').classList.toggle('has',!!S.qc);if(S.qc)$('qc').classList.remove('thieu');}
 document.querySelectorAll('.qcb').forEach(b=>b.onclick=()=>{S.qc=S.qc===b.dataset.v?'':b.dataset.v;renderQC();save();});
@@ -3311,7 +3312,7 @@ function veLoai(){const bp=loaiVe=laBP(),x=XEID&&XE[XEID];
   if(!bp)return;for(const [n,b] of [['than','job'],['son','son']]){const v=tongCV(S.jobs.filter(j=>nhomCV(j)===n));$(b+'Tot').textContent=fmt(v.t);$(b+'Disc').textContent=fmt(v.d);}
   for(const b of ['bJob','bSon'])[...$(b).rows].forEach((r,i)=>r.querySelector('.stt span').textContent=i+1);}
 document.querySelectorAll('.loai button').forEach(b=>b.onclick=()=>{const v=b.dataset.loai;if(v===theoXe())delete S.loai;else S.loai=v;if(v==='BP')S.jobs.forEach(j=>j.n=nhomCV(j));render();});
-$('addSon').onclick=()=>{S.jobs.push({id:uid++,code:'',name:'',price:0,disc:'0',note:'',n:'son'});render();const r=$('bSon').rows;r[r.length-1].querySelector('[data-k=code]').focus();};
+$('addSon').onclick=()=>{S.jobs.push({id:uid++,code:'',name:'',price:0,tax:0.1,disc:'0',note:'',n:'son'});render();const r=$('bSon').rows;r[r.length-1].querySelector('[data-k=code]').focus();};
 /* ---------- in theo mẫu Word: mẫu Quản trị nạp trước, không có thì Đồng sơn dùng mẫu gốc, Sửa chữa chung dùng form có sẵn ---------- */
 const MAU={};
 async function layMau(k){if(!(k in MAU))MAU[k]=await L.get('gia/mau/'+k);const m=MAU[k],goc=window.MAU_GOC[k]||null;
@@ -3418,7 +3419,7 @@ var gyCho,gyHoi;
 const gyKm=()=>+String(S.f.soKM||'').replace(/[^0-9]/g,'')||0,gyKhoa=()=>nPlate(S.f.bienSo)+'|'+gyKm();
 const laLexus=()=>/^(JTH|JTJ|2T2|58A)/i.test(S.f.vin||'')||/lexus|\b(RX|LX|GX|ES|LS|NX|IS|UX|LM|GS|RC|SC) ?[0-9]/i.test(MODEL_NAME[S.model]||'');
 const gyGia=ma=>findJob(S.model,ma)?'goi':DATA.P[ma]&&DATA.P[ma][2]?'gia':''; // có gói theo model · chỉ có đơn giá trong Giá vật tư · chưa có giá
-function gyThem(ma,ten){const j={id:uid++,code:ma,name:ten,price:0,disc:'0',note:''},p=DATA.P[ma];applyJob(j);if(!j.name)j.name=ten;if(j.found!=='ok'&&p&&p[2])Object.assign(j,{price:p[2],tax:p[3],found:'ok'});S.jobs.push(j);}
+function gyThem(ma,ten){const j={id:uid++,code:ma,name:ten,price:0,tax:0.1,disc:'0',note:''},p=DATA.P[ma];applyJob(j);if(!j.name)j.name=ten;if(j.found!=='ok'&&p&&p[2])Object.assign(j,{price:p[2],tax:p[3],found:'ok'});S.jobs.push(j);}
 const gyBan=()=>!!document.querySelector('dialog[open]')||['btnPKX','btnPrint','btnTam','btnXPT','xeXong'].some(i=>$(i).disabled); // đang in, đang tiếp nhận xe hoặc đang hỏi việc khác: chờ xong mới hỏi gợi ý
 async function goiY(){
   while(gyBan())await new Promise(r=>setTimeout(r,200));
@@ -3447,7 +3448,7 @@ async function goiY(){
     S.jobs=S.jobs.filter(j=>j.code||String(j.name||'').trim());
     if(v!=='')gyThem(...C[v]);chon.filter(s=>s.q.ma).forEach(s=>gyThem(s.q.ma,s.q.ten));
     for(const s of chon)if(s.q.boPT)S.parts=S.parts.filter(p=>p.lx||p.manual||!s.q.boPT.includes(p.key)); // súc bằng máy thì bỏ chai dung dịch súc nằm trong gói bảo dưỡng
-    for(const s of chon)if(s.q.pt1&&!S.parts.some(p=>p.key===s.q.pt1)){const g=DATA.P[s.q.pt1]||[s.q.pt1,s.q.ten,0,0.08];S.parts.push({id:uid++,manual:true,key:DATA.P[s.q.pt1]?s.q.pt1:null,code:g[0],name:g[1],price:g[2],tax:g[3],unit:g[4]||unitOf(g[1],1),qty:1,disc:'0',note:'',src:{}});}
+    for(const s of chon)if(s.q.pt1&&!S.parts.some(p=>p.key===s.q.pt1)){const g=DATA.P[s.q.pt1]||[s.q.pt1,s.q.ten,0,0.1];S.parts.push({id:uid++,manual:true,key:DATA.P[s.q.pt1]?s.q.pt1:null,code:g[0],name:g[1],price:g[2],tax:g[3],unit:g[4]||unitOf(g[1],1),qty:1,disc:'0',note:'',src:{}});}
     render();const n=S.jobs.filter(j=>!+j.price&&j.found!=='ok').length;bao(`Đã tạo báo giá gợi ý`+(n?`. Còn ${n} công việc chưa có giá, nhập tay.`:''),!!n);};
   d.showModal();$('gyND').scrollTop=0;}
 /* gõ Km xong bấm thẳng 1 nút: để nút đó nhận cú bấm trước, rồi mới mở pop-up */
