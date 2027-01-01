@@ -274,6 +274,7 @@ input.khoa{background:#EEF1F6!important;pointer-events:none;border-color:transpa
 #khHop footer{display:flex;gap:10px;justify-content:flex-end}#khHop footer button{min-height:44px;padding:0 20px;font-size:14px;font-weight:700}
 @media print{.xebar,.bao{display:none!important}}
 </style>
+<link rel="stylesheet" href="css/mobile.css?v=20270101063520">
 </head>
 <body>
 <div class="bar">
@@ -2722,7 +2723,7 @@ var qrcode = function() {
 }));
 
 </script>
-<script src="js/man.js?v=20270101061353"></script><script src="js/jszip.js?v=20270101061353"></script><script src="js/docx-preview.js?v=20270101061353"></script><script src="js/mau-word.js?v=20270101061353"></script><script src="js/mau-goc.js?v=20270101061353"></script><script src="js/pt.js?v=20270101061353"></script><script src="js/mau-pt.js?v=20270101061353"></script><script src="js/goi-y.js?v=20270101061353"></script><script src="js/xep-khoang.js?v=20270101061353"></script>
+<script src="js/man.js?v=20270101063520"></script><script src="js/jszip.js?v=20270101063520"></script><script src="js/docx-preview.js?v=20270101063520"></script><script src="js/mau-word.js?v=20270101063520"></script><script src="js/mau-goc.js?v=20270101063520"></script><script src="js/pt.js?v=20270101063520"></script><script src="js/mau-pt.js?v=20270101063520"></script><script src="js/goi-y.js?v=20270101063520"></script><script src="js/xep-khoang.js?v=20270101063520"></script>
 <script>
 async function CHINH(DATA){
 const KH={c:[],v:[],r:[],pt:{},pn:DATA.pn||{},meta:DATA.kh||{ro:0,ptro:0}};
@@ -3518,6 +3519,7 @@ function veKhoang(){const b=$('soKh'),c=chipXe(),k=c&&c.k||'',gx=pDT(S.f.dkGX);b
 $('soKh').onclick=()=>daLam(chipXe())?bao($('soKh').title):hoiKhoang();
 const tinhKh=x=>XepKhoang.tinh(S.jobs.filter(j=>!tu0(j)),{lexus:laLexus(),hen:!!(x&&x.hen),lai:$('khLai').checked,cho:!!S.ck.khCho,capCua:GoiY.capCua});
 let khDang=false;
+window.doiGX=()=>{veKhoang();if(pDT(S.f.dkGX))sauBam(hoiKhoang);};
 async function hoiKhoang(){if(khDang)return;khDang=true;try{
   while(gyBan())await new Promise(r=>setTimeout(r,200));
   const c=chipXe(),gx=pDT(S.f.dkGX);if(laBP()||!gx||daLam(c))return;
@@ -3563,5 +3565,6 @@ L.on('tiendo',{by:'kttt',tu:L.now()-7*864e5},v=>{tdXong=v||{};gomXe();},e=>bao(L
 L.gia().then(D=>{if(D)return CHINH(D);document.body.innerHTML='<p style="padding:40px;font-size:16px;text-align:center">Chưa có bảng giá. Quản trị vào tab Quản trị → Nạp dữ liệu để nạp file báo giá.</p>';}).catch(e=>{console.error(e);bao(L.loi(e),true);});
 </script>
 <datalist id="units"><option>Cái</option><option>Bộ</option><option>Lít</option><option>Gram</option><option>Chai</option><option>Hộp</option><option>Kg</option><option>Tuýp</option></datalist>
+<script src="js/mobile.js?v=20270101063520"></script>
 </body>
 </html>
