@@ -94,5 +94,11 @@ const Nguon = (() => {
       R.push([ro, c1(a[C.bs]), c1(a[C.cvdv]), ngayChu(a[C.vao]), ngayChu(a[C.qt]), c1(a[C.model]), c1(a[C.vin]), km !== '' && !isNaN(km) ? Math.trunc(+km) : km, c1(a[C.nd]), ['ten', 'dc', 'quan', 'tinh', 'lh', 'sdt'].map(k => c1(a[C[k]])), Math.round(so(a[C.dt]))]); if (dong % 500 === 0) tien(`Đang đọc sheet ${s}: ${dong.toLocaleString('en-US')} dòng`); }, () => {});
     if (!C) throw new Error(`sheet "${s}" không có cột "Lệnh sửa chữa" và "Biển số xe"`); return { R, sheet: s };
   }
-  return { gia, kpi };
+  /* giá công sơn: các dòng dưới ô "CÔNG S/C SƠN", cột ngay bên phải là đơn giá (file Báo giá BP.xlsx) */
+  const laSon = a => a.findIndex(x => kd(x) === 'cong s/c son');
+  async function son(E) {
+    const m = new Map(), thieu = []; for (const t of E.ten) { let c = -1; await E.doc(t, a => { a = Array.from(a); if (c < 0) { c = laSon(a); return; } const ten = ch(a[c]).replace(/\s+/g, ' '); if (!ten) return; if (/^cong s\/c /.test(kd(ten))) { c = -1; return; } const g = Math.round(so(a[c + 1])); if (g > 0) m.set(ten, g); else thieu.push(ten); }); if (m.size) break; }
+    if (!m.size) throw new Error('không thấy hạng mục nào dưới dòng "CÔNG S/C SƠN"'); return { ds: [...m].map(([ten, gia]) => ({ ten, gia })), thieu };
+  }
+  return { gia, kpi, son, laSon };
 })();

@@ -237,6 +237,12 @@ button.ls:hover{background:#FFF5F6}
 .archRow .grow{flex:1;min-width:0}
 .archRow .sub{color:var(--mut);font-size:11.5px}
 @media print{#archModal{display:none!important}}
+.gx{display:flex;align-items:center;gap:2px}.gx input{flex:1;min-width:0}.bg{flex:none;width:20px;height:20px;padding:0;border-radius:4px;font-size:14px;line-height:1;font-weight:700;color:var(--navy);touch-action:manipulation}
+.bp #tJob col:nth-child(2),.bp #tSon col:nth-child(2){width:10%!important}.bp #tJob col:nth-child(4),.bp #tSon col:nth-child(4){width:16%!important}
+#sonNhanh{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:4px 0 8px;font-size:12px}.snd{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap}.snd b{color:var(--navy)}.snd .sp{flex:1}.snd .buoc button{padding:3px 10px;border-radius:0}.snd .buoc button:first-of-type{border-radius:6px 0 0 6px}.snd .buoc button:last-of-type{border-radius:0 6px 6px 0;border-left:0}.snd .buoc button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.sng{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:0 18px;align-items:start}.sng h3{margin:8px 0 2px;font-size:12px;color:var(--navy);border-bottom:1px solid var(--line)}
+.sn{display:flex;align-items:center;gap:4px;border-radius:4px}.sn label{flex:1;min-width:0;display:flex;align-items:center;gap:7px;padding:3px 2px;cursor:pointer}.sn input{width:16px;height:16px;margin:0;flex:none}.sn .g{width:62px;text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}.sn .bg{visibility:hidden}.sn.on{background:#EFF4FF}.sn.on label,.sn.on .g{font-weight:700;color:var(--navy)}.sn.on .bg{visibility:visible}
+@media(pointer:coarse){.bg{width:40px;height:40px;font-size:20px}.sn label{min-height:44px}.sn input{width:22px;height:22px}.snd .buoc button{min-height:44px}}
 #mauW{display:none;color:#000}@media print{.mau-w #mauW{display:block}.mau-w .page{display:none!important}}
 .loai{display:flex;gap:0;justify-content:center;align-items:center;margin:8px 0 0}.loai button{border-radius:0;min-width:150px;padding:6px 14px;font-weight:700}.loai button:first-child{border-radius:8px 0 0 8px}.loai button:nth-child(2){border-radius:0 8px 8px 0;border-left:0}.loai button.on{background:var(--navy);border-color:var(--navy);color:#fff}.loai .hint{margin-left:10px}
 #btnXPT.mo{opacity:.5}#ptTin{margin:-2px 0 5px;font-weight:700;color:#B45309}#ptTin.du{color:#067647}
@@ -350,6 +356,7 @@ input.khoa{background:#EEF1F6!important;pointer-events:none;border-color:transpa
   </table>
   <div class="addrow"><button class="add" id="addJob">+ Thêm công việc</button><span class="hint">Chọn model trước → gõ mã CV (vd BD10K.) → tiền công + phụ tùng của gói tự xuống bảng dưới.</span></div>
   <div id="sonKhoi" hidden><h2>CÔNG S/C SƠN</h2>
+  <div id="sonNhanh" class="noprint"></div>
   <table id="tSon">
     <colgroup><col style="width:5%"><col style="width:12%"><col><col style="width:11%"><col style="width:9%"><col style="width:12%"><col style="width:6%"><col style="width:9%"><col style="width:5.5%"></colgroup>
     <thead><tr><th>STT</th><th>MÃ C.VIỆC</th><th>TÊN CÔNG VIỆC</th><th>ĐƠN GIÁ</th><th>GIẢM GIÁ</th><th>THÀNH TIỀN</th><th>THUẾ</th><th>GHI CHÚ</th><th>BẢN</th></tr></thead>
@@ -2706,7 +2713,7 @@ var qrcode = function() {
 }));
 
 </script>
-<script src="js/man.js?v=20261231111910"></script><script src="js/jszip.js?v=20261231111910"></script><script src="js/docx-preview.js?v=20261231111910"></script><script src="js/mau-word.js?v=20261231111910"></script><script src="js/mau-goc.js?v=20261231111910"></script><script src="js/pt.js?v=20261231111910"></script><script src="js/mau-pt.js?v=20261231111910"></script><script src="js/goi-y.js?v=20261231111910"></script>
+<script src="js/man.js?v=20270101130512"></script><script src="js/jszip.js?v=20270101130512"></script><script src="js/docx-preview.js?v=20270101130512"></script><script src="js/mau-word.js?v=20270101130512"></script><script src="js/mau-goc.js?v=20270101130512"></script><script src="js/pt.js?v=20270101130512"></script><script src="js/mau-pt.js?v=20270101130512"></script><script src="js/goi-y.js?v=20270101130512"></script>
 <script>
 async function CHINH(DATA){
 const KH={c:[],v:[],r:[],pt:{},pn:DATA.pn||{},meta:DATA.kh||{ro:0,ptro:0}};
@@ -2742,7 +2749,7 @@ function unitOf(name,qty){const s=fold(name);
 const FIELDS=['soPhieu','ngay','ban','tenKH','bienSo','congTy','diaChi','vin','dienThoai','maMau','ctyBH','loaiMay','nguoiMX','soKM','dtMX','ngayGX','ttTD','hetBH','tgToi','sdtTD','dkBD','dkGX','dkKT','yeuCau','tG','tH','tK','cvdv','cvdvPhone'];
 let S, uid=1;
 function blank(){const d=new Date(),p=n=>String(n).padStart(2,'0');
-  return {f:{ngay:`${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`,ban:'1',tG:'0',tH:'0',tK:'0',...TOI},model:'',jobs:[],parts:[],qc:'',ck:{},ps:blankPS()};}
+  return {f:{ngay:`${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`,ban:'1',tG:'0',tH:'0',tK:'0',...TOI},model:'',jobs:[],parts:[],qc:'',ck:{},ps:blankPS(),dsm:1};}
 function blankPS(){return [1,2,3,4].map(()=>({name:'',ps:'',ls:''}));}
 function save(){if(XEID){clearTimeout(hoanLuu);const id=XEID;hoanLuu=setTimeout(()=>luuXe(id),1500);return;}try{localStorage.setItem(KEY,JSON.stringify({S,uid}));}catch(e){}}
 function load(){try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.S){S=o.S;uid=o.uid||1;S.ck=S.ck||{};S.ps=S.ps||blankPS();S.qc=S.qc||'';return;}}catch(e){}S=blank();}
@@ -2811,7 +2818,7 @@ function qtyOf(p){if(p.qty!=null&&p.qty!=='')return parseNum(p.qty);return Objec
 function disc(base,v){v=String(v||'').trim();if(/%$/.test(v))return base*parseNum(v)/100;return parseNum(v);}
 
 /* ---------- render ---------- */
-function render(){
+function render(){tuDS();veSon();
   const bj=$('bJob');bj.innerHTML=$('bSon').innerHTML='';
   let A=0,AD=0,vat=0;
   S.jobs.forEach((j,i)=>{
@@ -2820,8 +2827,8 @@ function render(){
     const src=j.found==='ok'?'':j.found==='nomodel'?'<span class="src" style="color:#B42318">Mã CV chưa có giá cho model này – nhập đơn giá tay</span>':j.found==='none'?'<span class="src" style="color:#B42318">Chưa có mã</span>':'';
     tr.innerHTML=`<td class="c stt"><button class="x noprint" title="Xóa dòng">×</button><span>${i+1}</span></td>
       <td class="${j.found&&j.found!=='ok'?'bad':''}" style="position:relative"><input class="code" data-k="code" value="${esc(j.code)}" autocomplete="off" placeholder="Mã CV"></td>
-      <td class="name"><div class="ce" contenteditable="true" data-k="name">${esc(j.name)}</div>${src}</td>
-      <td class="n"><input class="n" data-k="price" value="${fmt(j.price)}"></td>
+      <td class="name"><div class="ce" contenteditable="true" data-k="name">${esc(j.name)}</div>${src}${tuTin(j)}</td>
+      <td class="n">${laBP()?`<div class="gx">${nutG(-1)}<input class="n" data-k="price" value="${fmt(j.price)}">${nutG(1)}</div>`:`<input class="n" data-k="price" value="${fmt(j.price)}">`}</td>
       <td class="n"><input class="n" data-k="disc" value="${esc(j.disc||'0')}"></td>
       <td class="n">${fmt(tt)}</td><td class="c"><input class="n tx" data-k="tax" value="${fmtTax(taxOf(j))}"></td>
       <td><input data-k="note" value="${esc(j.note||'')}"></td><td class="c">${esc(S.f.ban||'1')}</td>
@@ -3146,7 +3153,7 @@ $('lsUse').onclick=()=>{if(LS.ids.length){fillKH([...new Set([LS.ids[LS.sel],...
 const ARCH_KEY=KEY+'-archive';
 function loadArch(){try{return JSON.parse(localStorage.getItem(ARCH_KEY))||[];}catch(e){return [];}}
 function saveArch(a){try{localStorage.setItem(ARCH_KEY,JSON.stringify(a));updateArchBtn();return true;}catch(e){alert('Bộ nhớ trình duyệt đã đầy nên chưa lưu được. Mở “Báo giá đã lưu”, xóa bớt báo giá cũ rồi làm lại.');return false;}}
-const coViec=()=>S.jobs.some(j=>j.code||j.name)||S.parts.some(p=>p.code||p.name)||!!S.f.yeuCau;
+const coViec=()=>S.jobs.some(j=>(j.code||j.name)&&!tu0(j))||S.parts.some(p=>p.code||p.name)||!!S.f.yeuCau;
 /* phiếu mở lại từ danh sách rồi lưu tiếp thì ghi đè đúng dòng cũ, không sinh dòng trùng */
 function archiveCurrent(){
   if(!coViec()&&!S.f.bienSo&&!S.f.tenKH)return true;
@@ -3244,6 +3251,43 @@ function veXe(){const E=Object.entries(XE).filter(([,x])=>cuaToi(x)),o=(a)=>a.ma
   if(XEID&&!nh.some(e=>e[0]===XEID)){XEID=null;clearTimeout(hoanLuu);load();hienS();}
   $('chonXe').innerHTML='<option value="">— Báo giá tự do (không gắn xe) —</option>'+NHOM.map(t=>{const a=nh.filter(e=>e[2]===t);return a.length?`<optgroup label="${t}">${o(a)}</optgroup>`:'';}).join('');$('chonXe').value=XEID||'';if(loaiVe!==laBP())render();
   const x=XEID&&XE[XEID];$('xeDung').hidden=!x||!['cho','dangtiep','dungtiep'].includes(x.tt);$('xeDung').textContent=x&&x.tt!=='dangtiep'?'Tiếp nhận':'Dừng tiếp nhận';}
+/* ---------- báo giá nhanh Đồng sơn ---------- */
+var SON=null,sonVe='',buocG=+localStorage.getItem('ltk-buoc-gia')||50000;
+const CONG_TR=150000,CONG_GUONG=50000,TUDS=[['vm','Vỗ móp, sửa chữa, rà chỉnh'],['tr','Tháo ráp phục vụ sơn']];
+const nutG=d=>`<button type="button" class="bg noprint" data-g="${d}" title="${d<0?'Giảm':'Tăng'} ${fmt(buocG)}" aria-label="${d<0?'Giảm':'Tăng'} giá">${d<0?'−':'+'}</button>`;
+/* dòng tự có mà giá còn 0: coi như chưa dùng, không in, không tính là công việc */
+function tu0(j){return !!j.tu&&!(+j.price);}
+const coBS=()=>nPlate(S.f.bienSo).length>=4,dsSon=()=>S.jobs.filter(j=>nhomCV(j)==='son'&&String(j.name||'').trim());
+function tuDS(){const co=S.dsn||{};
+  if(!laBP()){const bo=S.jobs.filter(tu0);if(bo.length){bo.forEach(j=>delete co[j.tu]);S.jobs=S.jobs.filter(j=>!tu0(j));}return;}
+  /* phiếu lập trước khi có tính năng này, hoặc xe đã in lệnh: không tự thêm dòng, không đổi số tiền */
+  if(coBS()&&!(XEID&&daIn(XEID))&&(S.dsm||S.dsn||!S.jobs.some(j=>j.code||String(j.name||'').trim())))for(const [k,ten] of TUDS)if(!co[k]){co[k]=1;S.dsn=co;if(!S.jobs.some(j=>fold(j.name).trim()===fold(ten)))S.jobs.push({id:uid++,code:'',name:ten,price:0,tax:0.1,disc:'0',note:'',n:'than',tu:k});}
+  /* tháo ráp = số chi tiết sơn × 150.000, ốp gương 50.000; phần CVDV tự sửa thêm bớt (lech) được giữ khi tick tiếp */
+  const j=S.jobs.find(x=>x.tu==='tr'&&!x.code);if(!j)return;
+  if(j.dat!=null&&+j.price!==j.dat)j.lech=+j.price-j.auto;
+  const d=dsSon(),g=d.filter(x=>fold(x.name).includes('op guong')).length;if(!d.length&&j.sl)j.lech=0;
+  j.sl=d.length;j.auto=(d.length-g)*CONG_TR+g*CONG_GUONG;j.price=j.dat=Math.max(0,j.auto+(j.lech||0));j.ct=d.length-g;j.gu=g;}
+function tuTin(j){if(!laBP()||j.tu!=='tr'||j.code)return '';const a=[j.ct&&`${j.ct} chi tiết × ${fmt(CONG_TR)}`,j.gu&&`${j.gu} ốp gương × ${fmt(CONG_GUONG)}`].filter(Boolean).join(' + ');
+  return `<span class="src">${a||'Tự tính khi chọn công sơn'}${j.lech?`, chỉnh tay ${j.lech>0?'+':''}${fmt(j.lech)}`:''}</span>`;}
+const sonCua=ten=>S.jobs.find(j=>nhomCV(j)==='son'&&(j.q===ten||fold(j.name).trim()===fold(ten)));
+/* chia theo phía xe để tìm nhanh, trong mỗi phía giữ thứ tự của file Excel */
+const phiaXe=t=>{t=fold(t);return /can |ca ?po|cop/.test(t)?(/ca ?po|truoc/.test(t)?0:1):/phai/.test(t)?2:/trai/.test(t)?3:4;};
+function veSon(){const bp=laBP(),h=$('sonNhanh');document.body.classList.toggle('bp',bp);if(!bp)return;
+  const ve=!coBS()?'bs':!SON?'cho':!SON.length?'trong':JSON.stringify(SON);
+  if(ve!==sonVe){sonVe=ve;
+    h.innerHTML=ve==='bs'?'Nhập biển số để hiện danh sách hạng mục sơn.':ve==='cho'?'Đang tải giá công sơn…':ve==='trong'?'Chưa có giá công sơn. Quản trị nạp file Báo giá BP.xlsx ở tab Quản trị, mục Nạp dữ liệu.':
+      `<div class="snd"><b>Chọn nhanh hạng mục sơn</b><span id="sonDem"></span><span class="sp"></span><span class="buoc" role="group" aria-label="Mỗi lần bấm cộng hoặc trừ">Mỗi lần bấm +/−: <button type="button" data-b="50000">50,000</button><button type="button" data-b="100000">100,000</button></span></div><div class="sng">`+
+      ['Phía trước','Phía sau','Bên phải','Bên trái','Khác'].map((p,k)=>{const d=SON.map((x,i)=>[x,i]).filter(([x])=>phiaXe(x.ten)===k);return d.length?`<div><h3>${p}</h3>${d.map(([x,i])=>`<div class="sn" data-i="${i}"><label><input type="checkbox"><span>${esc(x.ten)}</span></label>${nutG(-1)}<span class="g"></span>${nutG(1)}</div>`).join('')}</div>`:'';}).join('')+'</div>';}
+  if(!SON||!SON.length||ve==='bs')return;
+  let n=0;h.querySelectorAll('.sn').forEach(e=>{const x=SON[e.dataset.i],j=sonCua(x.ten);if(j)n++;e.classList.toggle('on',!!j);e.querySelector('input').checked=!!j;e.querySelector('.g').textContent=fmt(j?j.price:x.gia);});
+  $('sonDem').textContent=n?`Đã chọn ${n} chi tiết`:'';h.querySelectorAll('[data-b]').forEach(b=>b.classList.toggle('on',+b.dataset.b===buocG));}
+$('sonNhanh').addEventListener('change',e=>{const x=SON[e.target.closest('.sn').dataset.i],j=sonCua(x.ten);
+  if(j){const r=[...document.querySelectorAll('#bSon tr')].find(r=>r._o===j);r.querySelector('.x').click();}
+  else{S.jobs=S.jobs.filter(y=>nhomCV(y)!=='son'||y.code||String(y.name||'').trim()||+y.price);S.jobs.push({id:uid++,code:'',name:x.ten,price:x.gia,tax:0.1,disc:'0',note:'',n:'son',q:x.ten});render();}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-b]'),g=e.target.closest('.bg');
+  if(b&&b.closest('#sonNhanh')){buocG=+b.dataset.b;localStorage.setItem('ltk-buoc-gia',buocG);sonVe='';render();}
+  if(g){const r=g.closest('.sn'),j=r?sonCua(SON[r.dataset.i].ten):g.closest('tr')._o;if(j){j.price=Math.max(0,(+j.price||0)+g.dataset.g*buocG);render();}}});
+L.on('gia/bp',null,v=>{SON=v&&v.ds||[];if(S)veSon();},()=>{SON=[];if(S)veSon();});
 let luot=0;async function moXe(id){const n=++luot;if(ngheTD){ngheTD();ngheTD=null;}if(ngheXPT){ngheXPT();ngheXPT=null;}XPT=null;if(XEID&&hoanLuu)await luuXe(XEID);
   if(!id){XEID=null;load();hienS();veXe();return;}
   const x=XE[id]||await L.get('xe/'+id);if(!x)return;let o;try{o=await L.get('baogia/'+id);}catch(e){bao(L.loi(e),true);return;}if(n!==luot)return;
@@ -3324,7 +3368,7 @@ function duLieu(){const f={},co=o=>o.code||String(o.name||'').trim(),ban=S.f.ban
   Object.assign(f,{bienSo:f.bienSo.toUpperCase(),vin:f.vin.toUpperCase(),tenXe:ten,model:S.model||'',kieuXe:(ten+'  '+(S.model||'')).trim(),soKM:so(f.soKM),kmTruoc:S.km0&&S.km0.bs===nPlate(f.bienSo)?so(S.km0.km):'',dkBD:f.dkBD||cham(36),dkKT:f.dkKT||cham(60),cvdvPhone:dt?'('+(/\D{3}/.test(dt)?dt:'Điện thoại: '+dt)+')':''});
   CKS.forEach(k=>f[k]=S.ck[k]?'X':'');['1','2','3'].forEach(v=>f['qc'+v]=S.qc===v?'X':'');
   for(const k of ['tC','tD','tE'])f[k]=$(k).textContent;for(const k of ['tG','tH','tK'])f[k]=fmt(parseNum(S.f[k]));
-  const J=S.jobs.filter(co),P=S.parts.filter(co),dong=(o,goc)=>{const d=disc(goc,o.disc);return {ma:o.code,ten:o.name,gia:fmt(o.price),giam:fmt(d),tien:fmt(goc-d),thue:fmtTax(taxOf(o)),note:o.note||'',ban};};
+  const J=S.jobs.filter(o=>co(o)&&!tu0(o)),P=S.parts.filter(co),dong=(o,goc)=>{const d=disc(goc,o.disc);return {ma:o.code,ten:o.name,gia:fmt(o.price),giam:fmt(d),tien:fmt(goc-d),thue:fmtTax(taxOf(o)),note:o.note||'',ban};};
   const b={cv:J.map(j=>dong(j,+j.price||0)),pt:P.map(p=>{const q=qtyOf(p);return {...dong(p,(+p.price||0)*q),sl:fq(q),dv:p.unit||''};}),ps:S.ps.filter(r=>r.name||r.ps||r.ls).map(r=>({ten:r.name||'',ps:r.ps||'',ls:r.ls||''}))};while(b.ps.length<2)b.ps.push({});
   const t={};for(const n of ['than','son'])b[n]=J.filter(j=>nhomCV(j)===n).map(j=>dong(j,+j.price||0));
   for(const [n,a] of [['cv',J],['than',J.filter(j=>nhomCV(j)==='than')],['son',J.filter(j=>nhomCV(j)==='son')]]){const v=tongCV(a);t[n+'.tgiam']=fmt(v.d);t[n+'.ttien']=fmt(v.t);}
@@ -3343,7 +3387,7 @@ $('xeTD').onclick=()=>{const c=TD[XEID];L.mo(c&&laDS(c)||!c&&laBP()&&(XE[XEID]||
 $('xeDung').onclick=()=>dangCho(XEID)?tiepNhan(XEID):lam(()=>L.up({[`xe/${XEID}/tt`]:'dungtiep'}),'Đã dừng tiếp nhận');
 $('xeXong').onclick=async()=>{
   if(!XEID)return bao('Bấm "In phiếu kiểm tra xe" để tiếp nhận xe, hoặc chọn xe ở ô "Công việc dang dở", rồi mới in lệnh sửa chữa.',true);
-  const id=XEID,x=XE[id],toi=pDT(S.f.tgToi),gx=pDT(S.f.dkGX),bs=nPlate(S.f.bienSo),jobs=S.jobs.filter(j=>String(j.name||'').trim()),thieu=[];
+  const id=XEID,x=XE[id],toi=pDT(S.f.tgToi),gx=pDT(S.f.dkGX),bs=nPlate(S.f.bienSo),jobs=S.jobs.filter(j=>String(j.name||'').trim()&&!tu0(j)),thieu=[];
   const ktra=(id,ok,ten)=>{$(id).classList.toggle('thieu',!ok);if(!ok)thieu.push(ten);};
   ktra('bienSo',bs,'Biển số');ktra('addJob',jobs.length,'ít nhất 1 công việc');ktra('tgToi',toi,'Thời gian KH tới');ktra('dkGX',gx,'Dự kiến g/x');ktra('qc',S.qc,'Cấp QC (bấm 1, 2 hoặc 3 ở góc trên phiếu)');
   if(thieu.length)return bao('Còn thiếu: '+thieu.join(' · '),true);
