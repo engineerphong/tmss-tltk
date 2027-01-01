@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard lễ tân</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"><link rel="stylesheet" href="css/chung.css?v=20270101130512">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"><link rel="stylesheet" href="css/chung.css?v=20270101061353">
 <style>
 body{padding:8px 10px;min-width:1000px}
 #tren{display:flex;align-items:center;gap:8px;margin-bottom:6px}#tren .i{width:170px;font-style:italic}
@@ -35,7 +35,7 @@ body{padding:8px 10px;min-width:1000px}
 <div id="than"><div><div class="td"><span id="tCho"></span><button class="b sua" id="them">+ Thêm</button></div><div id="hang"></div>
 <div class="td" style="margin-top:12px"><span id="tHen"></span><button class="b sua" id="taoHen">+ Tạo hẹn</button><button class="b" id="dsHen">Danh sách khách hẹn</button></div><div class="h"><b id="nH"></b><div id="oH"></div></div></div>
 <div><div class="td">Cố vấn dịch vụ</div><div id="ban"></div></div></div><div id="phieu"></div>
-<script src="js/man.js?v=20270101130512"></script>
+<script src="js/man.js?v=20270101061353"></script>
 <script>
 const me=L.me,LT=me.vaitro==='letan'||me.vaitro==='master',CV=me.vaitro==='cvdv',HL=me.vaitro==='hotline';
 let XE={},CD={cholau:15,ban:[]};
@@ -109,7 +109,7 @@ function moThem(){const n=hop('Thông tin',`<div class="hai"><form id="vao"><h4>
     const m=Object.entries(c===true||!c?{}:c).filter(([,x])=>x.vao&&!['ra','huy','hen'].includes(x.tt)).sort((a,b)=>b[1].vao-a[1].vao)[0];
     if(!m){const q=Object.values(c===true||!c?{}:c).filter(x=>x.tt==='ra'&&x.raboi&&x.ngay&&L.ngayKey(x.ra)===homnay())[0];return bao(q?`Xe ${bs} đã quyết toán, đã ra cổng lúc ${gio(q.ra)}.`:'Không tìm thấy xe này trong danh sách xe vào Đại lý.',!q);}
     const p=await daInPhieu(...m);if(p)return bao(`Chưa cho ra cổng được: xe ${bs} đã in ${p}, cần quyết toán trước. ${VIECQT(p)}`,true);
-    const u={[`xe/${m[0]}/tt`]:'ra',[`xe/${m[0]}/ra`]:L.TS,[`xe/${m[0]}/phieu`]:r.phieu.value.trim()};if(m[1].tt==='xong'&&await L.get(`tiendo/${m[0]}/tt`).catch(()=>null))u[`tiendo/${m[0]}/ra`]=L.TS;
+    const u={[`xe/${m[0]}/tt`]:'ra',[`xe/${m[0]}/ra`]:L.TS,[`xe/${m[0]}/phieu`]:r.phieu.value.trim()};const tc=await L.get(`tiendo/${m[0]}/tt`).catch(()=>null);if(tc==='hen')u['tiendo/'+m[0]]=null;/* chưa in lệnh: trả khoang */else if(tc&&m[1].tt==='xong')u[`tiendo/${m[0]}/ra`]=L.TS;
     if(await lam(()=>L.up(u),bs+' đã ra cổng'))dongHop();};}
 function inPhieu(x){$('#phieu').innerHTML=`<b>TOYOTA LÝ THƯỜNG KIỆT</b><div>Phiếu tiếp nhận</div><h1>${esc(x.so||'—')}</h1><b style="font-size:26px">${esc(x.bs)}</b><div>${esc(x.kh)}</div><div>${LOAI[x.cv][1]} · ${gio(x.vao)} ${ngayDu(x.vao)}</div>`;print();}
 function moDS(){if(me.vaitro==='master')return moXoaHen();const a=ds(x=>x.tt==='hen'),n=hop('Danh sách khách hẹn từ hôm nay',`<table class="t"><tr><th>Giờ hẹn</th><th>Biển số</th><th>Khách hàng</th><th>Loại CV</th><th>CVDV</th></tr>${a.map(([id,x])=>`<tr data-id="${id}" style="cursor:pointer"><td>${gio(x.giohen)} ${ngay(x.giohen)}</td><td><b>${esc(x.bs)}</b></td><td>${esc(x.kh)}</td><td>${LOAI[x.cv][0]}</td><td>${esc((CD.ban||[])[x.ban-1]||'')}</td></tr>`).join('')||'<tr><td colspan="5">Chưa có hẹn.</td></tr>'}</table>`,760);

@@ -264,7 +264,14 @@ input.khoa{background:#EEF1F6!important;pointer-events:none;border-color:transpa
 #gyHop .gly{color:#475467}#gyHop .hoi{color:#B45309;font-weight:700}#gyHop .no{color:var(--red);font-weight:700}
 #gyHop label.d{display:grid;grid-template-columns:20px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line);cursor:pointer}#gyHop label.d input{width:16px;height:16px;margin:1px 0 0}
 #gyHop footer{display:flex;gap:10px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line)}#gyHop footer button{height:38px;padding:0 20px;font-size:14px;font-weight:700}
-@media print{#gyHop{display:none!important}}
+@media print{#gyHop,#khHop{display:none!important}}
+.tdKh{position:relative}#soKh{position:absolute;right:11%;top:42%;transform:translateY(-50%);z-index:3;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:17px;background:#fff;color:var(--navy);font-size:13px;font-weight:700}
+#soKh.co{width:54px;height:54px;padding:0;border:3px solid #EB0A1E;border-radius:50%;color:#EB0A1E;font-size:28px;line-height:1}#soKh.dp{font-size:17px}#soKh[hidden]{display:none}
+@media(max-width:700px){#soKh{right:0}#soKh.co{width:48px;height:48px;font-size:24px}#soKh.dp{font-size:15px}}
+#khHop{border:0;border-radius:12px;padding:18px;width:min(480px,calc(100vw - 24px));box-shadow:0 12px 40px rgba(0,0,0,.3);font-size:14px}#khHop::backdrop{background:rgba(11,46,111,.35)}
+#khHop form{display:grid;gap:12px}#khHop h3{margin:0;color:var(--navy);font-size:17px;font-weight:700}#khND{display:grid;gap:5px;line-height:1.45}#khND .hoi{color:#B45309;font-weight:700}
+#khHop label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;color:#111;font-weight:500}#khHop label input{width:20px;height:20px;margin:0}
+#khHop footer{display:flex;gap:10px;justify-content:flex-end}#khHop footer button{min-height:44px;padding:0 20px;font-size:14px;font-weight:700}
 @media print{.xebar,.bao{display:none!important}}
 </style>
 </head>
@@ -286,6 +293,8 @@ input.khoa{background:#EEF1F6!important;pointer-events:none;border-color:transpa
 </div>
 
 <div id="mauIn"></div><div id="mauW"></div>
+<dialog id="khHop" aria-labelledby="khTd"><form method="dialog"><h3 id="khTd">Tự đặt khoang sửa chữa?</h3><div id="khND"></div><label><input type="checkbox" id="khLai">Xe sửa chữa lại</label>
+<footer><button value="">KHÔNG</button><button value="ok" class="pri" autofocus>CÓ, đặt khoang</button></footer></form></dialog>
 <dialog id="gyHop" aria-labelledby="gyTd"><form method="dialog"><header><h3 id="gyTd">Làm theo báo giá gợi ý?</h3><div id="gyXe"></div></header><div id="gyND"></div>
 <footer><button value="">KHÔNG</button><button value="ok" class="pri" autofocus>CÓ, tạo báo giá</button></footer></form></dialog>
 <dialog id="moiHop" aria-labelledby="moiTd"><form method="dialog"><b id="moiTd">Làm báo giá mới. Báo giá đang làm xử lý thế nào?</b>
@@ -309,7 +318,7 @@ input.khoa{background:#EEF1F6!important;pointer-events:none;border-color:transpa
   </div>
 
   <div class="loai noprint" role="group" aria-label="Loại hình báo giá và lệnh sửa chữa"><button type="button" data-loai="GJ">Sửa chữa chung</button><button type="button" data-loai="BP">Đồng sơn</button><span class="hint" id="loaiTin"></span></div>
-  <h1 id="tieuDe">BÁO GIÁ SỬA CHỮA CHUNG</h1>
+  <div class="tdKh"><h1 id="tieuDe">BÁO GIÁ SỬA CHỮA CHUNG</h1><button type="button" id="soKh" class="noprint" hidden></button></div>
 
   <div class="meta">
     <label>Số phiếu:</label><input id="soPhieu" class="big" placeholder="Tự tạo khi in">
@@ -2713,7 +2722,7 @@ var qrcode = function() {
 }));
 
 </script>
-<script src="js/man.js?v=20270101130512"></script><script src="js/jszip.js?v=20270101130512"></script><script src="js/docx-preview.js?v=20270101130512"></script><script src="js/mau-word.js?v=20270101130512"></script><script src="js/mau-goc.js?v=20270101130512"></script><script src="js/pt.js?v=20270101130512"></script><script src="js/mau-pt.js?v=20270101130512"></script><script src="js/goi-y.js?v=20270101130512"></script>
+<script src="js/man.js?v=20270101061353"></script><script src="js/jszip.js?v=20270101061353"></script><script src="js/docx-preview.js?v=20270101061353"></script><script src="js/mau-word.js?v=20270101061353"></script><script src="js/mau-goc.js?v=20270101061353"></script><script src="js/pt.js?v=20270101061353"></script><script src="js/mau-pt.js?v=20270101061353"></script><script src="js/goi-y.js?v=20270101061353"></script><script src="js/xep-khoang.js?v=20270101061353"></script>
 <script>
 async function CHINH(DATA){
 const KH={c:[],v:[],r:[],pt:{},pn:DATA.pn||{},meta:DATA.kh||{ro:0,ptro:0}};
@@ -2971,7 +2980,7 @@ const fD=d=>`${p2(d.getDate())}/${p2(d.getMonth()+1)}/${d.getFullYear()}`;
 function pDT(v){const m=String(v||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);if(!m)return null;return new Date(+m[3],+m[2]-1,+m[1],+(m[4]||0),+(m[5]||0));}
 const REL={dkGX:['tgToi','KH tới'],dkBD:['tgToi','KH tới'],dkKT:['dkBD','bắt đầu']};
 let DTP=null;
-function closeDTP(){if(DTP){DTP.el.remove();DTP=null;}}
+function closeDTP(){if(DTP){const o=DTP;o.el.remove();DTP=null;if(o.inp.id==='dkGX'&&o.inp.value!==o.cu){veKhoang();if(pDT(o.inp.value))sauBam(hoiKhoang);}}}
 function setField(inp,v){inp.value=v;S.f[inp.id]=v;if(inp.id==='ngay')render();else save();}
 function openDTP(inp){
   if(DTP&&DTP.inp===inp)return;closeDTP();
@@ -3013,7 +3022,7 @@ function openDTP(inp){
   const r=inp.getBoundingClientRect();
   el.style.top=(r.bottom+scrollY+3)+'px';
   el.style.left=Math.max(8,Math.min(r.left+scrollX,document.documentElement.clientWidth-388))+'px';
-  document.body.appendChild(el);DTP={el,inp};paint();
+  document.body.appendChild(el);DTP={el,inp,cu:inp.value};paint();
 }
 document.querySelectorAll('input.dt').forEach(inp=>{
   inp.addEventListener('focus',()=>openDTP(inp));
@@ -3296,7 +3305,7 @@ let luot=0;async function moXe(id){const n=++luot;if(ngheTD){ngheTD();ngheTD=nul
   if(o){const p=JSON.parse(o.j);S=p.S;uid=p.uid||1;S.f.tgToi=toi;if(x.ro)S.f.soPhieu=x.ro;hienS();}
   else{S=blank();uid=1;Object.assign(S.f,{bienSo:x.bs,tenKH:x.kh||'',dienThoai:x.sdt||'',tgToi:toi});hienS();traBien();}
   /* Dự kiến bắt đầu / kết thúc = giờ của chip do Điều phối xếp, khác với KH tới và Dự kiến g/x */
-  ngheTD=L.on('tiendo/'+id,null,c=>{if(XEID!==id)return;const f=t=>t?fDT(new Date(t)):'',a=f(c&&(c.k||c.cd)&&(c.bdtt||c.bd)),z=f(c&&(c.k||c.cd)&&(c.kttt||c.kt));if(S.f.dkBD===a&&S.f.dkKT===z)return;S.f.dkBD=$('dkBD').value=a;S.f.dkKT=$('dkKT').value=z;save();});
+  ngheTD=L.on('tiendo/'+id,null,c=>{if(XEID!==id)return;CHIP={id,c};veKhoang();const f=t=>t?fDT(new Date(t)):'',a=f(c&&(c.k||c.cd)&&(c.bdtt||c.bd)),z=f(c&&(c.k||c.cd)&&(c.kttt||c.kt));if(S.f.dkBD===a&&S.f.dkKT===z)return;S.f.dkBD=$('dkBD').value=a;S.f.dkKT=$('dkKT').value=z;save();});
   ngheXPT=L.on('xuatpt/'+id,null,v=>{if(XEID!==id)return;XPT=v;vePT();},()=>{});
   veXe();}
 /* CVDV in phiếu kiểm tra xe khi chưa gắn xe: tự thêm xe vào Dashboard, giờ KH tới = lúc bấm, trạng thái Đang tiếp nhận. Trả false = không in */
@@ -3352,7 +3361,7 @@ function tongCV(a){return a.reduce((r,j)=>{const d=disc(j.price,j.disc);r.d+=d;r
 function veLoai(){const bp=loaiVe=laBP(),x=XEID&&XE[XEID];
   document.querySelectorAll('.loai button').forEach(b=>{const o=(b.dataset.loai==='BP')===bp;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o);});
   $('loaiTin').textContent=x?(S.loai&&S.loai!==theoXe()?'Chọn tay, khác Dashboard: ':'Theo Dashboard: ')+LOAI[x.cv][1]:'';
-  $('tieuDe').textContent=bp?'BÁO GIÁ SỬA CHỮA THÂN XE VÀ SƠN':'BÁO GIÁ SỬA CHỮA CHUNG';$('h2Job').textContent=bp?'CÔNG S/C THÂN XE':'CÔNG VIỆC CẦN THỰC HIỆN';$('addJob').textContent=bp?'+ Thêm công thân xe':'+ Thêm công việc';$('sonKhoi').hidden=!bp;
+  $('tieuDe').textContent=bp?'BÁO GIÁ SỬA CHỮA THÂN XE VÀ SƠN':'BÁO GIÁ SỬA CHỮA CHUNG';$('h2Job').textContent=bp?'CÔNG S/C THÂN XE':'CÔNG VIỆC CẦN THỰC HIỆN';$('addJob').textContent=bp?'+ Thêm công thân xe':'+ Thêm công việc';$('sonKhoi').hidden=!bp;veKhoang();
   if(!bp)return;for(const [n,b] of [['than','job'],['son','son']]){const v=tongCV(S.jobs.filter(j=>nhomCV(j)===n));$(b+'Tot').textContent=fmt(v.t);$(b+'Disc').textContent=fmt(v.d);}
   for(const b of ['bJob','bSon'])[...$(b).rows].forEach((r,i)=>r.querySelector('.stt span').textContent=i+1);}
 document.querySelectorAll('.loai button').forEach(b=>b.onclick=()=>{const v=b.dataset.loai;if(v===theoXe())delete S.loai;else S.loai=v;if(v==='BP')S.jobs.forEach(j=>j.n=nhomCV(j));render();});
@@ -3498,6 +3507,53 @@ async function goiY(){
 /* gõ Km xong bấm thẳng 1 nút: để nút đó nhận cú bấm trước, rồi mới mở pop-up */
 let gyChuot=false;for(const [e,v] of [['pointerdown',true],['pointerup',false],['pointercancel',false]])addEventListener(e,()=>{gyChuot=v;},true);
 $('soKM').addEventListener('change',()=>{if(gyChuot)addEventListener('pointerup',()=>setTimeout(goiY,50),{once:true});else goiY();});
+/* ---------- tự đặt khoang ---------- */
+var CHIP,KHOANG=[];L.on('caidat/khoang',null,v=>{KHOANG=(v||[]).map(k=>k.ma);});
+const sauBam=f=>gyChuot?addEventListener('pointerup',()=>setTimeout(f,50),{once:true}):setTimeout(f);
+const chipXe=()=>XEID&&CHIP&&CHIP.id===XEID?CHIP.c:null,daLam=c=>!!c&&!['cho','hen','kehoach'].includes(c.tt);
+/* vòng tròn số khoang cạnh tiêu đề; chưa có khoang thì là nút Đặt khoang. Bấm vào để đặt hoặc đặt lại */
+function veKhoang(){const b=$('soKh'),c=chipXe(),k=c&&c.k||'',gx=pDT(S.f.dkGX);b.hidden=laBP()||!k&&(!gx||!S.jobs.some(j=>j.code||String(j.name||'').trim())||daLam(c));
+  b.className='noprint'+(k?' co':'')+(k&&!/^[0-9]/.test(k)?' dp':'');b.textContent=k?(/^[0-9]+/.exec(k)||[k])[0]:'Đặt khoang';
+  b.title=k?`Khoang ${k} · ${fDT(new Date(c.bdtt||c.bd))} – ${fDT(new Date(c.kttt||c.kt))}`+(daLam(c)?'':'. Bấm để đặt lại'):'Tự đặt khoang theo nội dung báo giá';b.setAttribute('aria-label',k?'Số khoang sửa chữa '+k:'Đặt khoang');}
+$('soKh').onclick=()=>daLam(chipXe())?bao($('soKh').title):hoiKhoang();
+const tinhKh=x=>XepKhoang.tinh(S.jobs.filter(j=>!tu0(j)),{lexus:laLexus(),hen:!!(x&&x.hen),lai:$('khLai').checked,cho:!!S.ck.khCho,capCua:GoiY.capCua});
+let khDang=false;
+async function hoiKhoang(){if(khDang)return;khDang=true;try{
+  while(gyBan())await new Promise(r=>setTimeout(r,200));
+  const c=chipXe(),gx=pDT(S.f.dkGX);if(laBP()||!gx||daLam(c))return;
+  if(gx.getTime()<=L.now())return bao('Dự kiến g/x phải sau giờ hiện tại thì mới đặt khoang được.',true);
+  if(!S.jobs.some(j=>j.code||String(j.name||'').trim()))return bao('Chưa có công việc nên chưa đặt khoang được. Nhập công việc rồi bấm Đặt khoang cạnh tiêu đề.');
+  if(!S.jobs.some(j=>+j.price>0))return bao('Báo giá chưa có tiền công nên chưa tính được thời gian trong khoang.',true);
+  const x=XEID&&XE[XEID],d=$('khHop'),cu=S,id=XEID;$('khLai').checked=!!S.lai;
+  const ve=()=>{const q=tinhKh(x),thieu=S.jobs.filter(j=>!+j.price&&j.found!=='ok'&&(j.code||String(j.name||'').trim())).length;
+    $('khND').innerHTML=`<div><b>${esc((S.f.bienSo||'').toUpperCase())}</b> · Dự kiến g/x <b>${esc(S.f.dkGX)}</b></div><div>${q.n==='EM'?'Khoang bảo dưỡng EM (2 đến 5)':'Khoang sửa chữa GR (6 đến 11)'} · trong khoang <b>${q.phut} phút</b></div><div class="hint">Tiền công ${fmt(q.tien)} × ${String(q.heSo).replace('.',',')} ÷ ${fmt(q.donGia)} đ/giờ · Ưu tiên ${q.r}: ${XepKhoang.UT[q.r]}</div>`
+      +(thieu?`<div class="hoi">Còn ${thieu} công việc chưa có giá, thời gian đang tính thiếu.</div>`:'')+(c&&c.k?`<div class="hoi">Xe đang ở khoang ${esc(c.k)}, ${fDT(new Date(c.bd))}. Bấm CÓ để đặt lại.</div>`:'')+(id?'':'<div class="hoi">Xe chưa tiếp nhận. Bấm CÓ thì xe chuyển sang Đang tiếp nhận, giờ KH tới là lúc bấm.</div>');};
+  $('khLai').onchange=ve;ve();d.returnValue='';
+  const co=await new Promise(r=>{d.onclose=()=>r(d.returnValue==='ok');d.showModal();});if(!co)return;
+  if(S!==cu||XEID!==id)return bao('Phiếu trên màn hình đã đổi nên chưa đặt khoang. Bấm Đặt khoang lại.',true);
+  if($('khLai').checked)S.lai=1;else delete S.lai;save();
+  if(!XEID&&(!await tiepXe()||!XEID))return;
+  await datKhoang();
+}finally{khDang=false;}}
+/* đặt chip: chưa in lệnh thì chip ở trạng thái kế hoạch (như hẹn đã tới), in Lệnh sửa chữa giữ nguyên chỗ này */
+async function datKhoang(){const id=XEID,x=XE[id],gx=pDT(S.f.dkGX).getTime(),q=tinhKh(x),QT=L.me.vaitro==='master',tx={n:q.n,r:q.r};
+  const nd=S.jobs.map(j=>j.name).filter(Boolean).join('; ').slice(0,300),chung={gx,nd,dai:q.phut,kc:S.ck.khCho||null};
+  try{
+    let kq,co=await L.get('tiendo/'+id);if(daLam(co))return bao('Xe đã vào sửa chữa nên không đặt lại khoang.',true);
+    if(!co){co={bs:x.bs,cv:x.cv,so:x.so||null,ro:null,cvdv:QT?CDban[x.ban-1]||S.f.cvdv||'':L.me.ten,ban:x.ban||null,hen:x.hen||null,tt:'hen',mo:1,toi:x.vao,den:L.TS,...chung};await L.up({['tiendo/'+id]:co,[`xe/${id}/td`]:true});}
+    for(let lan=0,rieng=false;lan<5;lan++){
+      const nay=L.now(),T=await L.get('tiendo',{by:'mo',eq:1})||{};if(daLam(T[id]))return bao('Xe đã vào sửa chữa nên không đặt lại khoang.',true);
+      kq=XepKhoang.xep(T,{id,...q,gx,ban:rieng?L.me.ban:null},KHOANG,nay);
+      if(!kq.k){const s=kq.som,k0=T[id]&&T[id].k;return bao(`Chưa đặt được khoang: không còn chỗ trống kịp Dự kiến g/x ${S.f.dkGX}.`+(s?` Sớm nhất là khoang ${s.k}, ${fDT(new Date(s.bd))} đến ${fDT(new Date(s.kt))}.`:'')+(k0?` Xe vẫn giữ khoang ${k0}.`:' Đổi Dự kiến g/x hoặc nhờ Điều phối xếp.'),true);}
+      const v={...chung,k:kq.k,bd:kq.bd,kt:kq.kt,tx};if((T[id]||co).tt==='cho')v.tt='kehoach';
+      const u=Object.fromEntries(Object.entries(v).map(([a,b])=>[`tiendo/${id}/${a}`,b]));for(const d of kq.doi)for(const a of ['k','bd','kt'])u[`tiendo/${d.id}/${a}`]=d[a];
+      /* luật máy chủ chưa Publish bản mới: không dời được xe của CVDV khác, xếp lại chỉ với xe của mình */
+      try{await L.up(u);}catch(e){if(!rieng&&khongQuyen(e)&&kq.doi.some(d=>d.ban!==L.me.ban)){rieng=true;continue;}throw e;}
+      /* 2 người đặt cùng lúc trúng 1 chỗ: ai ghi sau chắc chắn thấy trùng thì xếp lại; cùng thấy thì xe mã nhỏ hơn chờ xe kia dời trước */
+      const trung=async()=>XepKhoang.chong(await L.get('tiendo',{by:'mo',eq:1})||{},id,L.now());let c=await trung();
+      if(c&&c[1].tx&&c[0]>id){await new Promise(r=>setTimeout(r,900));c=await trung();}if(c)continue;break;}
+    bao(`${x.bs}: khoang ${kq.k}${kq.dp?' (dự phòng, khoang chính đã kín)':''}, ${fDT(new Date(kq.bd))} đến ${fDT(new Date(kq.kt)).slice(-5)}`+(kq.doi.length?`. Đã dời ${kq.doi.map(d=>`${d.bs} sang ${d.k} lúc ${fDT(new Date(d.bd)).slice(-5)}`).join(', ')}`:''));
+  }catch(e){bao('Chưa đặt được khoang. '+L.loi(e),true);}}
 load();hienS();
 window.nhanTin=t=>{if(t.xe)moXe(t.xe);L.tin=null;};
 L.on('xe',{by:'ngay',tu:L.ngayKey()},v=>{XENAY=v||{};gomXe();if(L.tin)window.nhanTin(L.tin);},e=>bao(L.loi(e),true));
