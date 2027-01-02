@@ -7,7 +7,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>Toyota Lý Thường Kiệt · Điều hành dịch vụ</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/chung.css?v=20270102081228"><link rel="stylesheet" href="css/mobile.css?v=20270102081228">
+<link rel="stylesheet" href="css/chung.css?v=20270102082413"><link rel="stylesheet" href="css/mobile.css?v=20270102082413">
 <style>
 body{overflow:hidden}
 /* ---- viền Glass Edge-Glow + Luxury Gold-Silver: chép nguyên văn từ Knowledge base/Luxury-gold-border.docx, phần A và B ---- */
@@ -199,8 +199,8 @@ body{overflow:hidden}
 </div></div></div></div></div></div></div>
 <div id="app"><div id="mat">Mất kết nối. Dữ liệu trên màn có thể đã cũ, đang thử kết nối lại…</div>
   <div id="thanh"><img src="img/logo.png" alt="Toyota"><div id="tabs" role="tablist"></div><div id="ai"></div></div><div id="khung"></div></div>
-<script>fetch('ban.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!=='20270102081228'&&sessionStorage.getItem('ban')!==v){sessionStorage.setItem('ban',v);location.reload();}}).catch(()=>{});</script>
-<script src="js/cau-hinh.js?v=20270102081228"></script><script src="js/firebase.js?v=20270102081228"></script><script src="js/mau.js?v=20270102081228"></script><script src="js/loi.js?v=20270102081228"></script><script src="js/mobile.js?v=20270102081228"></script>
+<script>fetch('ban.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!=='20270102082413'&&sessionStorage.getItem('ban')!==v){sessionStorage.setItem('ban',v);location.reload();}}).catch(()=>{});</script>
+<script src="js/cau-hinh.js?v=20270102082413"></script><script src="js/firebase.js?v=20270102082413"></script><script src="js/mau.js?v=20270102082413"></script><script src="js/loi.js?v=20270102082413"></script><script src="js/mobile.js?v=20270102082413"></script>
 <script>
 const $=id=>document.getElementById(id),L=LTK;
 const MAN={letan:['Dashboard lễ tân','letan.html'],baogia:['Báo giá','baogia.html'],phutung:['Phụ tùng','phutung.html'],tiendo:['Tiến độ sửa chữa chung','tiendo.html'],dongson:['Tiến độ đồng sơn','dongson.html'],quantri:['Quản trị','quantri.html']};
@@ -236,7 +236,7 @@ addEventListener('keydown',e=>{const m=e.altKey&&!e.ctrlKey&&!e.shiftKey&&!e.met
 /* ---------- khung ứng dụng ---------- */
 const khung={};
 async function taiMan(k){const f=document.createElement('iframe');f.title=MAN[k][0];khung[k]=f;
-  const nhung=document.getElementById('nhung-'+k);if(nhung)f.srcdoc=decodeURIComponent(escape(atob(nhung.textContent)));else f.src=MAN[k][1]+'?v=20270102081228';
+  const nhung=document.getElementById('nhung-'+k);if(nhung)f.srcdoc=decodeURIComponent(escape(atob(nhung.textContent)));else f.src=MAN[k][1]+'?v=20270102082413';
   $('khung').append(f);return f;}
 L.mo=(k,tin)=>{if(!L.QUYEN[L.me.vaitro].includes(k))return;
   if(tin)L.tin=tin;

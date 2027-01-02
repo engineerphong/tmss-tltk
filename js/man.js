@@ -48,10 +48,11 @@ const xoaTienDo = ids => lam(async () => { const xe = await docNhieu(ids, id => 
 /* Quản trị > Xóa xe: xóa sạch mọi dữ liệu của lượt xe này. Mỗi xe ghi 1 lần để không bị xóa dở dang */
 const xoaXe = ids => lam(async () => { const nh = ['xe', 'tiendo', 'baogia']; if (await L.get('xuatpt/x').then(() => 1, () => 0)) nh.push('xuatpt'); // luật cũ chưa có nhánh xuatpt
   for (let i = 0; i < ids.length; i += 50) await L.up(Object.fromEntries(ids.slice(i, i + 50).flatMap(id => nh.map(n => [n + '/' + id, null]))));
+  const ky = (await Promise.all(ids.map(id => L.get('ky/ds', { by: 'x', eq: id }).catch(() => null)))).flatMap(v => Object.keys(v || {})); if (ky.length) await L.up(Object.fromEntries(ky.flatMap(k => [['ky/ds/' + k, null], ['ky/nd/' + k, null]]))); // phiếu khách đã ký của xe
   bao(`Đã xóa hẳn ${ids.length} xe`); });
 /* nút Xóa xe ở bảng tiến độ, chỉ Quản trị. laBangDS: bảng Đồng sơn; hang() = [[id, [biển số, vị trí, trạng thái, CVDV, số RO]]…] của các chip đang có trên bảng */
 function moXoaXe(laBangDS, CD, hang) {
-  const n = hop('Chọn cách xóa', `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${[['xe', 'Xóa xe', 'Xóa hẳn xe: báo giá, LXPT, LSC, phiếu xuất kho, tiến độ và mọi dấu vết từ lúc xe vào. Không lấy lại được.'], ['td', 'Xóa tiến độ', 'Chỉ xóa tiến độ trên bảng này và ở Dashboard lễ tân. Báo giá, LXPT, LSC vẫn còn.']].map(a => `<button type="button" class="b ${a[0] === 'xe' ? 'rd' : ''}" data-x="${a[0]}" style="height:auto;padding:16px;white-space:normal;text-align:left;display:block"><b style="display:block;font-size:16px;margin-bottom:6px">${a[1]}</b><span style="font-weight:400;line-height:1.45">${a[2]}</span></button>`).join('')}</div>`, 620);
+  const n = hop('Chọn cách xóa', `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${[['xe', 'Xóa xe', 'Xóa hẳn xe: báo giá, LXPT, LSC, phiếu xuất kho, phiếu KH đã ký, tiến độ và mọi dấu vết từ lúc xe vào. Không lấy lại được.'], ['td', 'Xóa tiến độ', 'Chỉ xóa tiến độ trên bảng này và ở Dashboard lễ tân. Báo giá, LXPT, LSC vẫn còn.']].map(a => `<button type="button" class="b ${a[0] === 'xe' ? 'rd' : ''}" data-x="${a[0]}" style="height:auto;padding:16px;white-space:normal;text-align:left;display:block"><b style="display:block;font-size:16px;margin-bottom:6px">${a[1]}</b><span style="font-weight:400;line-height:1.45">${a[2]}</span></button>`).join('')}</div>`, 620);
   n.querySelectorAll('[data-x]').forEach(b => b.onclick = async () => { const het = b.dataset.x === 'xe'; n.querySelectorAll('[data-x]').forEach(e => e.disabled = true);
     const r = await lam(async () => { const xe = await L.get('xe', { by: 'ngay', tu: L.ngayKey(L.now() - 90 * 864e5) }) || {}, co = hang(), roi = new Set(co.map(e => e[0]));
       const them = Object.entries(xe).filter(([id, x]) => !roi.has(id) && (het ? !['ra', 'huy'].includes(x.tt) : x.tt === 'hen' || CON.includes(x.tt))), td = await docNhieu(them.map(e => e[0]), id => 'tiendo/' + id);
@@ -60,7 +61,7 @@ function moXoaXe(laBangDS, CD, hang) {
       return d; });
     if (r === false) return dongHop();
     chonXoa(het ? 'Xóa xe' : 'Xóa tiến độ', ['Biển số', 'Vị trí', 'Trạng thái', 'CVDV', 'Số RO / phiếu hẹn', ...(het ? ['Đã in'] : [])], r, het ? 'xe' : 'tiến độ', het
-      ? 'Xóa hẳn xe được chọn: báo giá, LXPT, LSC, phiếu xuất kho, tiến độ, hẹn. Xe đã in LXPT hoặc LSC vẫn xóa được. Phụ tùng đã xuất kho thật thì báo NVPT nhập lại. Muốn xóa cả xe đã ra cổng, tick "Hiển thị xe hoàn thành" trước.'
+      ? 'Xóa hẳn xe được chọn: báo giá, LXPT, LSC, phiếu xuất kho, phiếu KH đã ký, tiến độ, hẹn. Xe đã in LXPT hoặc LSC vẫn xóa được. Phụ tùng đã xuất kho thật thì báo NVPT nhập lại. Muốn xóa cả xe đã ra cổng, tick "Hiển thị xe hoàn thành" trước.'
       : 'Xe rời bảng này và Dashboard lễ tân, còn báo giá, LXPT, LSC giữ nguyên; CVDV mở lại ở ô Công việc dang dở của tab Báo giá, in lại LSC thì xe hiện lại trên bảng. Khách hẹn chưa tới thì hẹn bị xóa.', het ? xoaXe : xoaTienDo); });
 }
 /* xe đã in LXPT hoặc LSC thì không hủy, không cho ra cổng: chỉ rời Đại lý bằng Quyết toán (luật máy chủ cũng chặn). Trả '' | 'LXPT' | 'LSC' | 'LXPT và LSC' */
